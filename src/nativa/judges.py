@@ -475,7 +475,7 @@ def _call_record(
         "request": {
             "schema_name": schema_name,
             "temperature": temperature,
-            "max_tokens": 12000,
+            "max_tokens": 20000,
             "reasoning_effort": "medium",
             "reasoning_excluded": True,
             "provider_require_parameters": True,
