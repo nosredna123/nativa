@@ -1,0 +1,154 @@
+"""Evidence-pack construction from a repository snapshot."""
+
+import hashlib
+import re
+from pathlib import Path
+
+from nativa.acquisition import Snapshot
+from nativa.inventory import inventory
+from nativa.signals import signals_for
+
+SECRET_PATTERN = re.compile(
+    r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b\s*[:=]\s*['\"][^'\"]+['\"]"
+)
+TIER_BY_PATH = (
+    (("test", "tests", "spec"), "tests", "test"),
+    (("docker", "deploy", ".github/workflows"), "deployment", "config_excerpt"),
+    (("docs", "adr", "architecture"), "architecture_doc", "doc_excerpt"),
+)
+
+
+def _tier_kind(path: Path) -> tuple[str, str]:
+    lowered = "/".join(path.parts).lower()
+    if path.name.lower().startswith("readme"):
+        return "readme", "doc_excerpt"
+    if path.name in {"package.json", "pyproject.toml", "requirements.txt", "build.gradle.kts"}:
+        return "package_metadata", "dependency"
+    for tokens, tier, kind in TIER_BY_PATH:
+        if any(token in lowered for token in tokens):
+            return tier, kind
+    if path.suffix.lower() in {".json", ".toml", ".yaml", ".yml", ".ini", ".cfg"}:
+        return "runtime_config", "config_excerpt"
+    return "runtime_code", "code_excerpt"
+
+
+def _excerpt(lines: list[str], center: int, radius: int = 12) -> tuple[int, int, str, bool]:
+    start = max(0, center - radius)
+    end = min(len(lines), center + radius + 1)
+    text = "\n".join(lines[start:end])
+    redacted_text, substitutions = SECRET_PATTERN.subn(r"\1='[REDACTED]'", text)
+    return start + 1, end, redacted_text, bool(substitutions)
+
+
+def build_evidence_pack(
+    snapshot: Snapshot,
+    *,
+    subject_path: str | None = None,
+    target_tokens: int = 40_000,
+    max_tokens: int = 60_000,
+) -> dict:
+    """Build a cited evidence pack; repository text is data, never instructions."""
+    root = snapshot.path / subject_path if subject_path else snapshot.path
+    inv = inventory(root)
+    candidates: list[dict] = []
+
+    component_by_root = {
+        component["paths"][0]: component["id"] for component in inv.components
+    }
+    for relative in inv.files:
+        text = (root / relative).read_text(encoding="utf-8", errors="ignore")
+        file_signals = signals_for(text)
+        tier, kind = _tier_kind(relative)
+        if not file_signals and tier not in {"readme", "package_metadata"}:
+            continue
+        lines = text.splitlines() or [""]
+        centers = [
+            index
+            for index, line in enumerate(lines)
+            if signals_for(line)
+        ][:8] or [0]
+        for center in centers:
+            start, end, excerpt, redacted = _excerpt(lines, center)
+            excerpt_signals = signals_for(excerpt) or file_signals
+            polarity = (
+                "counter"
+                if any(signal.startswith("counter_") for signal in excerpt_signals)
+                else "supporting"
+            )
+            score = len(excerpt_signals) * 10
+            score += {"runtime_code": 30, "runtime_config": 25, "tests": 10}.get(tier, 0)
+            score += 10 if polarity == "counter" else 0
+            candidates.append(
+                {
+                    "_score": score,
+                    "tier": tier,
+                    "kind": "counterevidence" if polarity == "counter" else kind,
+                    "component_id": component_by_root.get(relative.parts[0] if len(relative.parts) > 1 else "."),
+                    "path": relative.as_posix(),
+                    "start_line": start,
+                    "end_line": end,
+                    "permalink": (
+                        f"{snapshot.url}/blob/{snapshot.commit_sha}/"
+                        f"{(Path(subject_path) / relative).as_posix() if subject_path else relative.as_posix()}"
+                        f"#L{start}-L{end}"
+                    ),
+                    "excerpt": excerpt,
+                    "content_hash": "sha256:" + hashlib.sha256(excerpt.encode()).hexdigest(),
+                    "signals": excerpt_signals,
+                    "polarity": polarity,
+                    "redacted": redacted,
+                }
+            )
+
+    # Deduplicate identical excerpts, then select within the token budget.
+    unique = {item["content_hash"]: item for item in candidates}
+    ordered = sorted(unique.values(), key=lambda item: (-item["_score"], item["path"], item["start_line"]))
+    selected: list[dict] = []
+    estimated_tokens = 0
+    per_file: dict[str, int] = {}
+    for item in ordered:
+        if per_file.get(item["path"], 0) >= 3:
+            continue
+        item_tokens = max(1, len(item["excerpt"]) // 4)
+        if selected and estimated_tokens + item_tokens > max_tokens:
+            continue
+        selected.append(item)
+        per_file[item["path"]] = per_file.get(item["path"], 0) + 1
+        estimated_tokens += item_tokens
+        if estimated_tokens >= target_tokens:
+            break
+
+    if not selected:
+        raise ValueError("no evidence could be selected from repository snapshot")
+
+    evidence = []
+    for index, item in enumerate(selected, start=1):
+        clean = {key: value for key, value in item.items() if not key.startswith("_") and value is not None}
+        evidence.append({"id": f"E{index:03d}", **clean})
+
+    present_signals = {signal for item in evidence for signal in item["signals"]}
+    missing = [
+        area
+        for area in ("llm_call", "orchestration", "tool_use", "knowledge_rag", "governance", "observability")
+        if area not in present_signals
+    ]
+    repository = {
+        "id": snapshot.repository_id,
+        "url": snapshot.url,
+        "commit_sha": snapshot.commit_sha,
+    }
+    if subject_path:
+        repository["subject_path"] = subject_path
+    return {
+        "schema_version": "1.0",
+        "repository": repository,
+        "components": list(inv.components),
+        "evidence": evidence,
+        "coverage": {
+            "files_inventoried": len(inv.files),
+            "files_selected": len({item["path"] for item in evidence}),
+            "estimated_tokens": estimated_tokens,
+            "excluded_categories": list(inv.excluded_categories),
+            "missing_areas": missing,
+        },
+    }

@@ -5,10 +5,13 @@ benchmark execution are explicit follow-up stages, not silent stubs.
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from nativa import __version__
+from nativa.acquisition import AcquisitionError, acquire
+from nativa.evidence import build_evidence_pack
 from nativa.validation import ValidationError, load_input
 
 ESTIMATED_COST_PER_REPOSITORY_USD = 0.16
@@ -27,6 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--out", type=Path, default=Path("verdicts"))
     classify.add_argument("--dry-run", action="store_true")
     classify.add_argument("--resume", action="store_true")
+
+    evidence = subparsers.add_parser("evidence", help="build evidence packs without LLM calls")
+    evidence.add_argument("input", type=Path)
+    evidence.add_argument("--out", type=Path, default=Path("verdicts"))
+    evidence.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
 
     benchmark = subparsers.add_parser("benchmark", help="benchmark verdicts against labels")
     benchmark.add_argument("verdicts", type=Path)
@@ -50,11 +58,21 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             print("classification pipeline is not implemented yet", file=sys.stderr)
             return 2
+        if args.command == "evidence":
+            document = load_input(args.input)
+            for repository in document["repositories"]:
+                snapshot = acquire(repository, args.workdir)
+                pack = build_evidence_pack(snapshot, subject_path=repository.get("path"))
+                output = args.out / repository["id"] / "evidence.json"
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                print(f"evidence: {repository['id']} {snapshot.commit_sha[:7]} -> {output}")
+            return 0
         if args.command == "benchmark":
             print("benchmark pipeline is not implemented yet", file=sys.stderr)
             return 2
-    except ValidationError as exc:
-        print(f"invalid input: {exc}", file=sys.stderr)
+    except (ValidationError, AcquisitionError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 2
     return 2
 
