@@ -167,7 +167,7 @@ class JudgePanel:
     execution_mode: str = "batch"
     temperature: float = 0.0
     reasoning_effort: str = "medium"
-    max_tokens: int = 12000
+    max_tokens: int = 20000
     provider_max_price_prompt: float = 2.5
     provider_max_price_completion: float = 12.5
     allow_provider_fallbacks: bool = False

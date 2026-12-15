@@ -125,7 +125,7 @@ def request_body(model: str, messages: list[dict], schema_name: str, temperature
     body = {
         "model": model,
         "messages": messages,
-        "max_tokens": int(getattr(panel, "max_tokens", 12000)),
+        "max_tokens": int(getattr(panel, "max_tokens", 20000)),
         "reasoning": {"effort": getattr(panel, "reasoning_effort", "medium"), "exclude": True},
         "provider": provider_routing(model, panel),
         "response_format": {
