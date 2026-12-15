@@ -58,12 +58,37 @@ def _http_transport(api_key: str) -> Transport:
     return transport
 
 
+def provider_safe_schema(value):
+    """Return a conservative structured-output schema for provider routing.
+
+    Some OpenRouter providers reject conditional JSON Schema keywords even when
+    structured outputs are listed. NATIVA keeps the full schema for local
+    validation and sends only widely supported constraints to providers.
+    """
+    if isinstance(value, list):
+        return [provider_safe_schema(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    unsupported = {
+        "$schema", "$id", "title", "allOf", "anyOf", "oneOf", "not",
+        "if", "then", "else", "pattern", "uniqueItems", "minLength",
+        "maxLength", "minItems", "maxItems", "format",
+    }
+    result = {}
+    for key, item in value.items():
+        if key in unsupported:
+            continue
+        if key == "const":
+            result["enum"] = [item]
+        else:
+            result[key] = provider_safe_schema(item)
+    return result
+
+
 def _schema(name: str) -> dict:
     path = Path(__file__).resolve().parents[2] / "schemas" / name
     schema = json.loads(path.read_text(encoding="utf-8"))
-    schema.pop("$schema", None)
-    schema.pop("$id", None)
-    return schema
+    return provider_safe_schema(schema)
 
 
 def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:

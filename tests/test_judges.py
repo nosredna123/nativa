@@ -5,7 +5,7 @@ import pytest
 
 from nativa.config import Config
 from nativa.judges import JudgeValidationError, classify_evidence, compare_judges, validate_answers
-from nativa.openrouter import OpenRouterClient
+from nativa.openrouter import OpenRouterClient, provider_safe_schema, request_body
 from nativa.prompts import rubric_questions
 from nativa.rubric import QUESTION_IDS
 
@@ -143,3 +143,13 @@ def test_batch_submit_then_resume_poll(tmp_path: Path) -> None:
         evidence_pack(), Config(), tmp_path / "demo", mode="batch", resume=True, client=client
     )
     assert third["status"] == "completed"
+
+
+def test_provider_schema_removes_conditional_constraints() -> None:
+    body = request_body("model", [], "judge-answers.schema.json", 0.0)
+    schema = body["response_format"]["json_schema"]["schema"]
+    text = json.dumps(schema)
+    for keyword in ('"allOf"', '"if"', '"then"', '"pattern"', '"uniqueItems"', '"const"'):
+        assert keyword not in text
+    assert schema["properties"]["schema_version"]["enum"] == ["1.0"]
+    assert provider_safe_schema({"const": None}) == {"enum": [None]}
