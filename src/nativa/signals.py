@@ -8,7 +8,7 @@ import re
 
 SIGNAL_PATTERNS: dict[str, re.Pattern[str]] = {
     "llm_provider": re.compile(r"\b(openai|anthropic|gemini|groq|ollama|huggingface|bedrock|vertexai)\b", re.I),
-    "llm_call": re.compile(r"(chat\.completions|responses\.create|generate_content|invoke\(|ainvoke\(|create_agent|AgentExecutor)", re.I),
+    "llm_call": re.compile(r"(chat\.completions|responses\.create|generate_content|generate_text|generate\w*\(|InvokeModel|invoke_model|bedrock-runtime|completion\(|invoke\(|ainvoke\(|create_agent|AgentExecutor|model\.generate|llm\.|client\.post\(.*(?:chat|completion|generate)|fetch\(.*(?:chat|completion|generate)|axios\.post\(.*(?:chat|completion|generate))", re.I),
     "prompt": re.compile(r"\b(system_prompt|prompt|instru[cç][aã]o|você é|voce e|you are)\b", re.I),
     "orchestration": re.compile(r"\b(create_agent|agent|agente|orchestrat\w*|orquestra\w*|planner|planejador|workflow|fluxo)\b", re.I),
     "tool_use": re.compile(r"\b(tools?|ferramentas?|function_call\w*|tool_choice|bind_tools)\b", re.I),

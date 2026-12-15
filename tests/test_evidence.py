@@ -50,3 +50,12 @@ def test_evidence_pack_matches_schema_and_redacts_secret(tmp_path: Path) -> None
     assert "sk-secret-value" not in json.dumps(pack)
     assert any(item["redacted"] for item in pack["evidence"])
     assert all("/blob/" + "a" * 40 + "/" in item["permalink"] for item in pack["evidence"])
+
+
+def test_inventory_excludes_planning_dirs(tmp_path: Path) -> None:
+    (tmp_path / ".planning").mkdir()
+    (tmp_path / ".planning" / "plan.md").write_text("agent tool memory")
+    (tmp_path / "backend").mkdir()
+    (tmp_path / "backend" / "app.py").write_text("agent.invoke()")
+    result = inventory(tmp_path)
+    assert [path.as_posix() for path in result.files] == ["backend/app.py"]
