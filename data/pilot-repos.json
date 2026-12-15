@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "repositories": [
+    {
+      "id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+      "ref": "2bb4170f359b05a180b10fc3285f681c41897e95"
+    },
+    {
+      "id": "extensao3-2025_2-team_04-Bulicoso",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_04-Bulicoso",
+      "ref": "719b0b1e76b9cbab2f312b8b82b80a29caea0bde"
+    },
+    {
+      "id": "extensao3-2026_1-team2-revisai",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team2-revisai",
+      "ref": "b42f60eb3762e56bdc842b700f2c0837081c9de7"
+    }
+  ]
+}
