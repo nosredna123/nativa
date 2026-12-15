@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_09-SoFiA",
+  "commit_sha": "a6eaad8abcc0f0188f5c536b47520bc11b7bfa35",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E014",
+        "E016"
+      ],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.85,
+      "rationale": "ChatService sets up Remote (Gemini) LLM and uses it for intent classification and extraction at runtime."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E016",
+        "E018",
+        "E010"
+      ],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.7,
+      "rationale": "Chat behavior depends on LLM intent classification and parameter extraction; a dummy fallback exists."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E016",
+        "E026",
+        "E030"
+      ],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.7,
+      "rationale": "LLM-classified intent routes to a tool; routing is intent enum dispatch, though LLM output decides the branch."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.6,
+      "rationale": "No planning or decomposition; single-step intent classification and extraction."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E011",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Session state and history feed context, but no real retrieval; limited integration."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E017",
+        "E018",
+        "E007"
+      ],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.7,
+      "rationale": "LLM extracts parameters per tool schema and tools execute DB actions; the tool is chosen by intent."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E019",
+        "E022",
+        "E043"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "CRUD, transactions, categories, dashboard remain deterministic without the LLM, though chat is the primary interface."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E043",
+        "E050"
+      ],
+      "counterevidence_ids": [
+        "E005"
+      ],
+      "confidence": 0.5,
+      "rationale": "LLM is a natural-language front end to a deterministic finance app, with a dummy mode; but the chat is central."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.6,
+      "rationale": "No iterative loop; multi-turn slot filling only."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No multi-agent roles."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No dynamic replanning evident."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E017",
+        "E027",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Tools have JSON schema and BaseTool interface; extraction is schema-guided."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E018",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Core chat behavior executes finance tools on the database."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Pydantic validation of params before execution; no sandboxing or timeouts seen."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No embeddings or vector index; only SQL CRUD."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No retrieval knowledge pipeline; queries are SQL tool lookups."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No grounding or citations."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E011",
+        "E012",
+        "E013",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Chat sessions, messages history, and pending tool state are managed."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E011",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Sessions and messages persist in the database across runs."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No summarization or decay policies; only a message limit."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E005"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Schema validation of LLM output and sanitization of results."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "Docs mention confirmation but no code evidence."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Not a central concern."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "Only basic logger calls; observability not covered."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No replay mechanisms visible."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evaluation or monitoring seen; only a classification dataset doc."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No feedback-driven adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E005",
+        "E015"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "User-selected model routing among remote/local/dummy, not context-based."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E031"
+      ],
+      "confidence": 0.6,
+      "rationale": "Text chat only; statement import is a documented use case."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Outputs are text."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.7,
+      "rationale": "No autonomous planning or multi-step execution."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No retrieval emphasis."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E017",
+        "E018"
+      ],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.55,
+      "rationale": "Tool-mediated execution of finance operations is a main emphasis, though dispatch is deterministic."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Not emphasized."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E011",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.45,
+      "rationale": "Session state is present but not dominant."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No durable workflow with checkpoints or replay."
+    }
+  ]
+}
