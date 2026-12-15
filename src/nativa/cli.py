@@ -11,7 +11,10 @@ from pathlib import Path
 
 from nativa import __version__
 from nativa.acquisition import AcquisitionError, acquire
+from nativa.config import load_config
 from nativa.evidence import build_evidence_pack
+from nativa.judges import JudgeValidationError, classify_evidence
+from nativa.openrouter import OpenRouterError
 from nativa.validation import ValidationError, load_input
 
 ESTIMATED_COST_PER_REPOSITORY_USD = 0.16
@@ -30,6 +33,9 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--out", type=Path, default=Path("verdicts"))
     classify.add_argument("--dry-run", action="store_true")
     classify.add_argument("--resume", action="store_true")
+    classify.add_argument("--config", type=Path)
+    classify.add_argument("--mode", choices=["sync", "batch"])
+    classify.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
 
     evidence = subparsers.add_parser("evidence", help="build evidence packs without LLM calls")
     evidence.add_argument("input", type=Path)
@@ -56,8 +62,28 @@ def main(argv: list[str] | None = None) -> int:
                 estimate = count * ESTIMATED_COST_PER_REPOSITORY_USD
                 print(f"dry-run: {count} repositories, estimated USD {estimate:.2f}")
                 return 0
-            print("classification pipeline is not implemented yet", file=sys.stderr)
-            return 2
+            config = load_config(args.config)
+            for repository in document["repositories"]:
+                snapshot = acquire(repository, args.workdir)
+                pack = build_evidence_pack(
+                    snapshot,
+                    subject_path=repository.get("path"),
+                    target_tokens=config.target_evidence_tokens,
+                    max_tokens=config.max_evidence_tokens,
+                )
+                result = classify_evidence(
+                    pack,
+                    config,
+                    args.out / repository["id"],
+                    mode=args.mode,
+                    resume=args.resume,
+                )
+                if result["status"] == "pending_batch":
+                    print(f"pending batch: {repository['id']} ({result['pending_role']}); rerun with --resume")
+                else:
+                    verdict = result["verdict"]
+                    print(f"verdict: {repository['id']} {verdict['paradigm']} confidence={verdict['confidence']}")
+            return 0
         if args.command == "evidence":
             document = load_input(args.input)
             for repository in document["repositories"]:
@@ -71,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "benchmark":
             print("benchmark pipeline is not implemented yet", file=sys.stderr)
             return 2
-    except (ValidationError, AcquisitionError, ValueError) as exc:
+    except (ValidationError, AcquisitionError, JudgeValidationError, OpenRouterError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     return 2
