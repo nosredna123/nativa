@@ -31,3 +31,18 @@ def test_dimension_and_family_scores() -> None:
     data = answers(**{"ORCH-01": 3, "ORCH-02": 2, "ORCH-03": 3, "FAM-AGENTIC": 3})
     assert dimension_scores(data)["orchestration"]["score"] == 8 / 9
     assert family_scores(data)["agentic"] > 0.5
+
+
+
+def test_unknown_dynamic_gate_does_not_erase_llm_based() -> None:
+    answers = {
+        "GATE-01": RubricAnswer("GATE-01", 3, 0.9, ("E001",)),
+        "GATE-02": RubricAnswer("GATE-02", 3, 0.9, ("E001",)),
+        "GATE-03": RubricAnswer("GATE-03", None, 0.5),
+        "GATE-04": RubricAnswer("GATE-04", 0, 0.9),
+        "GATE-05": RubricAnswer("GATE-05", 3, 0.9, ("E001",)),
+        "GATE-06": RubricAnswer("GATE-06", 1, 0.9, ("E001",)),
+        "GATE-07": RubricAnswer("GATE-07", 0, 0.9),
+        "GATE-08": RubricAnswer("GATE-08", 0, 0.9),
+    }
+    assert paradigm(answers) == "llm_based"
