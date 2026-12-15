@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
+  "commit_sha": "df44b480450747308990ca2a036fc2753a5e7d51",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GOV-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E002",
+        "E003",
+        "E005"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GOV-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.84,
+      "rationale": "Domain-risk controls materially shape the recommendation path: runtime code filters retrieved locations by user difficulty level, while the shared prompt restricts geographic and topical scope, requires refusals, and limits address specificity when uncertain. These support strength 2 even without demonstrated auditability, compliance, or explainability mechanisms. Geographic restrictions are prompt-based, not proven hard enforcement; no stronger assurance is established."
+    }
+  ]
+}
