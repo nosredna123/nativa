@@ -34,6 +34,18 @@
       "status": "completed",
       "paper_candidate": true,
       "source_evidence_run": "2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced"
+    },
+    {
+      "run_id": "2026-12-15_2008_gesad-extensao3_all14_reference-default_balanced-v1.1",
+      "path": "results/runs/2026-12-15_2008_gesad-extensao3_all14_reference-default_balanced-v1.1",
+      "corpus": "gesad-extensao3",
+      "scope": "all14",
+      "config": "nativa-reference-v1 balanced v1.1 family-rank (current default)",
+      "type": "batch",
+      "cost_usd": 1.770937812,
+      "status": "completed",
+      "paper_candidate": true,
+      "source_evidence_run": "2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced"
     }
   ]
 }
