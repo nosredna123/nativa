@@ -138,7 +138,7 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--config", type=Path)
     classify.add_argument("--mode", choices=["sync", "batch"])
     classify.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
-    classify.add_argument("--rules", help="builtin rule set (strict|balanced|lenient) or TOML/JSON file")
+    classify.add_argument("--rules", help="builtin rule set (strict|balanced|balanced-v1.0|balanced-v1.1|lenient) or TOML/JSON file")
     classify.add_argument("--gate-set", help="builtin gate set or TOML/JSON rubric/gate-set file")
     classify.add_argument("--prompt-template", help="builtin prompt template or TOML/JSON file")
     classify.add_argument("--judge-panel", help="builtin judge panel or TOML/JSON file")

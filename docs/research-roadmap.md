@@ -59,9 +59,8 @@ eventually, the taxonomy itself.
   zero across the corpus (native-but-immature), and SmartFlow's diffuse family
   replicated. But the LLM-native boundary for RAG-centric systems is judge-sensitive:
   a single run overstates certainty. Reliability measurement comes before scale claims.
-- **Known wart:** builtin default preset `balanced` still resolves to v1.0;
-  `balanced-v1.1` must be named explicitly. Promoting v1.1 to default is a pending
-  decision.
+- **Default preset:** builtin `balanced` resolves to v1.1 (family rank rule);
+  `balanced-v1.0` remains an explicit preset for reproducibility.
 
 ### Research questions: origin and what is already answered
 
@@ -176,7 +175,7 @@ label-leakage and license governance.
   offline ablations. Decision: labeling guide + controls approved.
 - **Phase 1:** human benchmark; config sensitivity sweep; diffuse-family coding;
   maturity axis. Decision: stable/valid enough to scale? Freeze reference v2
-  (including balanced-v1.1 as default).
+  (balanced-v1.1 already default).
 - **Phase 2:** platform surfaces (library packaging, web BYOK playground);
   100-repo pilot. Decision: taxonomy extension evidence?
 - **Phase 3:** 1,000-repo scale, adversarial + longitudinal/bias/clustering analyses,
@@ -184,8 +183,7 @@ label-leakage and license governance.
 
 ## Open decisions
 
-1. Promote balanced-v1.1 to the default preset?
-2. Human labeling: raters, repos first, student vs expert?
-3. Scale target: 100 first, or design directly for 1,000?
-4. Diffuse family: undetermined label, candidate family, or maturity axis?
-5. Budget envelope per phase; publication target and timeline.
+1. Human labeling: raters, repos first, student vs expert?
+2. Scale target: 100 first, or design directly for 1,000?
+3. Diffuse family: undetermined label, candidate family, or maturity axis?
+4. Budget envelope per phase; publication target and timeline.

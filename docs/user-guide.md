@@ -45,7 +45,7 @@ can replace one layer, keep the others fixed, and compare results fairly.
 | Judge panel | Kimi + Sonnet + Sol batch | models, providers, mode, reasoning, price guards |
 | Adjudication policy | material disputes | dispute thresholds, unknown handling |
 | Aggregation policy | conservative merge | optimistic, average, weighted, judge weights |
-| Rule set | balanced | strict, lenient, custom thresholds/gate logic |
+| Rule set | balanced (v1.1) | strict, lenient, balanced-v1.0, custom thresholds/gate logic |
 | Confidence policy | inherit rule weights | custom weights/penalties |
 | Abstention policy | no abstention | minimum confidence/coverage |
 | Evidence expansion | disabled reference | triggers, rounds, token budget, adjudicator scope |

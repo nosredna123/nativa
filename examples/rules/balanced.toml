@@ -1,6 +1,6 @@
 [rule_set]
 name = "balanced"
-version = "1.0"
+version = "1.1"
 runtime_min_strength = 2
 main_dependence_min_strength = 2
 dynamic_min_strength = 2
@@ -13,10 +13,11 @@ counterevidence_min_strength = 2
 counterevidence_policy = "both_block"
 family_profile_weight = 0.70
 family_dominance_weight = 0.30
-family_primary_min_score = 0.67
-family_primary_alt_min_score = 0.60
-family_primary_alt_min_margin = 0.20
-family_secondary_min_score = 0.55
+family_primary_min_score = 0.40
+family_primary_alt_min_score = 0.40
+family_primary_alt_min_margin = 0.0
+family_secondary_min_score = 0.35
 family_secondary_max_gap = 0.12
 family_min_dominance = 2
+family_label_mode = "rank_threshold"
 trait_min_score = 0.55
