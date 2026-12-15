@@ -46,6 +46,5 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 
 ## Next steps
 
-1. Implement OpenRouter batch judge/adjudicator execution with cache/resume.
-3. Pilot on SmartFlow, Bulicoso, and RevisAI.
-4. Run the 14-repository target corpus and calibrate against human labels and external controls.
+1. Pilot on SmartFlow, Bulicoso, and RevisAI.
+2. Run the 14-repository target corpus and calibrate against human labels and external controls.

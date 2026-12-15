@@ -1,0 +1,147 @@
+"""OpenRouter sync and batch transport.
+
+No request is made unless classify execution is explicitly invoked with an API key.
+"""
+
+import json
+import os
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+BASE_URL = "https://openrouter.ai/api/v1"
+Transport = Callable[[str, str, dict | None], dict]
+
+
+class OpenRouterError(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class Completion:
+    document: dict
+    provider: str | None
+    usage: dict
+    cost_usd: float | None
+    generation_id: str | None
+
+
+def _http_transport(api_key: str) -> Transport:
+    def transport(method: str, path: str, payload: dict | None) -> dict:
+        request = urllib.request.Request(
+            BASE_URL + path,
+            method=method,
+            data=json.dumps(payload).encode() if payload is not None else None,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://github.com/nosredna123/nativa",
+                "X-Title": "NATIVA",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                return json.loads(response.read().decode())
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode(errors="ignore")[:1000]
+            raise OpenRouterError(f"OpenRouter HTTP {exc.code}: {detail}") from exc
+        except OSError as exc:
+            raise OpenRouterError(str(exc)) from exc
+
+    return transport
+
+
+def _schema(name: str) -> dict:
+    path = Path(__file__).resolve().parents[2] / "schemas" / name
+    schema = json.loads(path.read_text(encoding="utf-8"))
+    schema.pop("$schema", None)
+    schema.pop("$id", None)
+    return schema
+
+
+def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:
+    return {
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": 12000,
+        "reasoning": {"effort": "medium", "exclude": True},
+        "provider": {
+            "require_parameters": True,
+            "quantizations": ["fp8", "bf16", "fp16"],
+        },
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema_name.removesuffix(".schema.json").replace("-", "_"),
+                "strict": True,
+                "schema": _schema(schema_name),
+            },
+        },
+    }
+
+
+def parse_completion(response: dict) -> Completion:
+    try:
+        content = response["choices"][0]["message"]["content"]
+        document = json.loads(content)
+    except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+        raise OpenRouterError("model response did not contain valid JSON content") from exc
+    usage = response.get("usage") or {}
+    return Completion(
+        document=document,
+        provider=response.get("provider"),
+        usage=usage,
+        cost_usd=usage.get("cost"),
+        generation_id=response.get("id"),
+    )
+
+
+class OpenRouterClient:
+    def __init__(self, api_key: str | None = None, transport: Transport | None = None):
+        if transport is None:
+            api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
+            if not api_key:
+                raise OpenRouterError("OPENROUTER_API_KEY is required for judge execution")
+            transport = _http_transport(api_key)
+        self.transport = transport
+
+    def sync(self, body: dict) -> Completion:
+        return parse_completion(self.transport("POST", "/chat/completions", body))
+
+    def submit_batch(self, model: str, custom_id: str, body: dict) -> str:
+        if not model.endswith(":batch"):
+            raise OpenRouterError("batch execution requires a :batch model variant")
+        # Field order matters: endpoint/model/provider precede requests.
+        payload: dict[str, Any] = {
+            "endpoint": "/v1/chat/completions",
+            "model": model,
+            "provider": body.get("provider", {}),
+            "requests": [{"custom_id": custom_id[:64], "body": body}],
+        }
+        response = self.transport("POST", "/batches", payload)
+        batch_id = response.get("id")
+        if not batch_id:
+            raise OpenRouterError("batch submission did not return an id")
+        return str(batch_id)
+
+    def poll_batch(self, batch_id: str, custom_id: str) -> Completion | None:
+        response = self.transport("GET", f"/batches/{batch_id}", None)
+        status = response.get("status")
+        if status in {"pending", "in_progress", "processing", "validating", "finalizing"}:
+            return None
+        if status != "completed":
+            raise OpenRouterError(f"batch {batch_id} ended with status {status}")
+        for result in response.get("results") or []:
+            if result.get("custom_id") != custom_id[:64]:
+                continue
+            if result.get("error"):
+                raise OpenRouterError(f"batch request failed: {result['error']}")
+            body = (result.get("response") or {}).get("body") or result.get("response")
+            if not body:
+                raise OpenRouterError("batch result had no response body")
+            return parse_completion(body)
+        raise OpenRouterError("batch result custom_id not found")
