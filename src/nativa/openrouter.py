@@ -58,25 +58,67 @@ def _http_transport(api_key: str) -> Transport:
     return transport
 
 
+def provider_safe_schema(value):
+    """Return a conservative structured-output schema for provider routing.
+
+    Some OpenRouter providers reject conditional JSON Schema keywords even when
+    structured outputs are listed. NATIVA keeps the full schema for local
+    validation and sends only widely supported constraints to providers.
+    """
+    if isinstance(value, list):
+        return [provider_safe_schema(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    unsupported = {
+        "$schema", "$id", "title", "allOf", "anyOf", "oneOf", "not",
+        "if", "then", "else", "pattern", "uniqueItems", "minLength",
+        "maxLength", "minItems", "maxItems", "format",
+    }
+    result = {}
+    for key, item in value.items():
+        if key in unsupported:
+            continue
+        if key == "const":
+            result["enum"] = [item]
+        else:
+            result[key] = provider_safe_schema(item)
+    return result
+
+
 def _schema(name: str) -> dict:
     path = Path(__file__).resolve().parents[2] / "schemas" / name
     schema = json.loads(path.read_text(encoding="utf-8"))
-    schema.pop("$schema", None)
-    schema.pop("$id", None)
-    return schema
+    return provider_safe_schema(schema)
+
+
+OFFICIAL_PROVIDERS = {
+    "moonshotai": "moonshotai",
+    "anthropic": "anthropic",
+    "openai": "openai",
+}
+
+
+def provider_routing(model: str) -> dict:
+    """Pin approved model families to official providers with a price guard."""
+    family = model.removesuffix(":batch").split("/", 1)[0]
+    provider = OFFICIAL_PROVIDERS.get(family)
+    routing = {
+        "require_parameters": True,
+        "allow_fallbacks": False,
+        "max_price": {"prompt": 2.5, "completion": 12.5},
+    }
+    if provider:
+        routing["only"] = [provider]
+    return routing
 
 
 def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:
-    return {
+    body = {
         "model": model,
         "messages": messages,
-        "temperature": temperature,
         "max_tokens": 12000,
         "reasoning": {"effort": "medium", "exclude": True},
-        "provider": {
-            "require_parameters": True,
-            "quantizations": ["fp8", "bf16", "fp16"],
-        },
+        "provider": provider_routing(model),
         "response_format": {
             "type": "json_schema",
             "json_schema": {
@@ -86,6 +128,11 @@ def request_body(model: str, messages: list[dict], schema_name: str, temperature
             },
         },
     }
+    # Anthropic and OpenAI official endpoints do not list temperature support;
+    # require_parameters would otherwise reject every routed endpoint.
+    if model.removesuffix(":batch").split("/", 1)[0] not in {"anthropic", "openai"}:
+        body["temperature"] = temperature
+    return body
 
 
 def parse_completion(response: dict) -> Completion:

@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from nativa.config import Config
-from nativa.judges import JudgeValidationError, classify_evidence, compare_judges, validate_answers
-from nativa.openrouter import OpenRouterClient
+from nativa.judges import JudgeValidationError, classify_evidence, compare_judges, normalize_answers, validate_answers
+from nativa.openrouter import OpenRouterClient, provider_safe_schema, request_body
 from nativa.prompts import rubric_questions
 from nativa.rubric import QUESTION_IDS
 
@@ -143,3 +143,41 @@ def test_batch_submit_then_resume_poll(tmp_path: Path) -> None:
         evidence_pack(), Config(), tmp_path / "demo", mode="batch", resume=True, client=client
     )
     assert third["status"] == "completed"
+
+
+def test_provider_schema_removes_conditional_constraints() -> None:
+    body = request_body("model", [], "judge-answers.schema.json", 0.0)
+    schema = body["response_format"]["json_schema"]["schema"]
+    text = json.dumps(schema)
+    for keyword in ('"allOf"', '"if"', '"then"', '"pattern"', '"uniqueItems"', '"const"'):
+        assert keyword not in text
+    assert schema["properties"]["schema_version"]["enum"] == ["1.0"]
+    assert provider_safe_schema({"const": None}) == {"enum": [None]}
+
+
+def test_official_provider_routing() -> None:
+    for model, provider in (
+        ("moonshotai/kimi-k3.1-pro", "moonshotai"),
+        ("anthropic/claude-sonnet-5.5", "anthropic"),
+        ("openai/gpt-6.1-sol", "openai"),
+    ):
+        routing = request_body(model, [], "judge-answers.schema.json", 0.0)["provider"]
+        assert routing["only"] == [provider]
+        assert routing["allow_fallbacks"] is False
+        assert routing["max_price"] == {"prompt": 2.5, "completion": 12.5}
+        assert "quantizations" not in routing
+
+
+def test_temperature_omitted_for_official_anthropic_openai() -> None:
+    assert "temperature" in request_body("moonshotai/kimi-k3.1-pro", [], "judge-answers.schema.json", 0.0)
+    assert "temperature" not in request_body("anthropic/claude-sonnet-5.5", [], "judge-answers.schema.json", 0.0)
+    assert "temperature" not in request_body("openai/gpt-6.1-sol", [], "adjudication.schema.json", 0.0)
+
+
+def test_normalize_status_from_strength_records_repair() -> None:
+    document = judge_document("judge_b", "model-b")
+    answer = document["answers"][0]
+    answer.update({"status": "absent", "strength": 1, "evidence_ids": ["E001"]})
+    repairs = normalize_answers(document)
+    assert answer["status"] == "present"
+    assert repairs[0]["rule"] == "status_from_strength"

@@ -251,6 +251,7 @@ def build_metrics(
     adjudication: dict | None = None,
     disputes: list[dict] | None = None,
     verdict: dict | None = None,
+    normalization_repairs: list[dict] | None = None,
     generated_at: str,
 ) -> dict:
     disputes = disputes or []
@@ -267,6 +268,8 @@ def build_metrics(
         "comparison": None,
         "adjudication": None,
         "verdict": verdict_metrics(verdict) if verdict else None,
+        "normalization_repairs": normalization_repairs or [],
+        "normalization_repair_count": len(normalization_repairs or []),
     }
     if judge_a:
         metrics["answers"]["judge_a"] = answer_metrics(judge_a, pack)

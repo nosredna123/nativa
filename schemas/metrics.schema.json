@@ -4,19 +4,80 @@
   "title": "metrics",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "metrics_version", "generated_at", "repository_id", "commit_sha", "evidence", "calls", "call_totals", "answers", "comparison", "adjudication", "verdict"],
+  "required": [
+    "schema_version",
+    "metrics_version",
+    "generated_at",
+    "repository_id",
+    "commit_sha",
+    "evidence",
+    "calls",
+    "call_totals",
+    "answers",
+    "comparison",
+    "adjudication",
+    "verdict"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "metrics_version": {"type": "string"},
-    "generated_at": {"type": "string", "format": "date-time"},
-    "repository_id": {"type": "string"},
-    "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "evidence": {"type": "object"},
-    "calls": {"type": "array", "items": {"type": "object"}},
-    "call_totals": {"type": "object"},
-    "answers": {"type": "object"},
-    "comparison": {"type": ["object", "null"]},
-    "adjudication": {"type": ["object", "null"]},
-    "verdict": {"type": ["object", "null"]}
+    "schema_version": {
+      "const": "1.0"
+    },
+    "metrics_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository_id": {
+      "type": "string"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "call_totals": {
+      "type": "object"
+    },
+    "answers": {
+      "type": "object"
+    },
+    "comparison": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "adjudication": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "verdict": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "normalization_repairs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "normalization_repair_count": {
+      "type": "integer",
+      "minimum": 0
+    }
   }
 }

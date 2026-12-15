@@ -264,6 +264,12 @@
         "number",
         "null"
       ]
+    },
+    "normalization_repairs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     }
   },
   "required": [
