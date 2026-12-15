@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nosredna123/nativa/schemas/verdict.schema.json",
+  "title": "verdict",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repository_id": {
+      "type": "string"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "paradigm": {
+      "enum": [
+        "traditional",
+        "llm_augmented",
+        "llm_based",
+        "llm_native",
+        "borderline",
+        "insufficient_evidence"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orchestration",
+        "tool_use",
+        "knowledge_integration",
+        "context_memory",
+        "governance",
+        "observability_provenance",
+        "adaptivity",
+        "multimodality"
+      ],
+      "properties": {
+        "orchestration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "tool_use": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "knowledge_integration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "context_memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "observability_provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "adaptivity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "multimodality": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "family",
+          "score",
+          "label"
+        ],
+        "properties": {
+          "family": {
+            "enum": [
+              "agentic",
+              "rag_centric",
+              "tool_heavy",
+              "governance_critical",
+              "memory_intensive",
+              "workflow_centric"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "dominance_strength": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3
+          },
+          "label": {
+            "enum": [
+              "primary",
+              "secondary",
+              "trait",
+              "none"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{3,}$"
+            }
+          }
+        }
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "cross_cutting_traits": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "multimodality",
+          "self_adaptation"
+        ]
+      }
+    },
+    "key_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^E[0-9]{3,}$"
+      }
+    },
+    "counterevidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^E[0-9]{3,}$"
+      }
+    },
+    "unknown_question_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "GATE-01",
+          "GATE-02",
+          "GATE-03",
+          "GATE-04",
+          "GATE-05",
+          "GATE-06",
+          "GATE-07",
+          "GATE-08",
+          "ORCH-01",
+          "ORCH-02",
+          "ORCH-03",
+          "TOOL-01",
+          "TOOL-02",
+          "TOOL-03",
+          "KNOW-01",
+          "KNOW-02",
+          "KNOW-03",
+          "MEM-01",
+          "MEM-02",
+          "MEM-03",
+          "GOV-01",
+          "GOV-02",
+          "GOV-03",
+          "OBS-01",
+          "OBS-02",
+          "OBS-03",
+          "ADAPT-01",
+          "ADAPT-02",
+          "ADAPT-03",
+          "MULTI-01",
+          "MULTI-02",
+          "MULTI-03",
+          "FAM-AGENTIC",
+          "FAM-RAG",
+          "FAM-TOOL",
+          "FAM-GOVERNANCE",
+          "FAM-MEMORY",
+          "FAM-WORKFLOW"
+        ]
+      }
+    },
+    "judge_agreement": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "adjudicated_question_ids": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "GATE-01",
+          "GATE-02",
+          "GATE-03",
+          "GATE-04",
+          "GATE-05",
+          "GATE-06",
+          "GATE-07",
+          "GATE-08",
+          "ORCH-01",
+          "ORCH-02",
+          "ORCH-03",
+          "TOOL-01",
+          "TOOL-02",
+          "TOOL-03",
+          "KNOW-01",
+          "KNOW-02",
+          "KNOW-03",
+          "MEM-01",
+          "MEM-02",
+          "MEM-03",
+          "GOV-01",
+          "GOV-02",
+          "GOV-03",
+          "OBS-01",
+          "OBS-02",
+          "OBS-03",
+          "ADAPT-01",
+          "ADAPT-02",
+          "ADAPT-03",
+          "MULTI-01",
+          "MULTI-02",
+          "MULTI-03",
+          "FAM-AGENTIC",
+          "FAM-RAG",
+          "FAM-TOOL",
+          "FAM-GOVERNANCE",
+          "FAM-MEMORY",
+          "FAM-WORKFLOW"
+        ]
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository_id",
+    "commit_sha",
+    "paradigm",
+    "confidence",
+    "dimensions",
+    "families",
+    "key_evidence_ids",
+    "counterevidence_ids",
+    "unknown_question_ids",
+    "judge_agreement",
+    "adjudicated_question_ids",
+    "rationale"
+  ]
+}
