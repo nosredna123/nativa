@@ -366,16 +366,20 @@ def _write_call_artifacts(
         "messages_hash": canonical_hash(messages),
         "request_body_hash": canonical_hash(body),
     }
-    _write_json(call_dir / "request.json", request)
+    if not (completion is not None and (call_dir / "request.json").exists()):
+        _write_json(call_dir / "request.json", request)
     prompt_parts = []
     for index, message in enumerate(messages, start=1):
         prompt_parts.append(
             f"# Message {index}: {message.get('role', 'unknown')}\n\n{message.get('content', '')}\n"
         )
-    (call_dir / "prompt.md").write_text("\n".join(prompt_parts), encoding="utf-8")
+    if not (completion is not None and (call_dir / "prompt.md").exists()):
+        (call_dir / "prompt.md").write_text("\n".join(prompt_parts), encoding="utf-8")
     if completion is not None:
-        _write_json(call_dir / "response.json", completion.document)
-        _write_json(call_dir / "raw_response.json", completion.raw_response or {
+        if not (call_dir / "response.json").exists() or completion.raw_response:
+            _write_json(call_dir / "response.json", completion.document)
+        if not (call_dir / "raw_response.json").exists() or completion.raw_response:
+            _write_json(call_dir / "raw_response.json", completion.raw_response or {
             "document": completion.document,
             "provider": completion.provider,
             "usage": completion.usage,

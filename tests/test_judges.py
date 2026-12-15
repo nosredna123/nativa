@@ -166,3 +166,9 @@ def test_official_provider_routing() -> None:
         assert routing["allow_fallbacks"] is False
         assert routing["max_price"] == {"prompt": 2.5, "completion": 12.5}
         assert "quantizations" not in routing
+
+
+def test_temperature_omitted_for_official_anthropic_openai() -> None:
+    assert "temperature" in request_body("moonshotai/kimi-k3.1-pro", [], "judge-answers.schema.json", 0.0)
+    assert "temperature" not in request_body("anthropic/claude-sonnet-5.5", [], "judge-answers.schema.json", 0.0)
+    assert "temperature" not in request_body("openai/gpt-6.1-sol", [], "adjudication.schema.json", 0.0)

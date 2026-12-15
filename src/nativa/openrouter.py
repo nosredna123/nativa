@@ -113,10 +113,9 @@ def provider_routing(model: str) -> dict:
 
 
 def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:
-    return {
+    body = {
         "model": model,
         "messages": messages,
-        "temperature": temperature,
         "max_tokens": 12000,
         "reasoning": {"effort": "medium", "exclude": True},
         "provider": provider_routing(model),
@@ -129,6 +128,11 @@ def request_body(model: str, messages: list[dict], schema_name: str, temperature
             },
         },
     }
+    # Anthropic and OpenAI official endpoints do not list temperature support;
+    # require_parameters would otherwise reject every routed endpoint.
+    if model.removesuffix(":batch").split("/", 1)[0] not in {"anthropic", "openai"}:
+        body["temperature"] = temperature
+    return body
 
 
 def parse_completion(response: dict) -> Completion:
