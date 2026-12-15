@@ -76,7 +76,20 @@ def build_evidence_pack(
                 else "supporting"
             )
             score = len(excerpt_signals) * 10
-            score += {"runtime_code": 30, "runtime_config": 25, "tests": 10}.get(tier, 0)
+            score += {
+                "runtime_code": 40,
+                "runtime_config": 30,
+                "deployment": 15,
+                "tests": 0,
+                "architecture_doc": -10,
+                "readme": -20,
+                "package_metadata": -15,
+            }.get(tier, 0)
+            lowered_path = relative.as_posix().lower()
+            if any(token in lowered_path for token in ("frontend", "front-end", "client/src", "web/src")):
+                score -= 25
+            if any(token in lowered_path for token in ("backend", "back-end", "server", "api", "ai-service")):
+                score += 15
             score += 10 if polarity == "counter" else 0
             candidates.append(
                 {
@@ -106,14 +119,28 @@ def build_evidence_pack(
     selected: list[dict] = []
     estimated_tokens = 0
     per_file: dict[str, int] = {}
+    tier_counts: dict[str, int] = {}
+    frontend_count = 0
+    tier_caps = {"tests": 8, "architecture_doc": 6, "readme": 4, "package_metadata": 6}
     for item in ordered:
         if per_file.get(item["path"], 0) >= 3:
+            continue
+        if tier_counts.get(item["tier"], 0) >= tier_caps.get(item["tier"], 10_000):
+            continue
+        lowered_path = item["path"].lower()
+        is_frontend = any(
+            token in lowered_path for token in ("frontend", "front-end", "client/src", "web/src")
+        )
+        if is_frontend and frontend_count >= 12:
             continue
         item_tokens = max(1, len(item["excerpt"]) // 4)
         if selected and estimated_tokens + item_tokens > max_tokens:
             continue
         selected.append(item)
         per_file[item["path"]] = per_file.get(item["path"], 0) + 1
+        tier_counts[item["tier"]] = tier_counts.get(item["tier"], 0) + 1
+        if is_frontend:
+            frontend_count += 1
         estimated_tokens += item_tokens
         if estimated_tokens >= target_tokens:
             break

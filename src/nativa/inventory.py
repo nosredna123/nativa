@@ -7,7 +7,7 @@ EXCLUDED_DIRS = {
     ".git", "node_modules", ".next", "dist", "build", "coverage", "__pycache__",
     ".venv", "venv", "vendor", "target", ".idea", ".vscode",
 }
-NOISE_DIRS = {"backup", "backups", "teste", "testes-antigos", "planning", "planejamento"}
+NOISE_DIRS = {"backup", "backups", "teste", "testes-antigos", "planning", ".planning", "planejamento", ".gsd", "specs"}
 BINARY_SUFFIXES = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".ppt", ".pptx", ".doc",
     ".docx", ".xls", ".xlsx", ".zip", ".tar", ".gz", ".mp3", ".mp4", ".bin",
