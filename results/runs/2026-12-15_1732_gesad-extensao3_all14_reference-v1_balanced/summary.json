@@ -31,9 +31,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_01-software_development_extension_lll/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_01-software_development_extension_lll/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_01-software_development_extension_lll/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_01-software_development_extension_lll/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_01-software_development_extension_lll/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_01-software_development_extension_lll/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_02-EstudaAI",
@@ -58,9 +58,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_02-EstudaAI/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_02-EstudaAI/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_02-EstudaAI/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_02-EstudaAI/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_02-EstudaAI/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_02-EstudaAI/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_03-career-path-ai",
@@ -85,9 +85,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_03-career-path-ai/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_03-career-path-ai/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_03-career-path-ai/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_03-career-path-ai/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_03-career-path-ai/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_03-career-path-ai/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_04-Bulicoso",
@@ -114,9 +114,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_04-Bulicoso/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_04-Bulicoso/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_04-Bulicoso/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_04-Bulicoso/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_04-Bulicoso/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_04-Bulicoso/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
@@ -141,9 +141,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_05-ecoroteiro-ex3/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_05-ecoroteiro-ex3/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_05-ecoroteiro-ex3/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_05-ecoroteiro-ex3/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_05-ecoroteiro-ex3/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_05-ecoroteiro-ex3/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
@@ -168,9 +168,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_07-Projeto-Research-Flow/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_07-Projeto-Research-Flow/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_07-Projeto-Research-Flow/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_07-Projeto-Research-Flow/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_07-Projeto-Research-Flow/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_07-Projeto-Research-Flow/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_08-ExamForge",
@@ -195,9 +195,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_08-ExamForge/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_08-ExamForge/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_08-ExamForge/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_08-ExamForge/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_08-ExamForge/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_08-ExamForge/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_09-SoFiA",
@@ -224,9 +224,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_09-SoFiA/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_09-SoFiA/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_09-SoFiA/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_09-SoFiA/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_09-SoFiA/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_09-SoFiA/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
@@ -253,9 +253,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_10-Extensao-3-Synapse/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_10-Extensao-3-Synapse/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2025_2-team_10-Extensao-3-Synapse/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_10-Extensao-3-Synapse/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_10-Extensao-3-Synapse/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2025_2-team_10-Extensao-3-Synapse/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2026_1-team1-foodguard",
@@ -280,9 +280,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team1-foodguard/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team1-foodguard/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team1-foodguard/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team1-foodguard/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team1-foodguard/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team1-foodguard/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2026_1-team2-revisai",
@@ -307,9 +307,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team2-revisai/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team2-revisai/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team2-revisai/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team2-revisai/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team2-revisai/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team2-revisai/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2026_1-team3-interview",
@@ -334,9 +334,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team3-interview/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team3-interview/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team3-interview/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team3-interview/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team3-interview/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team3-interview/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
@@ -361,9 +361,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI/run_manifest.json"
     },
     {
       "repository_id": "extensao3-2026_1-team5-enembot",
@@ -388,9 +388,9 @@
       "rule_set_hash": "sha256:a136684ca2caf8df7ae1b08bc39a8b5ac685239faee5ef7dd7c219e81f535d02",
       "reference_configuration": "nativa-reference-v1",
       "gate_set": "gate-set-maia-v1",
-      "verdict_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team5-enembot/verdict.json",
-      "metrics_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team5-enembot/metrics.json",
-      "manifest_path": "results/gesad-extensao3-all14-batch/extensao3-2026_1-team5-enembot/run_manifest.json"
+      "verdict_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team5-enembot/verdict.json",
+      "metrics_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team5-enembot/metrics.json",
+      "manifest_path": "results/runs/2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced/extensao3-2026_1-team5-enembot/run_manifest.json"
     }
   ],
   "total_cost_usd": 0.0,
