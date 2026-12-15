@@ -231,7 +231,7 @@ def merge_answers(judge_a: dict, judge_b: dict, adjudication: dict | None, rubri
     b_by_id = {answer["question_id"]: answer for answer in judge_b["answers"]}
     final = {}
     if adjudication and aggregation.adjudicator_scope != "none":
-        final = {answer["question_id"]: answer for answer in adjudication["answers"]}
+        final = {answer["question_id"]: answer for answer in adjudication["final_answers"]}
     merged: dict[str, RubricAnswer] = {}
     for question_id in rubric.question_ids:
         if question_id in final:
