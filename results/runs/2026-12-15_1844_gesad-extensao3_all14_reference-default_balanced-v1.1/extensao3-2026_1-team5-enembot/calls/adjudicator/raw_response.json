@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797371306-25397cea7f3853da2c1e",
+  "created": 1797371312,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"extensao3-2026_1-team5-enembot\",\n  \"commit_sha\": \"073df639f573fc01ba05d5d449908564436eecde\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": 0,\n      \"judge_b_strength\": 2,\n      \"expanded_evidence_ids\": [\"E001\", \"E023\", \"E032\", \"E043\", \"E048\"]\n    },\n    {\n      \"question_id\": \"KNOW-02\",\n      \"reason\": \"strength_gap\",\n      \"judge_a_strength\": 2,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E001\", \"E002\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"status\": \"absent\",\n      \"strength\": 0,\n      \"evidence_ids\": [\"E001\", \"E013\", \"E014\", \"E032\"],\n      \"counterevidence_ids\": [\"E012\", \"E015\", \"E016\", \"E018\", \"E043\"],\n      \"confidence\": 0.9,\n      \"rationale\": \"Deterministic question serving, theme selection, essay editing, and chat storage would remain. However, the central guided tutoring workflow depends on generated responses: both question and essay prompt endpoints invoke the LLM. The remaining content and CRUD functions do not establish that the core workflow would remain intact.\"\n    },\n    {\n      \"question_id\": \"KNOW-02\",\n      \"status\": \"present\",\n      \"strength\": 2,\n      \"evidence_ids\": [\"E010\", \"E003\", \"E004\", \"E001\", \"E002\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.85,\n      \"rationale\": \"Runtime code retrieves the current question from Supabase within the response-generation route, while tutoring and hint prompts include question context and the LLM service formats that context for generation. This supports runtime use of retrieved domain material rather than examples alone. The question does not require vector search or semantic retrieval; lookup by ID is not grounds for exclusion.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIbW61VhH8WBWsUHagI7SDl_65X0ZVMKlSXr61PJ36HUw9uvbdt4BemWCcRu8FzYrqpxAIK8MQzAuU6qV78ph3TgMIjE-rWSDazHJkSZ3zEEBvDnltzbeRElnJH8epA1D-vFM8Ec7CzTYKIcML7sTk4CxJ6TvuWf_hUQxYBp7PSm2YVyhEck-aKkRqabvdmXgyaQMMPfWkgYfFNQufYxrz2Th3U0RJm1cHhMJroBpOXAVhIXb-1fILzXW-w6YS0Sm0QoZQRak-mZ0LXJHqrF9OHSZdg5cLHfXyvN1pXhQrQkqfRcPcR1C7xMB1baIGar1UfjIfD2Hx0OsTiTiqYvCuDE3h4gcWKhroImZjJljq48Ec77jJClgv5zSpfZHg6UEzeCT4ZaiVzS5SKszU4-3OxnU4JVYA89PWtJgq7kYDli35CgTF9p0LCf_K6zaH42e7qMrCwIrr8HwIRDA8lMebdt9q4IS4AgIn39YSEkR2Pw7rFSAaAht9uxat2MuoenMoW1x6ni6jTluJw7KZBWvUsjK1VmkDo9_h3vWJ1P0YCzxGmPixq4uAanCq0CT15tc6PN4Ic4GhtzuZospNg0Lwi1DoEx76XEXKCwCDxU8HQ-o0nPJGCtHl9ao4iQ8pIbAZLnEyP1fgNk1sVn5B4cEuXncHRlE20APLKBi0hzy_bY3yWYHHsaVv7zT7sji9DSrWzqp-dE-WOBd4jQBPoLpyKSfhkSx8G1_a71HEAgC_Lzv-iZydD5dzVTzyisw57MLMZt8wOHyEr3GdsBMYl8w8O3DG6xoibtbS6NH-Ism-NvD2GkrDMUJ5ueZ3id7ecYOyTlxDM327kTX07ai8f6h8nPJ8IXpFsDcgRGM6DM1tUPIMxMibeppFX8Ppwi3injHB1IJlE_fZ-H2LdHaK98SMQLv6EaJcwzwty2JErGS95GGgASsdpQG0qO0f7LXc_C4h1B0jfvieOVUmHcxTNREBzGjDGb3--MtDqun9mroigF257LD8oPQPuVEXfgym5hAEQUoPlX7WqkQKabG7hbnI7vOBz5FCMSERSC9tQhlPDcO69HLH7es1ZB3Twne0tIQBODYEM0_mygvTf5FY8EFuhOn8ccobELvNVSYWoLs7YlquQUNT1Jz5KMpEsyIzyK-UThX3IiLe1yF5YcTH-E7_4uc1nCQdm7_Y-xNC_eUpV5yqUvguGNqhJrdp_koi8gb4lK8dh6Wgm1zdp6nyRjq9g4cUr8iS95Fk8QMcB1RhFiO4gxsyKhaxUf3A9IGa7ToDrv1SGODBN1KXb0MXSziRO17BlpkXhYBux55_RqMeMEQreUuoJjvHfKPAr71310w8SaMzkWx0cmdt-AKv6utGlkHA09DH8v75j06_uIpxzzpGY9Zmhi0uagxs9rRdavuK_I1P8kCT-VaqLgs4k3v-7fLDf31qQ-1oboR6xEmnih-uz1lmRqbtG1ubU6OxyJ1DXdB-irWh-ANlYlHcOc2Qbe0H6Leb7F55knudfKEP9iEm3xGCsbD75dlV39-DwWTQAPkP33H0EeWr-ki0Y2HUbBkAT6RA6hvBN4bxSACkauvbApfa-AYKp3TAqpadTREchYVQRpF5GUCtqes6R_Tutm_wXZOg6HFMZu7lWbh5NqQhFzlrWBT2SuApBFPOC5iJy480tJ18xmF9u4TW4TsifyzX2DDdP72FBEerxpk1ZiKKEuc9cqwnl2DXjas1Z0tjm7Yc-nSLeir40mIThnCjptRBqFCR0itTgbU-8SBR3fT8Q6Z_Uo7flQ0Fgm14JLND7TWhnnOAOmp3eUXf50U9C4vCFB8FFb8dVl87gTsqBfafTrs1_Njh1Gi3yXwxsGhxhwLn6CHK2AbPMk3BO2DLgcE1i5CkcgbK1H-1jnwt2NRQuLIUHbVafvdCx500rphHzzJpPVNXzuNglRlNf6HoV_w1zBXBAknY51p2OG8X_BrAuSV5Benx7xX74fqsepK3nPXaeSmySKSTD-cxKBtpCLeSTGOQ3HDQ4GUaZ8d-Qtd5KfXwrCVxHcsfr2-QfL2kpcx5IWPuFeQQHVrnduKcsjp55K8QKwYGanFSxuhHcfW8VqKhWzGTIZAcSyf4dowDD78siDySPZTkGQKyE021C0iOPoJw4erZpswPNjjR_fGO3DQrJQZ8f8JQBuT2sjOZojZm_vZppY1CU1g8k9JQdCutbRIlbjnIR58IQdmk3b1qDCe2HuyWAX2OBI4Jk2MPoDJ6xJn4iAJk4CDtua1wODg1OJ-ZTVhLS0UBQdhqwy9oV8OJbbZnJIx9S_edZCYOSu49CYLrau1w8OpB3YotfAwTx51p8TvPmEXjJCWcXSrBj4NK0oXtWTuE56wQYIfQUNMSzXWEgrknfJ0UiguOVgmjsB3vXmTdontiyU2V-8kxqTkGRatwB2kYZi8yRzv5Jff7sSjAKEauUDEOt_miy58OGESv2Cs6nujMNyabBnCEDHwufgY_eawIVCL8lU_6NI2iU5t8EMYW4nntXSEDhaL5RidsJau6tClv4DpUtQSJCiMp8P2ggcCeBhikDfWdv4QRahtfReEqOF2F5aFu165iVLm5zGRiCEsInggLFazcdfaiCB1zOmmQz835Gt8CJEglSLI-h1XMvHFul3ZYYD1O0ixTsNRtxAA85XcrwRHPqiksa9hI4XvfdsByR8-ENros64Wgx71E29xonOy1ucTzYUulqjyMzUlZ-j6_eO60TnqjaMRFp3A-3PQSC0J4L991WkEJOAPtkQHv4mwPvN8PHCAvQ6AGNvzuxKdGDx67kmrboBVwmohaiETcAh-CChsj0YkZHjC3jJ9gUNikBXDuyorWrSnblfAwsDM4Mx_gwaQQSeG5M3tGwYDdhohVxaZig_Fg-esmOweuHFvXPfTcsFtDB6rQCN1GTwZ5okkBl_bS3NxULYNIDnInn58SmIuzcIOY437jj8k7y1hfO7000kVpBH3tjr5fNexlo6yrjRWiJBC1usbUZnWdwFoeZYLexvTRrQORN-qK0qiVjCh-PlvFh5PbvSbXlmNxPfRxKXnSOcQ2fXBriPJ_K2F-r8tUdzK4vyWxyIBEQMehUl41Xb_4tOj77Qd4Ysk9MLXrwN2o6DAEE4kOdMUzX33lmZAwbhook9WbgJDNFdP8VsklPgbFh_JPdBQsaCmLAV_y_NzszsxKe6Kmu5Hvli9dotRs62mtPtBwre451lt2BkJKi6PtYcvPzqh0l3I4FTxtW36fRONQN9cZc6zQyBCOiFmM5_WUTJcn8lBC4Qeg7gK4VLtAf_p21jdnOKDyw4dAguNp0FvP6pgsj6kJ7-aooq_BAI_l6QAodB3qUeqvJ7TH36Q8DcYu9x5qTXXYtqj7aS9aBOm65EXfvc24r75aM7C58PISB49kRlTb85L69TBrPHZTc44ev5ndZdBiKgvxue73XblEyiIYaHdhOKNgLNFuyDTkWFO6Gmh7sCQcHArymQjplKddyMlIvir9FWCnMAhimBUe0SS2kpAKH-F7-OQbx0_YHIEWMRXQ2Oax11Uo-dBIdwXcroLN6BZiZFiU9QUr2LBILJ8tPaec9i0zL05j0qCrpMVN5GQ8SCHIwAUWIQMMxqgT5v3RwqzBZh_F_f9OG3esy0culGUMj62NJ4EXHel6ziRzWiruT8jD-glEJSSc6JC9W3MIJo-UlceVhSjHO0tfkF85zpaOIvD3qoS65SvaOZvGF0KHSHu4pZfStnnId-9grYEjpr92D6txnMZJlhN5Qf_2l0i1CkAbWx1MXO9ivVNkyIjvxLL9zHuKVmKySsTWv-RsDprdzjyr64gbo-jzE7A32YcFwVNHSavebl4XzawSe0kWHERZNGeG7AmXAmRuLd9WUlrDIEPvro=",
+            "id": "rs_09c58f8471acaf3c016b21b5b1707087d191b3b196b3a9b2ff",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 22675,
+    "completion_tokens": 625,
+    "total_tokens": 23300,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 87,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}

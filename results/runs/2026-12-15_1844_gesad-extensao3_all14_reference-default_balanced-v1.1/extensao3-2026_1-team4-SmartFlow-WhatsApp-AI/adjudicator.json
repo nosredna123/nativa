@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+  "commit_sha": "2bb4170f359b05a180b10fc3285f681c41897e95",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "ORCH-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "GOV-01",
+      "reason": "low_confidence",
+      "judge_a_strength": 0,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "FAM-RAG",
+      "reason": "strength_gap",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E002",
+        "E008",
+        "E032",
+        "E037",
+        "E042",
+        "E043"
+      ],
+      "confidence": 0.95,
+      "rationale": "Webhook handling, persistence, locks, and bot administration would remain, but they support the LLM-driven conversation workflow. Removing inference removes its response-generation step; the remaining infrastructure does not preserve the core workflow intact."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E018",
+        "E019"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "The invoked agent can dynamically select direct answering, knowledge retrieval, or feedback using registered tools. This satisfies runtime routing, even though explicit replanning, strategy-changing retries, and repair are not demonstrated."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E018",
+        "E019"
+      ],
+      "confidence": 0.84,
+      "rationale": "Tool use is implemented but limited to conditional knowledge lookup and feedback. Agent invocation continues when tool loading fails, and the tool descriptions explicitly reserve retrieval for selected questions. The evidence does not establish broad tool execution or core workflow dependence on tools."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E002",
+        "E003",
+        "E018",
+        "E019",
+        "E031"
+      ],
+      "confidence": 0.92,
+      "rationale": "Tool descriptions provide behavioral guidance, but no check enforces compliance. Active-prompt and configuration checks validate readiness rather than LLM behavior, and the agent's final content is returned without a demonstrated behavioral validator or safety check."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E022",
+        "E023",
+        "E024"
+      ],
+      "confidence": 0.86,
+      "rationale": "Embedding storage and similarity retrieval establish a real knowledge-access subsystem, but retrieval is an optional agent tool rather than a required grounding stage. The shown architecture centers on conversational response generation with history; the evidence does not establish retrieval as its dominant emphasis."
+    }
+  ]
+}
