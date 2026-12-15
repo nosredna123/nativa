@@ -42,6 +42,17 @@ def normalize_answers(document: dict, *, adjudication: bool = False) -> list[dic
     repairs = []
     for answer in answers:
         strength = answer.get("strength")
+        if answer.get("status") == "absent" and strength and not answer.get("evidence_ids"):
+            repairs.append({
+                "question_id": answer.get("question_id"),
+                "field": "strength",
+                "from": strength,
+                "to": 0,
+                "strength": 0,
+                "rule": "uncited_absent_strength_to_zero",
+            })
+            answer["strength"] = 0
+            strength = 0
         expected = "unknown" if strength is None else "absent" if strength == 0 else "present"
         if answer.get("status") != expected:
             repairs.append({

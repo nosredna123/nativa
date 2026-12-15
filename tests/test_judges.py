@@ -188,3 +188,12 @@ def test_provider_schema_requires_every_object_property() -> None:
     schema = body["response_format"]["json_schema"]["schema"]
     disputes = schema["properties"]["disputes"]["items"]
     assert set(disputes["required"]) == set(disputes["properties"])
+
+
+def test_uncited_absent_positive_strength_normalizes_to_zero() -> None:
+    document = {"answers": [{"question_id": "GOV-03", "status": "absent", "strength": 1,
+                             "evidence_ids": []}]}
+    repairs = normalize_answers(document)
+    assert document["answers"][0]["strength"] == 0
+    assert document["answers"][0]["status"] == "absent"
+    assert repairs[0]["rule"] == "uncited_absent_strength_to_zero"
