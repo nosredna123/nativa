@@ -1,0 +1,492 @@
+{
+  "answers": [
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E010",
+        "E011"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Gemini is invoked directly in runtime services for search-keyword extraction, document chat/summarization, and LaTeX writing, with views calling these services.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E010",
+        "E011",
+        "E012"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "Summaries, chat answers, and formatted LaTeX are model-generated, while model-derived keywords drive article search. Search has a raw-query fallback, but the other core outputs do not.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E010",
+        "E011"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "The cited flows remain fixed: keywords feed a predetermined search, and generated text feeds predetermined cleanup/compilation. No model-selected branch, next step, or workflow route is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E012"
+      ],
+      "question_id": "GATE-04",
+      "rationale": "Few-shot generation and structured article summaries are content generation, not LLM task planning, decomposition, delegation, replanning, or iterative problem solving.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E006",
+        "E008",
+        "E016"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "Article text obtained from URLs or PDFs and explicit chat history are incorporated into runtime Gemini prompts, integrating document context and session observations into generation.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E009",
+        "E010"
+      ],
+      "question_id": "GATE-06",
+      "rationale": "Gemini's keywords parameterize the subsequent Semantic Scholar API search. The tool and sequence are fixed, and failure falls back to the original query.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E011"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "A deterministic shell and search fallback remain, but the analyzer's generated answers and writer's formatted output lose their core behavior without the LLM.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E010",
+        "E011"
+      ],
+      "question_id": "GATE-08",
+      "rationale": "LLM generation is embedded in all three principal research functions rather than being an optional accessory; only keyword extraction has a clear non-LLM fallback.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E010",
+        "E011"
+      ],
+      "question_id": "ORCH-01",
+      "rationale": "The evidence shows request/response chat and fixed service pipelines, not an execution loop that autonomously chooses its next step from prior model output or observations.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "ORCH-02",
+      "rationale": "No planner, executor, critic, agent delegation, or specialized-role coordination appears; prompt personas such as LaTeX specialist do not constitute delegated agents.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "Runtime recovery is limited to fixed failure fallbacks: original-query search after Gemini errors and Wayback retrieval after direct PDF download failure.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E010"
+      ],
+      "question_id": "TOOL-01",
+      "rationale": "SUMMARY_SCHEMA constrains model output, not a tool interface. External APIs are called directly, with no function calling, MCP, or LLM-exposed typed tool schema shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E006",
+        "E010",
+        "E015"
+      ],
+      "question_id": "TOOL-02",
+      "rationale": "Core exploration depends on Semantic Scholar API access, and analysis depends on external URL/PDF retrieval, making external data access integral to runtime behavior.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E008"
+      ],
+      "question_id": "TOOL-03",
+      "rationale": "Basic input validation, JSON recovery, an HTTP timeout, and retrieval fallback exist. The LaTeX balance check only warns, and no broader sandbox or permission system is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.78,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E010",
+        "E015"
+      ],
+      "question_id": "KNOW-01",
+      "rationale": "The explorer implements structured runtime retrieval from Semantic Scholar using generated keywords and filters. No repository-managed embedding, vector index, or ingestion pipeline is shown.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E006",
+        "E008",
+        "E016"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "Retrieved or uploaded article content is extracted at runtime and supplied to Gemini for summaries and document-grounded chat, rather than being used only offline.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E015"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Citation-count ranking is result ordering, not answer citation or provenance control. No grounding checks, source-linked outputs, freshness controls, or index versioning are shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E008",
+        "E022"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "The chat endpoint accepts message history, and the backend explicitly serializes user/assistant turns into the next prompt, managing context beyond a single isolated prompt.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E008"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "History is supplied with the current chat request and rebuilt into a prompt; no database or other persistence across sessions, users, tasks, or runs is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002"
+      ],
+      "question_id": "MEM-03",
+      "rationale": "The cited memory handling only concatenates messages. No summarization, forgetting, relevance decay, versioning, privacy, or memory-retrieval policy is implemented in the evidence.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E007"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "Runtime LLM handling includes a required summary schema, JSON extraction fallback, strict output rules, LaTeX cleanup, and balance validation, although the latter only prints warnings.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E017",
+        "E018",
+        "E019"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "Login and registration forms alone do not demonstrate backend access control, permission boundaries, or human approval for consequential actions.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E007"
+      ],
+      "question_id": "GOV-03",
+      "rationale": "Output parsing and LaTeX checks are localized safeguards; no central auditability, compliance, explainability, or domain-risk architecture is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004"
+      ],
+      "question_id": "OBS-01",
+      "rationale": "Console prints report errors or progress, but no structured tracing of prompts, model/tool steps, cost, latency, or errors with run/step identifiers is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "OBS-02",
+      "rationale": "No checkpoints, replay mechanism, decision-provenance record, or sufficient execution logging for reconstructing a run appears in the cited evidence.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007",
+        "E025"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "A warning-only LaTeX check and generic frontend Analytics do not establish LLM evaluation, drift detection, feedback analysis, monitoring, or enforced quality gates.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002"
+      ],
+      "question_id": "ADAPT-01",
+      "rationale": "Chat history conditions later prompts, but no explicit adaptation from feedback, outcomes, corrections, or evaluation signals is implemented.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "Failure triggers fixed fallback paths: the original search query after LLM failure and Wayback retrieval after direct-download failure. No broader dynamic routing is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007"
+      ],
+      "question_id": "ADAPT-03",
+      "rationale": "The LaTeX validator merely warns and does not revise output. No reflection, self-repair, plan revision, or learning changes later execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E006",
+        "E008",
+        "E013",
+        "E016",
+        "E020"
+      ],
+      "question_id": "MULTI-01",
+      "rationale": "PDF uploads and article URLs are processed in the runtime analyzer/chat path, including downloading and extracting document text for subsequent LLM use.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E011"
+      ],
+      "question_id": "MULTI-02",
+      "rationale": "The writer coordinates generated LaTeX cleanup and PDF generation as its core output, rather than returning only plain text.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007",
+        "E016"
+      ],
+      "question_id": "MULTI-03",
+      "rationale": "PDF handling is text-extraction preprocessing and PDF output is formatting/compilation; no central reasoning across distinct modalities is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E010",
+        "E011"
+      ],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "The architecture consists of fixed request-driven service pipelines, with no autonomous planning, delegation, or multi-step agent execution emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E010"
+      ],
+      "question_id": "FAM-RAG",
+      "rationale": "Structured search and document context support the application, but retrieval grounding is not shown as the dominant architecture across search, chat/summary, and writing.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E006",
+        "E010"
+      ],
+      "question_id": "FAM-TOOL",
+      "rationale": "External retrieval and file processing are important supporting actions, but fixed API calls do not make tool-mediated execution the dominant architectural emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E007"
+      ],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Localized output schemas and validation do not establish governance, risk control, auditability, or human oversight as the dominant architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002"
+      ],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Only per-request chat-history construction is shown; persistent context or memory is not a dominant architectural concern.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006"
+      ],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "Fixed fallbacks do not amount to durable workflow execution; no state machine, checkpoints, replay, durable retries, or plan repair is evidenced.",
+      "status": "absent",
+      "strength": 0
+    }
+  ],
+  "commit_sha": "13f8ee0c5dc3ce2d2e682c600c70dd0979d1c114",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}

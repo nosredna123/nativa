@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
+  "commit_sha": "df44b480450747308990ca2a036fc2753a5e7d51",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E002",
+        "E003",
+        "E008",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E020"
+      ]
+    },
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E002",
+        "E003",
+        "E008",
+        "E010",
+        "E011",
+        "E013",
+        "E020"
+      ]
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E002",
+        "E003"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E008",
+        "E020"
+      ],
+      "counterevidence_ids": [
+        "E010",
+        "E011",
+        "E012",
+        "E013"
+      ],
+      "confidence": 0.77,
+      "rationale": "Deterministic browsing, filtering, login, and profile interfaces would remain. However, their existence does not establish that the core workflow would remain intact: the stated central outcome is AI-personalized itineraries, corroborated by runtime integration of user profiles, retrieval, and contextual chat. Removing the LLM would remove that central personalized assistance workflow."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E008",
+        "E020"
+      ],
+      "counterevidence_ids": [
+        "E010",
+        "E011",
+        "E013"
+      ],
+      "confidence": 0.76,
+      "rationale": "The evidence places LLM-based personalization at the center of the product objective and connects it to profile-aware retrieval and conversation at runtime. Conventional exploration and profile pages are meaningful counterevidence, but coexistence with those pages does not make the LLM mainly an optional supporting add-on."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.97,
+      "rationale": "Runtime branches select greeting, complete-profile, or missing-profile system prompts. They also skip retrieval for greetings and select profile-derived versus message-derived retrieval queries. This directly demonstrates context-based prompt and strategy routing; model switching or failure-based routing is not required by the question."
+    }
+  ]
+}
