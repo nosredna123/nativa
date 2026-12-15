@@ -44,6 +44,9 @@ class RuleSet:
     family_secondary_min_score: float = 0.55
     family_secondary_max_gap: float = 0.12
     family_min_dominance: int = 2
+    family_label_mode: str = "legacy"  # legacy | rank_threshold
+    family_diffuse_min_score: float = 0.40
+    family_diffuse_max_gap: float = 0.05
     trait_min_score: float = 0.55
     confidence_coverage_weight: float = 0.55
     confidence_agreement_weight: float = 0.30
@@ -66,11 +69,14 @@ class RuleSet:
             raise ValueError("unknown_policy must be strict, balanced, or lenient")
         if self.counterevidence_policy not in {"both_block", "either_block", "ignore"}:
             raise ValueError("counterevidence_policy must be both_block, either_block, or ignore")
+        if self.family_label_mode not in {"legacy", "rank_threshold"}:
+            raise ValueError("family_label_mode must be legacy or rank_threshold")
         for name in (
             "integration_dimension_min_score", "family_profile_weight",
             "family_dominance_weight", "family_primary_min_score",
             "family_primary_alt_min_score", "family_primary_alt_min_margin",
             "family_secondary_min_score", "family_secondary_max_gap",
+            "family_diffuse_min_score", "family_diffuse_max_gap",
             "trait_min_score", "confidence_coverage_weight",
             "confidence_agreement_weight", "confidence_answer_weight",
         ):
@@ -102,6 +108,12 @@ class RuleSet:
 
 PRESETS: dict[str, RuleSet] = {
     "balanced": RuleSet(),
+    "balanced-v1.1": RuleSet(
+        name="balanced", version="1.1", family_label_mode="rank_threshold",
+        family_primary_min_score=0.40, family_primary_alt_min_score=0.40,
+        family_primary_alt_min_margin=0.0, family_secondary_min_score=0.35,
+        family_secondary_max_gap=0.12, family_min_dominance=2,
+    ),
     "strict": RuleSet(
         name="strict", dynamic_min_strength=3, integration_min_strength=3,
         integration_dimension_min_score=0.80, unknown_policy="strict",

@@ -1,0 +1,100 @@
+[
+  {
+    "repository_id": "extensao3-2025_2-team_01-software_development_extension_lll",
+    "paradigm": "borderline",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_04-Bulicoso",
+    "paradigm": "llm_native",
+    "family_status": "primary_identified",
+    "primary_family": "rag_centric",
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_08-ExamForge",
+    "paradigm": "insufficient_evidence",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_09-SoFiA",
+    "paradigm": "llm_native",
+    "family_status": "primary_identified",
+    "primary_family": "tool_heavy",
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+    "paradigm": "llm_native",
+    "family_status": "primary_identified",
+    "primary_family": "rag_centric",
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2026_1-team1-foodguard",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2026_1-team2-revisai",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2026_1-team3-interview",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+    "paradigm": "llm_native",
+    "family_status": "undetermined",
+    "primary_family": null,
+    "secondary_families": []
+  },
+  {
+    "repository_id": "extensao3-2026_1-team5-enembot",
+    "paradigm": "llm_based",
+    "family_status": "not_applicable",
+    "primary_family": null,
+    "secondary_families": []
+  }
+]

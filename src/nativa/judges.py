@@ -311,18 +311,35 @@ def build_verdict(
     ranked = sorted(families.items(), key=lambda item: item[1], reverse=True)
     family_entries = []
     primary_assigned = False
-    for family, score in ranked:
-        label = "none"
-        if paradigm_value == "llm_native" and dominance[family] >= rules.family_min_dominance:
-            margin = score - ranked[1][1] if len(ranked) > 1 else score
-            if not primary_assigned and (score >= rules.family_primary_min_score or (score >= rules.family_primary_alt_min_score and margin >= rules.family_primary_alt_min_margin)):
-                label = "primary"
+    family_status = "not_applicable"
+    if getattr(rules, "family_label_mode", "legacy") == "rank_threshold":
+        if paradigm_value == "llm_native" and ranked:
+            top_family, top_score = ranked[0]
+            if dominance[top_family] >= rules.family_min_dominance and top_score >= rules.family_primary_min_score:
                 primary_assigned = True
-            elif score >= rules.family_secondary_min_score or (ranked and ranked[0][1] - score <= rules.family_secondary_max_gap):
+                family_status = "primary_identified"
+            elif len(ranked) > 1 and ranked[0][1] >= rules.family_diffuse_min_score and ranked[1][1] >= rules.family_diffuse_min_score and ranked[0][1] - ranked[1][1] <= rules.family_diffuse_max_gap:
+                family_status = "diffuse_multi_family"
+            else:
+                family_status = "undetermined"
+        for index, (family, score) in enumerate(ranked):
+            label = "none"
+            if primary_assigned and index == 0:
+                label = "primary"
+            elif primary_assigned and index > 0 and dominance[family] >= rules.family_min_dominance and score >= rules.family_secondary_min_score and ranked[0][1] - score <= rules.family_secondary_max_gap:
                 label = "secondary"
-        family_entries.append(
-            {"family": family, "score": round(score, 4), "dominance_strength": dominance[family], "label": label}
-        )
+            family_entries.append({"family": family, "score": round(score, 4), "dominance_strength": dominance[family], "label": label})
+    else:
+        for family, score in ranked:
+            label = "none"
+            if paradigm_value == "llm_native" and dominance[family] >= rules.family_min_dominance:
+                margin = score - ranked[1][1] if len(ranked) > 1 else score
+                if not primary_assigned and (score >= rules.family_primary_min_score or (score >= rules.family_primary_alt_min_score and margin >= rules.family_primary_alt_min_margin)):
+                    label = "primary"; primary_assigned = True
+                elif score >= rules.family_secondary_min_score or (ranked and ranked[0][1] - score <= rules.family_secondary_max_gap):
+                    label = "secondary"
+            family_entries.append({"family": family, "score": round(score, 4), "dominance_strength": dominance[family], "label": label})
+        family_status = "primary_identified" if primary_assigned else ("undetermined" if paradigm_value == "llm_native" else "not_applicable")
     known = [answer for answer in answers.values() if answer.strength is not None]
     coverage = len(known) / len(answers)
     agreement = 1 - (len(disputes) / len(rubric.question_ids))
@@ -352,6 +369,7 @@ def build_verdict(
         "confidence": confidence,
         "dimensions": dimensions,
         "families": family_entries,
+        "family_status": family_status,
         "cross_cutting_traits": [
             trait
             for trait, dimension in (
