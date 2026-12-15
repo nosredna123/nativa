@@ -1,0 +1,1 @@
+{"repositories":[{"expected":{"families":["agentic","tool_heavy"],"paradigm":"llm_native"},"id":"example-agent","path":".","ref":"main","url":"https://github.com/owner/repository"},{"url":"https://github.com/owner/another-repository"}],"schema_version":"1.0"}

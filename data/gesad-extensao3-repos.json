@@ -1,0 +1,74 @@
+{
+  "repositories": [
+    {
+      "id": "extensao3-2025_2-team_01-software_development_extension_lll",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_01-software_development_extension_lll",
+      "ref": "56c95468fee5c1b0e76948b3884d651990e2d803"
+    },
+    {
+      "id": "extensao3-2025_2-team_02-EstudaAI",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI",
+      "ref": "00ceb83a973d0d2a26ed708bd562cf12b3456b51"
+    },
+    {
+      "id": "extensao3-2025_2-team_03-career-path-ai",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_03-career-path-ai",
+      "ref": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19"
+    },
+    {
+      "id": "extensao3-2025_2-team_04-Bulicoso",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_04-Bulicoso",
+      "ref": "719b0b1e76b9cbab2f312b8b82b80a29caea0bde"
+    },
+    {
+      "id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_05-ecoroteiro-ex3",
+      "ref": "df44b480450747308990ca2a036fc2753a5e7d51"
+    },
+    {
+      "id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_07-Projeto-Research-Flow",
+      "ref": "13f8ee0c5dc3ce2d2e682c600c70dd0979d1c114"
+    },
+    {
+      "id": "extensao3-2025_2-team_08-ExamForge",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_08-ExamForge",
+      "ref": "34c7c0eddec10e6a9a0e5d39a7110b3248d6de24"
+    },
+    {
+      "id": "extensao3-2025_2-team_09-SoFiA",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_09-SoFiA",
+      "ref": "a6eaad8abcc0f0188f5c536b47520bc11b7bfa35"
+    },
+    {
+      "id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+      "url": "https://github.com/gesad-lab/extensao3-2025_2-team_10-Extensao-3-Synapse",
+      "ref": "b3f606e4e26f5580316898f2a9a1020e6ac5463b"
+    },
+    {
+      "id": "extensao3-2026_1-team1-foodguard",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team1-foodguard",
+      "ref": "afacdd51777047ace22e6ec38ed1af593bbad844"
+    },
+    {
+      "id": "extensao3-2026_1-team2-revisai",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team2-revisai",
+      "ref": "b42f60eb3762e56bdc842b700f2c0837081c9de7"
+    },
+    {
+      "id": "extensao3-2026_1-team3-interview",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team3-interview",
+      "ref": "9d78b1b335a56befe43c0d10487ea8e98dd0183a"
+    },
+    {
+      "id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+      "ref": "2bb4170f359b05a180b10fc3285f681c41897e95"
+    },
+    {
+      "id": "extensao3-2026_1-team5-enembot",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team5-enembot",
+      "ref": "073df639f573fc01ba05d5d449908564436eecde"
+    }
+  ]
+}
