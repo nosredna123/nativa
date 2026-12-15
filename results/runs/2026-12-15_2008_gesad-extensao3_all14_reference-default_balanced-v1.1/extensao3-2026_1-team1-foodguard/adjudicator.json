@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team1-foodguard",
+  "commit_sha": "afacdd51777047ace22e6ec38ed1af593bbad844",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "ORCH-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E028",
+        "E016",
+        "E029",
+        "E011",
+        "E018",
+        "E032",
+        "E049"
+      ],
+      "confidence": 0.95,
+      "rationale": "Authentication, health-profile management, chat-history operations, and barcode decoding would remain. However, the central workflow culminates in an LLM-produced personalized food-safety assessment or follow-up answer. Those deterministic supporting features do not preserve that core workflow when the LLM is removed."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E020",
+        "E026",
+        "E014",
+        "E015"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.92,
+      "rationale": "Work is divided between a main food-safety/conversation model and a specialized auxiliary model that extracts additions and removals to durable user context. The extractor runs separately in parallel, and its stored facts support the main model. This satisfies decomposition among specialized roles without requiring planner/executor delegation; it does not establish a more elaborate autonomous multi-agent system."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E028",
+        "E016",
+        "E014",
+        "E003",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Runtime model interfaces accept food ingredients, user anamnesis, and food context; the persistent context model also describes injection of accumulated user facts into the main prompt. Project documentation connects externally retrieved product ingredients to the safety assessment. An indexed or vector retrieval pipeline is not required by this question. Strength is limited to 2 because the excerpts do not expose the complete retrieval-to-model invocation wiring, and interface declarations or documentation alone do not establish the strongest implementation level."
+    }
+  ]
+}
