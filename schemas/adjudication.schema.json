@@ -247,6 +247,7 @@
             "if": {
               "properties": {
                 "strength": {
+                  "type": "integer",
                   "minimum": 1
                 }
               }
