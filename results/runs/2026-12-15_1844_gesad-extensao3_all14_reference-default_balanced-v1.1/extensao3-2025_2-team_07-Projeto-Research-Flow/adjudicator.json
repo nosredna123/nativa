@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+  "commit_sha": "13f8ee0c5dc3ce2d2e682c600c70dd0979d1c114",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-06",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E009",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.97,
+      "rationale": "Gemini generates search terms and embedded filters; executable code parses that output and passes it as the query argument to the article-search service. This is LLM parameterization of service execution even though code fixes the service and execution order. The fallback to the original query does not negate the normal LLM-driven path."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E010",
+        "E015"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "External data access is central to article exploration: the runtime invokes the search service with the generated query, and documentation identifies Semantic Scholar as its source. Analyzer code also downloads external article content. Deterministic invocation does not make these core external operations absent."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E010",
+        "E015",
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "The application implements structured retrieval of academic articles through Semantic Scholar and an external-document download path. Structured retrieval is explicitly within the question's scope; a local index or embeddings are not required. No vector-indexing capability is established."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E006",
+        "E008",
+        "E012",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "The analyzer documentation explicitly traces URL/PDF text extraction into the Gemini summarization prompt. Runtime excerpts corroborate external downloading, document extraction/chat endpoints, and Gemini generation. The complete article-to-prompt assignment is not shown, limiting confidence, but the evidence supports runtime document grounding. Whether explorer search results are fed back to its keyword-generating LLM does not resolve the separate analyzer path."
+    }
+  ]
+}
