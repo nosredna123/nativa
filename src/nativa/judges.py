@@ -36,7 +36,28 @@ def _validate_schema(document: dict, schema_name: str) -> None:
         raise JudgeValidationError("; ".join(error.message for error in errors))
 
 
-def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool = False) -> None:
+def normalize_answers(document: dict, *, adjudication: bool = False) -> list[dict]:
+    """Deterministically align status with strength and record every repair."""
+    answers = document.get("final_answers" if adjudication else "answers", [])
+    repairs = []
+    for answer in answers:
+        strength = answer.get("strength")
+        expected = "unknown" if strength is None else "absent" if strength == 0 else "present"
+        if answer.get("status") != expected:
+            repairs.append({
+                "question_id": answer.get("question_id"),
+                "field": "status",
+                "from": answer.get("status"),
+                "to": expected,
+                "strength": strength,
+                "rule": "status_from_strength",
+            })
+            answer["status"] = expected
+    return repairs
+
+
+def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool = False) -> list[dict]:
+    repairs = normalize_answers(document, adjudication=adjudication)
     _validate_schema(document, "adjudication.schema.json" if adjudication else "judge-answers.schema.json")
     answers = document["final_answers"] if adjudication else document["answers"]
     ids = [answer["question_id"] for answer in answers]
@@ -59,6 +80,7 @@ def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool 
                 raise JudgeValidationError(
                     f"{answer['question_id']} strength {strength} lacks runtime evidence"
                 )
+    return repairs
 
 
 def compare_judges(judge_a: dict, judge_b: dict) -> list[dict]:
@@ -289,7 +311,7 @@ def _manifest(
     *, pack: dict, config: Config, mode: str, key: str, started_at: str,
     status: str, calls: list[dict], cache_hit: bool = False,
     disputes: list[dict] | None = None, pending_role: str | None = None,
-    verdict: dict | None = None,
+    verdict: dict | None = None, normalization_repairs: list[dict] | None = None,
 ) -> dict:
     config_dict = asdict(config)
     manifest = {
@@ -324,6 +346,7 @@ def _manifest(
         "pending_role": pending_role,
         "verdict_paradigm": verdict.get("paradigm") if verdict else None,
         "verdict_confidence": verdict.get("confidence") if verdict else None,
+        "normalization_repairs": normalization_repairs or [],
         "status": status,
     }
     return manifest
@@ -333,6 +356,7 @@ def _write_manifest_and_metrics(
     *, output_dir: Path, pack: dict, config: Config, mode: str, key: str,
     started_at: str, status: str, calls: list[dict], judge_a=None, judge_b=None,
     adjudication=None, disputes=None, verdict=None, pending_role=None,
+    normalization_repairs=None,
 ) -> dict:
     manifest = _manifest(
         pack=pack, config=config, mode=mode, key=key, started_at=started_at,
@@ -344,7 +368,7 @@ def _write_manifest_and_metrics(
     metrics = build_metrics(
         pack=pack, calls=calls, judge_a=judge_a, judge_b=judge_b,
         adjudication=adjudication, disputes=disputes, verdict=verdict,
-        generated_at=_now(),
+        normalization_repairs=normalization_repairs, generated_at=_now(),
     )
     _validate_schema(metrics, "metrics.schema.json")
     _write_json(output_dir / "metrics.json", metrics)
@@ -407,7 +431,14 @@ def _execute_role(
     if resume and result_path.exists():
         document = _load_json(result_path)
         assert document is not None
-        completion = Completion(document, None, {}, None, None)
+        raw = _load_json(output_dir / "calls" / role / "raw_response.json") or {}
+        usage = raw.get("usage") or {}
+        completion = Completion(
+            document, raw.get("provider"), usage, usage.get("cost"), raw.get("id"),
+            {"response_id": raw.get("id"), "response_model": raw.get("model"),
+             "provider": raw.get("provider"), "usage": usage, "resumed_from_file": True},
+            None, raw or None,
+        )
         resumed_body = request_body(model, messages, schema_name, temperature)
         if mode == "sync":
             resumed_body["model"] = model.removesuffix(":batch")
@@ -490,6 +521,7 @@ def classify_evidence(
             }
 
     calls: list[dict] = []
+    normalization_repairs: list[dict] = []
     completions: dict[str, Completion] = {}
     for role, model in (("judge_a", config.judge_a_model), ("judge_b", config.judge_b_model)):
         executed = _execute_role(
@@ -513,7 +545,9 @@ def classify_evidence(
             )
             return {"status": "pending_batch", "pending_role": role, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
         completion, call = executed
-        validate_answers(completion.document, evidence_pack)
+        repairs = validate_answers(completion.document, evidence_pack)
+        normalization_repairs.extend({"role": role, **repair} for repair in repairs)
+        _write_json(output_dir / f"{role}.json", completion.document)
         completions[role] = completion
         calls.append(call)
 
@@ -548,7 +582,8 @@ def classify_evidence(
             return {"status": "pending_batch", "pending_role": "adjudicator", "disputes": disputes, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
         completion, call = executed
         completion.document["disputes"] = disputes
-        validate_answers(completion.document, evidence_pack, adjudication=True)
+        repairs = validate_answers(completion.document, evidence_pack, adjudication=True)
+        normalization_repairs.extend({"role": "adjudicator", **repair} for repair in repairs)
         _write_json(output_dir / "adjudicator.json", completion.document)
         adjudication = completion.document
         calls.append(call)
@@ -562,6 +597,7 @@ def classify_evidence(
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)
+    _write_json(output_dir / "normalization.json", {"repairs": normalization_repairs, "repair_count": len(normalization_repairs)})
     total_cost = round(sum(float(call.get("cost_usd") or 0) for call in calls), 8)
     _write_manifest_and_metrics(
         output_dir=output_dir, pack=evidence_pack, config=config, mode=mode,
@@ -569,6 +605,7 @@ def classify_evidence(
         judge_a=completions["judge_a"].document,
         judge_b=completions["judge_b"].document,
         adjudication=adjudication, disputes=disputes, verdict=verdict,
+        normalization_repairs=normalization_repairs,
     )
     if total_cost > config.max_cost_per_repository_usd:
         raise JudgeValidationError(

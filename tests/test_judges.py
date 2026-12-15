@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from nativa.config import Config
-from nativa.judges import JudgeValidationError, classify_evidence, compare_judges, validate_answers
+from nativa.judges import JudgeValidationError, classify_evidence, compare_judges, normalize_answers, validate_answers
 from nativa.openrouter import OpenRouterClient, provider_safe_schema, request_body
 from nativa.prompts import rubric_questions
 from nativa.rubric import QUESTION_IDS
@@ -172,3 +172,12 @@ def test_temperature_omitted_for_official_anthropic_openai() -> None:
     assert "temperature" in request_body("moonshotai/kimi-k3.1-pro", [], "judge-answers.schema.json", 0.0)
     assert "temperature" not in request_body("anthropic/claude-sonnet-5.5", [], "judge-answers.schema.json", 0.0)
     assert "temperature" not in request_body("openai/gpt-6.1-sol", [], "adjudication.schema.json", 0.0)
+
+
+def test_normalize_status_from_strength_records_repair() -> None:
+    document = judge_document("judge_b", "model-b")
+    answer = document["answers"][0]
+    answer.update({"status": "absent", "strength": 1, "evidence_ids": ["E001"]})
+    repairs = normalize_answers(document)
+    assert answer["status"] == "present"
+    assert repairs[0]["rule"] == "status_from_strength"
