@@ -697,6 +697,14 @@
           "type": "string"
         }
       }
+    },
+    "family_status": {
+      "enum": [
+        "primary_identified",
+        "undetermined",
+        "diffuse_multi_family",
+        "not_applicable"
+      ]
     }
   },
   "required": [
