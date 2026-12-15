@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+  "commit_sha": "13f8ee0c5dc3ce2d2e682c600c70dd0979d1c114",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-06",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E001",
+        "E009",
+        "E010"
+      ]
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E006",
+        "E010",
+        "E015",
+        "E028"
+      ]
+    },
+    {
+      "question_id": "KNOW-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E009",
+        "E010",
+        "E015",
+        "E028"
+      ]
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E002",
+        "E006",
+        "E008",
+        "E012",
+        "E016"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E009",
+        "E010"
+      ],
+      "counterevidence_ids": [
+        "E001",
+        "E010"
+      ],
+      "confidence": 0.97,
+      "rationale": "Gemini generates keywords and search-filter syntax that are passed directly as the subsequent search API's query parameter. This satisfies parameterization even though code fixes the service and execution order. The original-query fallback limits dependence on successful LLM output but does not negate the implemented behavior."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E010",
+        "E015",
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Academic exploration depends on external Semantic Scholar retrieval, and URL-based analysis downloads external document content. These are core data-access operations, not incidental integrations. Fixed orchestration does not make external execution absent."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E009",
+        "E010",
+        "E015",
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.84,
+      "rationale": "The explorer implements structured retrieval of domain knowledge through a generated search query and explicit search filters supplied to the academic-search service. This meets the question's structured-retrieval alternative; it does not establish repository-managed ingestion, embeddings, or a persistent index."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002",
+        "E006",
+        "E008",
+        "E012",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Analyzer documentation explicitly states that URL/PDF text is inserted into Gemini prompts for runtime summaries. Runtime excerpts corroborate document downloading, a document-context chat endpoint, and model invocation, but do not expose the actual document-text interpolation into the prompt. Presence is supported, with strength limited by that missing runtime linkage. Explorer results alone would not establish this behavior."
+    }
+  ]
+}

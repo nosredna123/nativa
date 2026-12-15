@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_07-Projeto-Research-Flow",
+  "commit_sha": "13f8ee0c5dc3ce2d2e682c600c70dd0979d1c114",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Gemini generate_content is called in runtime service code for search keywords, chat, summaries and LaTeX formatting."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E002",
+        "E004",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Summaries, chat answers and LaTeX text are LLM outputs; the core features depend on inference."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E010"
+      ],
+      "confidence": 0.8,
+      "rationale": "LLM output only supplies search keywords or text; the pipeline is fixed and no LLM-driven branching is shown."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.8,
+      "rationale": "No planning or decomposition by the LLM; each call is a single-shot prompt."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Chat injects the article text and message history into the prompt, but there is no retrieval or persistent memory."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.8,
+      "rationale": "The code calls Semantic Scholar deterministically; the LLM does not select or parameterize tools beyond producing a query string."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010",
+        "E003"
+      ],
+      "confidence": 0.6,
+      "rationale": "Without the LLM, the app would keep little: article search, PDF fetch and upload remain, but summary, chat and formatting are the core features and depend on it."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E002",
+        "E004"
+      ],
+      "confidence": 0.6,
+      "rationale": "The LLM is the main engine of the features, not an optional add-on."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.8,
+      "rationale": "There is no iterative loop; the flow is linear."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No agents or roles are shown."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Deterministic fallbacks exist: the original query on LLM failure and Wayback Machine for downloads; this is not a changed strategy by the LLM."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No function calling or tool schemas; the only schema is the JSON summary output."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.75,
+      "rationale": "External API calls are made by fixed code, not as LLM tools."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Download calls use a timeout and fallback, but these are not tool-level controls."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No embeddings or index; only a live Semantic Scholar API query."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.65,
+      "rationale": "Retrieved articles are returned to the user, not fed into LLM reasoning in the shown code."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No grounding or provenance controls are shown."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Chat history is explicitly assembled into each prompt along with the article context."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No persistent memory is shown."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No memory policies are shown."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E005"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Output cleanup, LaTeX balance check, JSON schema and strict prompt rules constrain output, but there are no safety guardrails."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No approval or permission boundaries are shown; the login UI is not evidence."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Governance is not a central concern."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Only print statements; no run or step IDs."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No replay or provenance."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No evaluation or monitoring is shown."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No feedback adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "There is only a static fallback to the original query on LLM error."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "PDFs are processed, but only via text extraction."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "A PDF is generated from LaTeX text, which is a rendering step."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E007"
+      ],
+      "confidence": 0.8,
+      "rationale": "There is no cross-modal reasoning; images are explicitly forbidden in the prompt."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.85,
+      "rationale": "No autonomous multi-step execution."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.7,
+      "rationale": "There is no retrieval-grounded generation; search is only the output."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E010"
+      ],
+      "confidence": 0.75,
+      "rationale": "Tools are not LLM-mediated."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Governance is not the dominant emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Only in-request chat history."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No durable workflow or checkpoints."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team3-interview",
+  "commit_sha": "9d78b1b335a56befe43c0d10487ea8e98dd0183a",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-05",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.84,
+      "rationale": "Runtime code establishes that an extracted resume profile, raw resume, and job description are passed to compatibility analysis, with a prompt requiring grounding in supplied texts. This demonstrates contextual input and a staged handoff, but the excerpts omit the extraction and analysis implementations needed to establish deep integration. Conversely, missing retrieval or persistent memory does not establish absence because contextual knowledge can also satisfy the question. The cache helper alone does not demonstrate memory being read or used in reasoning. The available evidence therefore..."
+    }
+  ]
+}

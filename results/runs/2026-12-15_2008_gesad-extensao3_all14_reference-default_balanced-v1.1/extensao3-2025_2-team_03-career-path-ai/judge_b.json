@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+  "commit_sha": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E004",
+        "E006",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Gemini generate_content is called in runtime service/util paths for resume analysis, trail and interview guide."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E007",
+        "E009"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Main outputs (resume analysis, trails, interview guides) are LLM-generated JSON."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.8,
+      "rationale": "LLM output is parsed and stored; no control flow branching on it beyond validation."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.7,
+      "rationale": "Single-shot prompts; trail phases are generated content, not runtime planning/decomposition by the system."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No retrieval or memory; only user input pasted into prompt."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No tool or function calling by the LLM."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E015",
+        "E018"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Auth, user management, persistence and PDF handling would remain, though the core features are LLM-based."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E004"
+      ],
+      "confidence": 0.6,
+      "rationale": "LLM is the core feature rather than optional add-on."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.8,
+      "rationale": "No iterative loop; single call per request."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No multi-agent or role delegation."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No dynamic routing or replanning evident."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No tool schemas or function calling."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No LLM tool execution."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No tool controls."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No embeddings or indexing pipeline."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No retrieval in runtime reasoning."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No grounding or provenance controls."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Each call is a standalone prompt; no session context management."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E017",
+        "E033"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Results are stored in DB and history shown, but not fed back as LLM memory."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No memory policies."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E004",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "JSON-only prompt constraints, output validation and truncation checks; minimal."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002",
+        "E015"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Token-based access control on endpoints; no HITL approval."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Not a central concern."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Only basic logging; no run/step tracing."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No replay or provenance."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No evaluation or monitoring evident."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No feedback-driven adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Prompt structure adapts to timeframe deterministically; no model/strategy routing."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E009",
+        "E017"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "PDF resumes are extracted to text before prompting; preprocessing only."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Outputs are text/JSON only."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.85,
+      "rationale": "Single-shot generation."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No retrieval."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "No tools."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Governance not dominant."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No memory emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No durable workflow engine."
+    }
+  ]
+}

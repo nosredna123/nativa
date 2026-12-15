@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+  "commit_sha": "2bb4170f359b05a180b10fc3285f681c41897e95",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E002",
+        "E007",
+        "E025",
+        "E031",
+        "E043",
+        "E044"
+      ]
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E018",
+        "E024",
+        "E040"
+      ]
+    },
+    {
+      "question_id": "FAM-RAG",
+      "reason": "strength_gap",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E002",
+        "E008",
+        "E018",
+        "E024"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E008",
+        "E002",
+        "E007",
+        "E016"
+      ],
+      "counterevidence_ids": [
+        "E030",
+        "E032",
+        "E037",
+        "E025",
+        "E043",
+        "E044"
+      ],
+      "confidence": 0.94,
+      "rationale": "Removing the LLM leaves webhook intake, persistence, locking, and bot-configuration management, but not the core conversational workflow. Lead replies depend directly on generate_response and agent.invoke; summaries also require the LLM. The remaining deterministic infrastructure does not preserve that core workflow."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E018",
+        "E003",
+        "E019"
+      ],
+      "counterevidence_ids": [
+        "E024",
+        "E040"
+      ],
+      "confidence": 0.85,
+      "rationale": "Tool use is implemented, but the stronger breadth-or-centrality threshold is not established. Knowledge lookup is explicitly conditional, feedback is for missing information, and agent invocation continues even if tool initialization fails. Retrieval supports company-specific answers, but the core response path does not require tool execution."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E018",
+        "E008"
+      ],
+      "counterevidence_ids": [
+        "E014",
+        "E022",
+        "E023",
+        "E024"
+      ],
+      "confidence": 0.86,
+      "rationale": "The repository implements a substantive embedding and retrieval subsystem, but the evidence does not establish retrieval-grounded access as the dominant architectural emphasis. Retrieval is a selectively invoked knowledge tool within a general conversational response path, which can operate without it. Implemented RAG capability alone does not satisfy the dominance criterion."
+    }
+  ]
+}

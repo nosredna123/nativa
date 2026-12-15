@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_04-Bulicoso",
+  "commit_sha": "719b0b1e76b9cbab2f312b8b82b80a29caea0bde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-06",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E029",
+        "E038",
+        "E053"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E016",
+        "E029",
+        "E038",
+        "E053"
+      ],
+      "counterevidence_ids": [
+        "E018"
+      ],
+      "confidence": 0.82,
+      "rationale": "The gate includes parameterization, not only autonomous tool selection or native function calling. Runtime code invokes the LLM to extract medication, dose interval, and treatment duration, and the calendar scheduling endpoint directly invokes this parser. Frontend wiring and README corroborate its role in the reminder workflow. Deterministic execution after extraction does not negate LLM parameterization. However, the excerpts omit the downstream Calendar execution, and an alternate service returns placeholders, so the evidence supports strength 2 rather than a stronger execution claim."
+    }
+  ]
+}

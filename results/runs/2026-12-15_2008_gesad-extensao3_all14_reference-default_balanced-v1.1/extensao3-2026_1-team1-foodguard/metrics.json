@@ -1,0 +1,1856 @@
+{
+  "schema_version": "1.0",
+  "metrics_version": "1.0",
+  "generated_at": "2026-12-15T23:32:55.691574Z",
+  "repository_id": "extensao3-2026_1-team1-foodguard",
+  "commit_sha": "afacdd51777047ace22e6ec38ed1af593bbad844",
+  "evidence": {
+    "repository": {
+      "id": "extensao3-2026_1-team1-foodguard",
+      "url": "https://github.com/gesad-lab/extensao3-2026_1-team1-foodguard",
+      "commit_sha": "afacdd51777047ace22e6ec38ed1af593bbad844"
+    },
+    "evidence_pack_hash": "sha256:63eab531349ffbad7edede4f7bd6fd7c43f8d4f222999782c8191003329580f1",
+    "component_count": 3,
+    "components": [
+      {
+        "id": "component-1",
+        "kind": "other",
+        "paths": [
+          "."
+        ],
+        "languages": [],
+        "frameworks": []
+      },
+      {
+        "id": "component-2",
+        "kind": "backend",
+        "paths": [
+          "BACKEND"
+        ],
+        "languages": [
+          "JavaScript",
+          "Python"
+        ],
+        "frameworks": []
+      },
+      {
+        "id": "component-3",
+        "kind": "frontend",
+        "paths": [
+          "FRONTEND"
+        ],
+        "languages": [
+          "JavaScript",
+          "TypeScript"
+        ],
+        "frameworks": [
+          "React"
+        ]
+      }
+    ],
+    "evidence_count": 56,
+    "coverage": {
+      "files_inventoried": 173,
+      "files_selected": 38,
+      "estimated_tokens": 29405,
+      "excluded_categories": [
+        "binary_or_document_assets",
+        "generated_or_vendor",
+        "lockfiles",
+        "unsupported_file_types"
+      ],
+      "missing_areas": [
+        "observability"
+      ]
+    },
+    "tier_counts": {
+      "architecture_doc": 3,
+      "deployment": 1,
+      "readme": 4,
+      "runtime_code": 45,
+      "tests": 3
+    },
+    "kind_counts": {
+      "code_excerpt": 32,
+      "config_excerpt": 1,
+      "counterevidence": 16,
+      "doc_excerpt": 6,
+      "test": 1
+    },
+    "polarity_counts": {
+      "counter": 16,
+      "supporting": 40
+    },
+    "signal_counts": {
+      "adaptivity": 9,
+      "counter_mock_fallback": 16,
+      "governance": 1,
+      "knowledge_rag": 5,
+      "llm_call": 2,
+      "llm_provider": 15,
+      "memory_context": 26,
+      "multimodality": 12,
+      "orchestration": 1,
+      "prompt": 8,
+      "tool_use": 4
+    },
+    "top_level_path_counts": {
+      "BACKEND": 40,
+      "FOODGUARD_CONTEXT.md": 2,
+      "FRONTEND": 12,
+      "README.md": 2
+    },
+    "extension_counts": {
+      ".md": 13,
+      ".py": 29,
+      ".ts": 2,
+      ".tsx": 10,
+      ".txt": 1,
+      ".yml": 1
+    },
+    "unique_files": 38,
+    "redacted_count": 1,
+    "excerpt_chars": {
+      "count": 56,
+      "mean": 1050.714286,
+      "median": 914.0,
+      "min": 475.0,
+      "max": 3487.0,
+      "stdev": 579.101481
+    },
+    "excerpt_lines": {
+      "count": 56,
+      "mean": 23.267857,
+      "median": 25.0,
+      "min": 13.0,
+      "max": 25.0,
+      "stdev": 3.215426
+    },
+    "evidence_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011",
+      "E012",
+      "E013",
+      "E014",
+      "E015",
+      "E016",
+      "E017",
+      "E018",
+      "E019",
+      "E020",
+      "E021",
+      "E022",
+      "E023",
+      "E024",
+      "E025",
+      "E026",
+      "E027",
+      "E028",
+      "E029",
+      "E030",
+      "E031",
+      "E032",
+      "E033",
+      "E034",
+      "E035",
+      "E036",
+      "E037",
+      "E038",
+      "E039",
+      "E040",
+      "E041",
+      "E042",
+      "E043",
+      "E044",
+      "E045",
+      "E046",
+      "E047",
+      "E048",
+      "E049",
+      "E050",
+      "E051",
+      "E052",
+      "E053",
+      "E054",
+      "E055",
+      "E056"
+    ]
+  },
+  "calls": [
+    {
+      "role": "judge_a",
+      "model_id": "moonshotai/kimi-k3.1-pro:batch",
+      "requested_model_id": "moonshotai/kimi-k3.1-pro:batch",
+      "provider": "Morph",
+      "execution_mode": "batch",
+      "status": "completed",
+      "custom_id": "extensao3-2026_1-team1-foodguard-judge_a",
+      "generation_id": "gen-batch-1797376123-a5da6c29fae6a8b2f9ab",
+      "input_tokens": 28496,
+      "output_tokens": 11721,
+      "reasoning_tokens": 7434,
+      "total_tokens": 40217,
+      "cost_usd": null,
+      "usage": {
+        "prompt_tokens": 28496,
+        "completion_tokens": 11721,
+        "total_tokens": 40217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7434,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "response_metadata": {
+        "response_id": "gen-batch-1797376123-a5da6c29fae6a8b2f9ab",
+        "response_model": "moonshotai/kimi-k3.1-pro:batch",
+        "provider": "Morph",
+        "usage": {
+          "prompt_tokens": 28496,
+          "completion_tokens": 11721,
+          "total_tokens": 40217,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 7434,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "resumed_from_file": true
+      },
+      "started_at": "2026-12-15T23:32:54.562482Z",
+      "finished_at": "2026-12-15T23:32:54.567896Z",
+      "latency_ms": 0.0,
+      "request": {
+        "schema_name": "judge-answers.schema.json",
+        "temperature": 0.0,
+        "max_tokens": 20000,
+        "reasoning_effort": "medium",
+        "reasoning_excluded": true,
+        "provider_require_parameters": true,
+        "provider_only": [
+          "moonshotai"
+        ],
+        "provider_allow_fallbacks": false,
+        "provider_max_price_usd_per_1m": {
+          "prompt": 2.5,
+          "completion": 12.5
+        },
+        "message_count": 2,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "prompt_chars": 97366,
+        "prompt_estimated_tokens": 48683,
+        "messages_hash": "sha256:4f79354efe8c7be24c60e3b34b37b8359f9ef3017b5a02a54081f68d54b3d019"
+      },
+      "response_document_hash": "sha256:e670251b7bcd347c821a548fed9c2f6dec30eae685856e167d791f0131f1cdfd",
+      "artifacts": {
+        "request": "calls/judge_a/request.json",
+        "prompt": "calls/judge_a/prompt.md",
+        "response": "calls/judge_a/response.json",
+        "raw_response": "calls/judge_a/raw_response.json",
+        "answers_with_rationale": "judge_a.json"
+      },
+      "resumed_from_file": true
+    },
+    {
+      "role": "judge_b",
+      "model_id": "anthropic/claude-sonnet-5.5:batch",
+      "requested_model_id": "anthropic/claude-sonnet-5.5:batch",
+      "provider": "Anthropic",
+      "execution_mode": "batch",
+      "status": "completed",
+      "custom_id": "extensao3-2026_1-team1-foodguard-judge_b",
+      "generation_id": "gen-batch-1797376489-366680fb9266ab9d56d7",
+      "input_tokens": 43161,
+      "output_tokens": 3632,
+      "reasoning_tokens": 0,
+      "total_tokens": 46793,
+      "cost_usd": null,
+      "usage": {
+        "prompt_tokens": 43161,
+        "completion_tokens": 3632,
+        "total_tokens": 46793,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "response_metadata": {
+        "response_id": "gen-batch-1797376489-366680fb9266ab9d56d7",
+        "response_model": "anthropic/claude-sonnet-5.5:batch",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 43161,
+          "completion_tokens": 3632,
+          "total_tokens": 46793,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "resumed_from_file": true
+      },
+      "started_at": "2026-12-15T23:32:54.578437Z",
+      "finished_at": "2026-12-15T23:32:54.583156Z",
+      "latency_ms": 0.0,
+      "request": {
+        "schema_name": "judge-answers.schema.json",
+        "temperature": 0.0,
+        "max_tokens": 20000,
+        "reasoning_effort": "medium",
+        "reasoning_excluded": true,
+        "provider_require_parameters": true,
+        "provider_only": [
+          "anthropic"
+        ],
+        "provider_allow_fallbacks": false,
+        "provider_max_price_usd_per_1m": {
+          "prompt": 2.5,
+          "completion": 12.5
+        },
+        "message_count": 2,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "prompt_chars": 97369,
+        "prompt_estimated_tokens": 48684,
+        "messages_hash": "sha256:0b239bf7e641c1cd6a5d55ca222626855816a964bdf8122c377e6d3096bfeae8"
+      },
+      "response_document_hash": "sha256:d71796d985ff5b8723ad0ba925858e7959036042d51fee3d1136f355f8fc80ec",
+      "artifacts": {
+        "request": "calls/judge_b/request.json",
+        "prompt": "calls/judge_b/prompt.md",
+        "response": "calls/judge_b/response.json",
+        "raw_response": "calls/judge_b/raw_response.json",
+        "answers_with_rationale": "judge_b.json"
+      },
+      "resumed_from_file": true
+    },
+    {
+      "role": "adjudicator",
+      "model_id": "openai/gpt-6.1-sol:batch",
+      "requested_model_id": "openai/gpt-6.1-sol:batch",
+      "provider": "OpenAI",
+      "execution_mode": "batch",
+      "status": "completed",
+      "custom_id": "extensao3-2026_1-team1-foodguard-adjudicator",
+      "generation_id": "gen-batch-1797377238-e99e34e58db28f5ef78c",
+      "input_tokens": 27389,
+      "output_tokens": 902,
+      "reasoning_tokens": 156,
+      "total_tokens": 28291,
+      "cost_usd": null,
+      "usage": {
+        "prompt_tokens": 27389,
+        "completion_tokens": 902,
+        "total_tokens": 28291,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 156,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "response_metadata": {
+        "response_id": "gen-batch-1797377238-e99e34e58db28f5ef78c",
+        "response_model": "openai/gpt-6.1-sol:batch",
+        "provider": "OpenAI",
+        "created": 1797377278,
+        "object": "chat.completion",
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message_role": "assistant",
+        "content_chars": 2850,
+        "usage": {
+          "prompt_tokens": 27389,
+          "completion_tokens": 902,
+          "total_tokens": 28291,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 156,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "error": null,
+        "batch_id": "batch-1797377238-VpMxYSmgCQiPWIKAISyb",
+        "batch_status": "completed",
+        "batch_custom_id": "extensao3-2026_1-team1-foodguard-adjudicator",
+        "batch_result_error": null
+      },
+      "started_at": "2026-12-15T23:32:54.593011Z",
+      "finished_at": "2026-12-15T23:32:55.674892Z",
+      "latency_ms": 1071.574,
+      "request": {
+        "schema_name": "adjudication.schema.json",
+        "temperature": 0.0,
+        "max_tokens": 20000,
+        "reasoning_effort": "medium",
+        "reasoning_excluded": true,
+        "provider_require_parameters": true,
+        "provider_only": [
+          "openai"
+        ],
+        "provider_allow_fallbacks": false,
+        "provider_max_price_usd_per_1m": {
+          "prompt": 2.5,
+          "completion": 12.5
+        },
+        "message_count": 2,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "prompt_chars": 94930,
+        "prompt_estimated_tokens": 47465,
+        "messages_hash": "sha256:09a0e5a73f19631df7a3161678a03f11f48ea64b43c816fe00934e5aea4f9703"
+      },
+      "response_document_hash": "sha256:e3d1babda4314dfc11bbc011afad864b6f9aa85fbdc480d87533098c714e1fae",
+      "artifacts": {
+        "request": "calls/adjudicator/request.json",
+        "prompt": "calls/adjudicator/prompt.md",
+        "response": "calls/adjudicator/response.json",
+        "raw_response": "calls/adjudicator/raw_response.json",
+        "answers_with_rationale": "adjudicator.json"
+      },
+      "resumed_from_file": false,
+      "batch_id": "batch-1797377238-VpMxYSmgCQiPWIKAISyb"
+    }
+  ],
+  "call_totals": {
+    "call_count": 3,
+    "completed_call_count": 3,
+    "input_tokens": 99046,
+    "output_tokens": 16255,
+    "reasoning_tokens": 7590,
+    "total_tokens": 115301,
+    "cost_usd": 0.0,
+    "latency_ms_total": 1071.574,
+    "latency_ms_mean": 357.191,
+    "cost_per_1k_total_tokens_usd": 0.0,
+    "roles": {
+      "adjudicator": 1,
+      "judge_a": 1,
+      "judge_b": 1
+    },
+    "models": {
+      "anthropic/claude-sonnet-5.5:batch": 1,
+      "moonshotai/kimi-k3.1-pro:batch": 1,
+      "openai/gpt-6.1-sol:batch": 1
+    },
+    "providers": {
+      "Anthropic": 1,
+      "Morph": 1,
+      "OpenAI": 1
+    },
+    "execution_modes": {
+      "batch": 3
+    },
+    "statuses": {
+      "completed": 3
+    },
+    "cost_known_call_count": 0,
+    "usage_known_call_count": 3
+  },
+  "answers": {
+    "judge_a": {
+      "answer_count": 38,
+      "expected_answer_count": 38,
+      "status_counts": {
+        "absent": 21,
+        "present": 17
+      },
+      "strength_counts": {
+        "0": 21,
+        "1": 4,
+        "2": 9,
+        "3": 4
+      },
+      "strength_by_group": {
+        "gate": {
+          "0": 5,
+          "3": 3
+        },
+        "dimension": {},
+        "family": {
+          "0": 6
+        }
+      },
+      "confidence": {
+        "count": 38,
+        "mean": 0.921316,
+        "median": 0.94,
+        "min": 0.75,
+        "max": 0.99,
+        "stdev": 0.059124
+      },
+      "unknown_question_ids": [],
+      "positive_question_ids": [
+        "GATE-01",
+        "GATE-02",
+        "GATE-05",
+        "ORCH-02",
+        "ORCH-03",
+        "TOOL-03",
+        "KNOW-02",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "ADAPT-01",
+        "ADAPT-02",
+        "MULTI-01",
+        "MULTI-02"
+      ],
+      "strong_question_ids": [
+        "GATE-01",
+        "GATE-02",
+        "GATE-05",
+        "ORCH-02",
+        "KNOW-02",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "ADAPT-01",
+        "MULTI-01"
+      ],
+      "citation_count": 60,
+      "unique_cited_evidence_count": 24,
+      "unique_cited_evidence_ids": [
+        "E001",
+        "E003",
+        "E004",
+        "E006",
+        "E010",
+        "E011",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E024",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E032",
+        "E036",
+        "E038",
+        "E045",
+        "E049"
+      ],
+      "countercitation_count": 74,
+      "unique_countercited_evidence_count": 25,
+      "unique_countercited_evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E006",
+        "E009",
+        "E010",
+        "E011",
+        "E013",
+        "E014",
+        "E016",
+        "E018",
+        "E019",
+        "E020",
+        "E021",
+        "E022",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E032",
+        "E036",
+        "E040",
+        "E049",
+        "E051"
+      ],
+      "citations_per_answer": {
+        "count": 38,
+        "mean": 1.578947,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 5.0,
+        "stdev": 1.955176
+      },
+      "countercitations_per_answer": {
+        "count": 38,
+        "mean": 1.947368,
+        "median": 3.0,
+        "min": 0.0,
+        "max": 5.0,
+        "stdev": 1.485852
+      },
+      "answers_without_citation": [
+        "GATE-03",
+        "GATE-04",
+        "GATE-06",
+        "GATE-07",
+        "GATE-08",
+        "ORCH-01",
+        "TOOL-01",
+        "TOOL-02",
+        "KNOW-01",
+        "KNOW-03",
+        "OBS-01",
+        "OBS-02",
+        "OBS-03",
+        "ADAPT-03",
+        "MULTI-03",
+        "FAM-AGENTIC",
+        "FAM-RAG",
+        "FAM-TOOL",
+        "FAM-GOVERNANCE",
+        "FAM-MEMORY",
+        "FAM-WORKFLOW"
+      ],
+      "cited_tier_counts": {
+        "runtime_code": 60
+      },
+      "cited_signal_counts": {
+        "adaptivity": 6,
+        "counter_mock_fallback": 9,
+        "knowledge_rag": 5,
+        "llm_provider": 19,
+        "memory_context": 42,
+        "multimodality": 7,
+        "prompt": 11,
+        "tool_use": 1
+      },
+      "cited_top_level_path_counts": {
+        "BACKEND": 53,
+        "FRONTEND": 7
+      },
+      "rationale_chars": {
+        "count": 38,
+        "mean": 167.184211,
+        "median": 165.0,
+        "min": 140.0,
+        "max": 216.0,
+        "stdev": 15.591589
+      },
+      "document_hash": "sha256:e670251b7bcd347c821a548fed9c2f6dec30eae685856e167d791f0131f1cdfd"
+    },
+    "judge_b": {
+      "answer_count": 38,
+      "expected_answer_count": 38,
+      "status_counts": {
+        "absent": 24,
+        "present": 14
+      },
+      "strength_counts": {
+        "0": 24,
+        "1": 4,
+        "2": 8,
+        "3": 2
+      },
+      "strength_by_group": {
+        "gate": {
+          "0": 4,
+          "2": 2,
+          "3": 2
+        },
+        "dimension": {},
+        "family": {
+          "0": 6
+        }
+      },
+      "confidence": {
+        "count": 38,
+        "mean": 0.636842,
+        "median": 0.6,
+        "min": 0.4,
+        "max": 0.9,
+        "stdev": 0.111026
+      },
+      "unknown_question_ids": [],
+      "positive_question_ids": [
+        "GATE-01",
+        "GATE-02",
+        "GATE-05",
+        "GATE-07",
+        "KNOW-02",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "ADAPT-01",
+        "ADAPT-02",
+        "MULTI-01"
+      ],
+      "strong_question_ids": [
+        "GATE-01",
+        "GATE-02",
+        "GATE-05",
+        "GATE-07",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "GOV-01",
+        "GOV-03",
+        "MULTI-01"
+      ],
+      "citation_count": 44,
+      "unique_cited_evidence_count": 20,
+      "unique_cited_evidence_ids": [
+        "E001",
+        "E003",
+        "E004",
+        "E006",
+        "E009",
+        "E011",
+        "E014",
+        "E015",
+        "E016",
+        "E018",
+        "E019",
+        "E024",
+        "E026",
+        "E027",
+        "E028",
+        "E029",
+        "E031",
+        "E032",
+        "E049",
+        "E052"
+      ],
+      "countercitation_count": 12,
+      "unique_countercited_evidence_count": 6,
+      "unique_countercited_evidence_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E019",
+        "E035",
+        "E040"
+      ],
+      "citations_per_answer": {
+        "count": 38,
+        "mean": 1.157895,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 4.0,
+        "stdev": 1.530846
+      },
+      "countercitations_per_answer": {
+        "count": 38,
+        "mean": 0.315789,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 2.0,
+        "stdev": 0.518361
+      },
+      "answers_without_citation": [
+        "GATE-03",
+        "GATE-04",
+        "GATE-06",
+        "GATE-08",
+        "ORCH-01",
+        "ORCH-02",
+        "ORCH-03",
+        "TOOL-01",
+        "TOOL-02",
+        "TOOL-03",
+        "KNOW-01",
+        "KNOW-03",
+        "OBS-01",
+        "OBS-02",
+        "OBS-03",
+        "ADAPT-03",
+        "MULTI-02",
+        "MULTI-03",
+        "FAM-AGENTIC",
+        "FAM-RAG",
+        "FAM-TOOL",
+        "FAM-GOVERNANCE",
+        "FAM-WORKFLOW"
+      ],
+      "cited_tier_counts": {
+        "readme": 1,
+        "runtime_code": 43
+      },
+      "cited_signal_counts": {
+        "adaptivity": 12,
+        "counter_mock_fallback": 6,
+        "knowledge_rag": 10,
+        "llm_provider": 24,
+        "memory_context": 23,
+        "multimodality": 11,
+        "prompt": 8,
+        "tool_use": 5
+      },
+      "cited_top_level_path_counts": {
+        "BACKEND": 42,
+        "FRONTEND": 1,
+        "README.md": 1
+      },
+      "rationale_chars": {
+        "count": 38,
+        "mean": 74.526316,
+        "median": 72.0,
+        "min": 23.0,
+        "max": 123.0,
+        "stdev": 27.764742
+      },
+      "document_hash": "sha256:d71796d985ff5b8723ad0ba925858e7959036042d51fee3d1136f355f8fc80ec"
+    },
+    "adjudicator": {
+      "answer_count": 3,
+      "expected_answer_count": null,
+      "status_counts": {
+        "absent": 1,
+        "present": 2
+      },
+      "strength_counts": {
+        "0": 1,
+        "2": 2
+      },
+      "strength_by_group": {
+        "gate": {
+          "0": 1
+        },
+        "dimension": {},
+        "family": {}
+      },
+      "confidence": {
+        "count": 3,
+        "mean": 0.906667,
+        "median": 0.92,
+        "min": 0.85,
+        "max": 0.95,
+        "stdev": 0.041899
+      },
+      "unknown_question_ids": [],
+      "positive_question_ids": [
+        "ORCH-02",
+        "KNOW-02"
+      ],
+      "strong_question_ids": [
+        "ORCH-02",
+        "KNOW-02"
+      ],
+      "citation_count": 10,
+      "unique_cited_evidence_count": 9,
+      "unique_cited_evidence_ids": [
+        "E003",
+        "E006",
+        "E010",
+        "E014",
+        "E015",
+        "E016",
+        "E020",
+        "E026",
+        "E028"
+      ],
+      "countercitation_count": 7,
+      "unique_countercited_evidence_count": 7,
+      "unique_countercited_evidence_ids": [
+        "E011",
+        "E016",
+        "E018",
+        "E028",
+        "E029",
+        "E032",
+        "E049"
+      ],
+      "citations_per_answer": {
+        "count": 3,
+        "mean": 3.333333,
+        "median": 5.0,
+        "min": 0.0,
+        "max": 5.0,
+        "stdev": 2.357023
+      },
+      "countercitations_per_answer": {
+        "count": 3,
+        "mean": 2.333333,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 7.0,
+        "stdev": 3.299832
+      },
+      "answers_without_citation": [
+        "GATE-07"
+      ],
+      "cited_tier_counts": {
+        "runtime_code": 10
+      },
+      "cited_signal_counts": {
+        "adaptivity": 2,
+        "knowledge_rag": 1,
+        "llm_provider": 5,
+        "memory_context": 7,
+        "multimodality": 1,
+        "prompt": 3,
+        "tool_use": 1
+      },
+      "cited_top_level_path_counts": {
+        "BACKEND": 10
+      },
+      "rationale_chars": {
+        "count": 3,
+        "mean": 435.0,
+        "median": 415.0,
+        "min": 319.0,
+        "max": 571.0,
+        "stdev": 103.84604
+      },
+      "document_hash": "sha256:06f08ec369d627c085d162a84b9117742ac54453c02e1b6274a9aef07d39e012"
+    }
+  },
+  "comparison": {
+    "question_count": 38,
+    "exact_match_count": 29,
+    "exact_match_rate": 0.763158,
+    "within_one_count": 35,
+    "within_one_rate": 0.921053,
+    "mean_abs_strength_diff": 0.315789,
+    "max_abs_strength_diff": 2,
+    "confidence_abs_diff": {
+      "count": 38,
+      "mean": 0.284474,
+      "median": 0.295,
+      "min": 0.05,
+      "max": 0.55,
+      "stdev": 0.105996
+    },
+    "citation_jaccard": {
+      "count": 38,
+      "mean": 0.596084,
+      "median": 0.875,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.430757
+    },
+    "countercitation_jaccard": {
+      "count": 38,
+      "mean": 0.359649,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "stdev": 0.467553
+    },
+    "overall_cited_evidence_jaccard": 0.62963,
+    "groups": {
+      "gate": {
+        "question_count": 8,
+        "exact_match_count": 6,
+        "exact_match_rate": 0.75,
+        "within_one_count": 7,
+        "mean_abs_strength_diff": 0.375
+      },
+      "dimension": {
+        "question_count": 24,
+        "exact_match_count": 17,
+        "exact_match_rate": 0.708333,
+        "within_one_count": 22,
+        "mean_abs_strength_diff": 0.375
+      },
+      "family": {
+        "question_count": 6,
+        "exact_match_count": 6,
+        "exact_match_rate": 1.0,
+        "within_one_count": 6,
+        "mean_abs_strength_diff": 0.0
+      }
+    },
+    "dispute_count": 3,
+    "dispute_rate": 0.078947,
+    "disputes_by_reason": {
+      "gate_conflict": 1,
+      "strength_gap": 2
+    },
+    "disputes": [
+      {
+        "question_id": "GATE-07",
+        "reason": "gate_conflict",
+        "judge_a_strength": 0,
+        "judge_b_strength": 2
+      },
+      {
+        "question_id": "ORCH-02",
+        "reason": "strength_gap",
+        "judge_a_strength": 2,
+        "judge_b_strength": 0
+      },
+      {
+        "question_id": "KNOW-02",
+        "reason": "strength_gap",
+        "judge_a_strength": 3,
+        "judge_b_strength": 1
+      }
+    ],
+    "per_question": [
+      {
+        "question_id": "GATE-01",
+        "group": "gate",
+        "judge_a_strength": 3,
+        "judge_b_strength": 3,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.99,
+        "judge_b_confidence": 0.9,
+        "confidence_abs_diff": 0.09,
+        "citation_jaccard": 0.6,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E019",
+          "E028",
+          "E015",
+          "E016"
+        ],
+        "judge_b_evidence_ids": [
+          "E015",
+          "E028",
+          "E019",
+          "E006"
+        ]
+      },
+      {
+        "question_id": "GATE-02",
+        "group": "gate",
+        "judge_a_strength": 3,
+        "judge_b_strength": 3,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.99,
+        "judge_b_confidence": 0.85,
+        "confidence_abs_diff": 0.14,
+        "citation_jaccard": 0.333333,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E028",
+          "E016",
+          "E029",
+          "E010"
+        ],
+        "judge_b_evidence_ids": [
+          "E016",
+          "E029",
+          "E003",
+          "E019"
+        ]
+      },
+      {
+        "question_id": "GATE-03",
+        "group": "gate",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.93,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.33,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "GATE-04",
+        "group": "gate",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.95,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.3,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "GATE-05",
+        "group": "gate",
+        "judge_a_strength": 3,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.97,
+        "judge_b_confidence": 0.7,
+        "confidence_abs_diff": 0.27,
+        "citation_jaccard": 0.125,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E028",
+          "E015",
+          "E014",
+          "E020",
+          "E010"
+        ],
+        "judge_b_evidence_ids": [
+          "E003",
+          "E014",
+          "E016",
+          "E019"
+        ]
+      },
+      {
+        "question_id": "GATE-06",
+        "group": "gate",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.96,
+        "judge_b_confidence": 0.7,
+        "confidence_abs_diff": 0.26,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "GATE-07",
+        "group": "gate",
+        "judge_a_strength": 0,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 2,
+        "exact_strength_match": false,
+        "within_one_strength": false,
+        "judge_a_confidence": 0.95,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.35,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": [
+          "E001",
+          "E011",
+          "E018",
+          "E031"
+        ]
+      },
+      {
+        "question_id": "GATE-08",
+        "group": "gate",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.98,
+        "judge_b_confidence": 0.55,
+        "confidence_abs_diff": 0.43,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "ORCH-01",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.25,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "ORCH-02",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 2,
+        "exact_strength_match": false,
+        "within_one_strength": false,
+        "judge_a_confidence": 0.84,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.24,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E006",
+          "E014",
+          "E020",
+          "E015"
+        ],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "ORCH-03",
+        "group": "dimension",
+        "judge_a_strength": 1,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.8,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.2,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [
+          "E049"
+        ],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "TOOL-01",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.95,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.3,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.333333,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "TOOL-02",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.3,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "TOOL-03",
+        "group": "dimension",
+        "judge_a_strength": 1,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.76,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.16,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [
+          "E019",
+          "E049"
+        ],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "KNOW-01",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.25,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "KNOW-02",
+        "group": "dimension",
+        "judge_a_strength": 3,
+        "judge_b_strength": 1,
+        "strength_abs_diff": 2,
+        "exact_strength_match": false,
+        "within_one_strength": false,
+        "judge_a_confidence": 0.93,
+        "judge_b_confidence": 0.5,
+        "confidence_abs_diff": 0.43,
+        "citation_jaccard": 0.166667,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E028",
+          "E015",
+          "E010",
+          "E014",
+          "E003"
+        ],
+        "judge_b_evidence_ids": [
+          "E003",
+          "E052"
+        ]
+      },
+      {
+        "question_id": "KNOW-03",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.94,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.34,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "MEM-01",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.97,
+        "judge_b_confidence": 0.85,
+        "confidence_abs_diff": 0.12,
+        "citation_jaccard": 0.166667,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E004",
+          "E015",
+          "E021",
+          "E038"
+        ],
+        "judge_b_evidence_ids": [
+          "E004",
+          "E016",
+          "E029"
+        ]
+      },
+      {
+        "question_id": "MEM-02",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.98,
+        "judge_b_confidence": 0.85,
+        "confidence_abs_diff": 0.13,
+        "citation_jaccard": 0.4,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E014",
+          "E020",
+          "E024",
+          "E021"
+        ],
+        "judge_b_evidence_ids": [
+          "E014",
+          "E024",
+          "E006"
+        ]
+      },
+      {
+        "question_id": "MEM-03",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.95,
+        "judge_b_confidence": 0.75,
+        "confidence_abs_diff": 0.2,
+        "citation_jaccard": 0.75,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E026",
+          "E027",
+          "E020",
+          "E011"
+        ],
+        "judge_b_evidence_ids": [
+          "E026",
+          "E027",
+          "E011"
+        ]
+      },
+      {
+        "question_id": "GOV-01",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.92,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.27,
+        "citation_jaccard": 0.142857,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E010",
+          "E019",
+          "E026",
+          "E027",
+          "E015"
+        ],
+        "judge_b_evidence_ids": [
+          "E001",
+          "E026",
+          "E016"
+        ]
+      },
+      {
+        "question_id": "GOV-02",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 1,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.3,
+        "citation_jaccard": 0.2,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E018",
+          "E032",
+          "E011"
+        ],
+        "judge_b_evidence_ids": [
+          "E031",
+          "E032",
+          "E009"
+        ]
+      },
+      {
+        "question_id": "GOV-03",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.86,
+        "judge_b_confidence": 0.5,
+        "confidence_abs_diff": 0.36,
+        "citation_jaccard": 0.4,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E010",
+          "E013",
+          "E016",
+          "E001"
+        ],
+        "judge_b_evidence_ids": [
+          "E003",
+          "E016",
+          "E001"
+        ]
+      },
+      {
+        "question_id": "OBS-01",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.95,
+        "judge_b_confidence": 0.4,
+        "confidence_abs_diff": 0.55,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "OBS-02",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.93,
+        "judge_b_confidence": 0.45,
+        "confidence_abs_diff": 0.48,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "OBS-03",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.96,
+        "judge_b_confidence": 0.5,
+        "confidence_abs_diff": 0.46,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "ADAPT-01",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 1,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.94,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.34,
+        "citation_jaccard": 0.166667,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E026",
+          "E027",
+          "E014",
+          "E020",
+          "E011"
+        ],
+        "judge_b_evidence_ids": [
+          "E006",
+          "E026"
+        ]
+      },
+      {
+        "question_id": "ADAPT-02",
+        "group": "dimension",
+        "judge_a_strength": 1,
+        "judge_b_strength": 1,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.84,
+        "judge_b_confidence": 0.55,
+        "confidence_abs_diff": 0.29,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [
+          "E049"
+        ],
+        "judge_b_evidence_ids": [
+          "E019",
+          "E009"
+        ]
+      },
+      {
+        "question_id": "ADAPT-03",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.3,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "MULTI-01",
+        "group": "dimension",
+        "judge_a_strength": 2,
+        "judge_b_strength": 2,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.97,
+        "judge_b_confidence": 0.75,
+        "confidence_abs_diff": 0.22,
+        "citation_jaccard": 0.2,
+        "countercitation_jaccard": 1.0,
+        "judge_a_evidence_ids": [
+          "E045",
+          "E049",
+          "E036"
+        ],
+        "judge_b_evidence_ids": [
+          "E001",
+          "E003",
+          "E049"
+        ]
+      },
+      {
+        "question_id": "MULTI-02",
+        "group": "dimension",
+        "judge_a_strength": 1,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 1,
+        "exact_strength_match": false,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.75,
+        "judge_b_confidence": 0.7,
+        "confidence_abs_diff": 0.05,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [
+          "E004",
+          "E013"
+        ],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "MULTI-03",
+        "group": "dimension",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.96,
+        "judge_b_confidence": 0.65,
+        "confidence_abs_diff": 0.31,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.333333,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "FAM-AGENTIC",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.97,
+        "judge_b_confidence": 0.75,
+        "confidence_abs_diff": 0.22,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "FAM-RAG",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.93,
+        "judge_b_confidence": 0.6,
+        "confidence_abs_diff": 0.33,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "FAM-TOOL",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.97,
+        "judge_b_confidence": 0.7,
+        "confidence_abs_diff": 0.27,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "FAM-GOVERNANCE",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.86,
+        "judge_b_confidence": 0.55,
+        "confidence_abs_diff": 0.31,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      },
+      {
+        "question_id": "FAM-MEMORY",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.9,
+        "judge_b_confidence": 0.5,
+        "confidence_abs_diff": 0.4,
+        "citation_jaccard": 0.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": [
+          "E014"
+        ]
+      },
+      {
+        "question_id": "FAM-WORKFLOW",
+        "group": "family",
+        "judge_a_strength": 0,
+        "judge_b_strength": 0,
+        "strength_abs_diff": 0,
+        "exact_strength_match": true,
+        "within_one_strength": true,
+        "judge_a_confidence": 0.96,
+        "judge_b_confidence": 0.7,
+        "confidence_abs_diff": 0.26,
+        "citation_jaccard": 1.0,
+        "countercitation_jaccard": 0.0,
+        "judge_a_evidence_ids": [],
+        "judge_b_evidence_ids": []
+      }
+    ]
+  },
+  "adjudication": {
+    "dispute_count": 3,
+    "final_answer_count": 3,
+    "disputes_by_reason": {
+      "gate_conflict": 1,
+      "strength_gap": 2
+    },
+    "question_ids": [
+      "GATE-07",
+      "ORCH-02",
+      "KNOW-02"
+    ]
+  },
+  "verdict": {
+    "paradigm": "llm_based",
+    "confidence": 0.9259,
+    "judge_agreement": 0.9211,
+    "dimension_scores": {
+      "orchestration": 0.2222222222222222,
+      "tool_use": 0.0,
+      "knowledge_integration": 0.2222222222222222,
+      "context_memory": 0.6666666666666666,
+      "governance": 0.5555555555555556,
+      "observability_provenance": 0.0,
+      "adaptivity": 0.2222222222222222,
+      "multimodality": 0.2222222222222222
+    },
+    "dimension_coverage": {
+      "orchestration": 1.0,
+      "tool_use": 1.0,
+      "knowledge_integration": 1.0,
+      "context_memory": 1.0,
+      "governance": 1.0,
+      "observability_provenance": 1.0,
+      "adaptivity": 1.0,
+      "multimodality": 1.0
+    },
+    "family_scores": {
+      "memory_intensive": 0.3111,
+      "workflow_centric": 0.28,
+      "governance_critical": 0.2217,
+      "rag_centric": 0.1711,
+      "agentic": 0.1478,
+      "tool_heavy": 0.0778
+    },
+    "family_labels": {
+      "memory_intensive": "none",
+      "workflow_centric": "none",
+      "governance_critical": "none",
+      "rag_centric": "none",
+      "agentic": "none",
+      "tool_heavy": "none"
+    },
+    "primary_family": null,
+    "secondary_families": [],
+    "cross_cutting_traits": [],
+    "unknown_question_count": 0,
+    "adjudicated_question_count": 3,
+    "key_evidence_count": 20,
+    "counterevidence_count": 20,
+    "verdict_hash": "sha256:9e886b92acca3f1be0f8993589fe5b86ffc8e26de48bbc9a9a7fc5490a585148"
+  },
+  "normalization_repairs": [],
+  "normalization_repair_count": 0
+}

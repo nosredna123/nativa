@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_09-SoFiA",
+  "commit_sha": "a6eaad8abcc0f0188f5c536b47520bc11b7bfa35",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E015",
+        "E043",
+        "E046",
+        "E053"
+      ]
+    },
+    {
+      "question_id": "ORCH-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E017",
+        "E027",
+        "E030",
+        "E045"
+      ]
+    },
+    {
+      "question_id": "ORCH-03",
+      "reason": "low_confidence",
+      "judge_a_strength": 2,
+      "judge_b_strength": 1,
+      "expanded_evidence_ids": [
+        "E017",
+        "E026",
+        "E030"
+      ]
+    },
+    {
+      "question_id": "OBS-01",
+      "reason": "low_confidence",
+      "judge_a_strength": 0,
+      "judge_b_strength": 1,
+      "expanded_evidence_ids": [
+        "E005",
+        "E016",
+        "E018",
+        "E020"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E016",
+        "E026",
+        "E045",
+        "E053"
+      ],
+      "counterevidence_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E019",
+        "E022"
+      ],
+      "confidence": 0.82,
+      "rationale": "The documented primary interface is financial management through chat, with LLM intent classification and extraction serving core transaction workflows. Deterministic endpoints coexist, but do not establish that the LLM is mainly an optional attachment. The dummy default is explicitly a testing placeholder, not evidence of an equivalent non-LLM financial workflow."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E011",
+        "E012",
+        "E013",
+        "E030"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.84,
+      "rationale": "Runtime helpers persist pending tools, collected parameters, and missing fields, supporting multi-turn execution state. However, the excerpts omit the controller that consumes this state and chooses subsequent steps. They establish neither a functioning output-dependent execution loop nor its absence; form-filling state alone is insufficient for strength 2."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001",
+        "E016",
+        "E017",
+        "E026",
+        "E030"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.76,
+      "rationale": "The intent-classification method, routing schema, and tool registry support bounded runtime routing among predefined tools and chat. This supports a limited positive finding, but the actual classification-result dispatch is not shown. Strength 2 is therefore not established, and no changed-strategy retry, replanning, or repair is evidenced."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E016",
+        "E018",
+        "E020"
+      ],
+      "confidence": 0.85,
+      "rationale": "The inspected runtime excerpts contain setup, intent, and tool-execution logs, including parameter payloads, but no run/step identifiers or correlated execution traces. Chat session identifiers are application conversation identifiers, not demonstrated tracing identifiers. Basic logging alone does not satisfy the question; this finding is limited to the supplied evidence pack."
+    }
+  ]
+}

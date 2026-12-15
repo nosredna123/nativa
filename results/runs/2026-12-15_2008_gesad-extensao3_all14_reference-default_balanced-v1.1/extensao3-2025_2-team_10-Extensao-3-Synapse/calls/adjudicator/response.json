@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+  "commit_sha": "b3f606e4e26f5580316898f2a9a1020e6ac5463b",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-06",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "question_id": "ORCH-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E003",
+        "E022",
+        "E023",
+        "E026"
+      ]
+    },
+    {
+      "question_id": "ADAPT-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E016",
+        "E023",
+        "E026"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Runtime code passes model-generated requirements to criar_story_no_jira after approval. The model therefore supplies execution parameters and, through requirement segmentation, influences the number of Jira creation calls. Deterministic dispatch and human approval limit autonomy but do not negate the question's parameterization alternative."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E003",
+        "E023"
+      ],
+      "confidence": 0.86,
+      "rationale": "E001 revises a sprint-planning artifact, not demonstrably the application's executable workflow. E003 shows a fixed approval/refinement flow, while malformed sprint output raises errors rather than triggering a changed strategy. No supplied excerpt establishes runtime execution replanning or repair; incomplete coverage prevents a repository-wide absence finding."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E003",
+        "E016",
+        "E023"
+      ],
+      "confidence": 0.82,
+      "rationale": "User-directed refinement of requirements and sprint tasks is implemented, but these are domain artifacts. Their revision is not sufficient evidence that the system revises its own execution plan, repairs itself, reflects, or learns in a way that changes later execution. Updated Jira payload content alone does not establish such an adaptive mechanism. The evidence is insufficient to confirm presence or confidently establish absence."
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "answers": [
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E015"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Backend runtime functions invoke Gemini for sprint generation/replanning, and the chat flow invokes a RetrievalQA chain for requirements and refinement.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E038"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "The principal requirements and sprint-task outputs are direct LLM results parsed and returned by the backend; Jira creation also consumes model-generated requirements.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "User commands and deterministic conversation-state logic choose approval versus refinement. Model output supplies content but does not select the next branch, action, agent, or tool.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E023"
+      ],
+      "question_id": "GATE-04",
+      "rationale": "The LLM decomposes user stories into technical tasks and explicitly replans an existing sprint by adding, removing, adjusting, or reestimating tasks.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E007",
+        "E009",
+        "E016",
+        "E017",
+        "E018"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "Chroma/HuggingFace retrieval supplies document context to the runtime RetrievalQA chain, while formatted chat history is included during refinement.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003"
+      ],
+      "question_id": "GATE-06",
+      "rationale": "After human approval, model-generated requirement text is split and passed to criar_story_no_jira, thereby parameterizing external Jira API execution, although dispatch itself is deterministic.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E028",
+        "E030",
+        "E031"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "Deterministic authentication and task-editing UI would remain, but the core requirements-generation, refinement, and sprint-planning workflow would not remain intact without the LLM.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E028"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "question_id": "GATE-08",
+      "rationale": "LLM inference produces the application's central analysis and planning artifacts rather than merely supplementing an otherwise intact deterministic workflow.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003"
+      ],
+      "question_id": "ORCH-01",
+      "rationale": "The user-driven refinement loop formats prior assistant output and chat history into the next chain invocation, so later reasoning depends on earlier model output.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E007"
+      ],
+      "question_id": "ORCH-02",
+      "rationale": "Separate analyst and sprint-planner prompts exist, but no delegation or handoff among planners, executors, critics, or autonomous agents is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "The runtime replanning function revises an existing sprint according to new instructions and context while attempting to preserve prior work.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "evidence_ids": [
+        "E003",
+        "E009"
+      ],
+      "question_id": "TOOL-01",
+      "rationale": "Jira and RetrievalQA are invoked directly in Python; no typed tool schema, function-calling interface, or MCP exposure is shown. A jsonschema dependency alone does not establish one.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E038"
+      ],
+      "question_id": "TOOL-02",
+      "rationale": "External Jira issue creation is integrated into the approved requirements workflow, although tool-mediated execution is not the dominant architecture.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.74,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E008",
+        "E022"
+      ],
+      "question_id": "TOOL-03",
+      "rationale": "Only basic safeguards are shown: JSON/task validation, required Jira credential checks, and bounded issue concurrency. No sandboxing, timeouts, retries, or substantive recovery is evidenced.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E017",
+        "E018",
+        "E039"
+      ],
+      "question_id": "KNOW-01",
+      "rationale": "The ingestion pipeline loads PDF/Markdown/text documents, splits them into chunks, computes MiniLM embeddings, and persists them in Chroma.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E007",
+        "E009",
+        "E016"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "The runtime qa_chain is a RetrievalQA chain, and the RAG prompt explicitly supplies retrieved context for answering the user's query.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E016",
+        "E023"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Grounding is encouraged by requiring use of the supplied context and an 'I do not know' response; a versioned sprint ruleset also exists. Citations, source provenance, and freshness controls are not shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E029"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "Chat turns are appended to chat_history and formatted into subsequent refinement prompts; the frontend also maintains messages for an active chat.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E029"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "On loading, the frontend retrieves chats and their messages from a backend endpoint keyed by user_id, indicating stored conversation history beyond a single prompt or page run.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E003",
+        "E029"
+      ],
+      "evidence_ids": [],
+      "question_id": "MEM-03",
+      "rationale": "History is accumulated and retrieved, but no summarization, forgetting, relevance decay, memory versioning, or explicit privacy/retrieval policy is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E016",
+        "E023"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "Strict JSON-only prompts and rulesets constrain generation, while extract_json and task-list checks reject malformed model output at runtime.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E035"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "The requirements workflow exposes an explicit approval step, and Jira stories are created only after the user approves the assistant's requirements.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [
+        "E012",
+        "E013",
+        "E022"
+      ],
+      "evidence_ids": [],
+      "question_id": "GOV-03",
+      "rationale": "Basic logging and domain documents mentioning audit/security are present, but auditability, compliance, explainability, or domain-risk control is not a central implemented architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E004",
+        "E022"
+      ],
+      "evidence_ids": [],
+      "question_id": "OBS-01",
+      "rationale": "The excerpts show ordinary logging and observability dependencies, but no tracing of model/tool steps with run or step identifiers, costs, or latency.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E029"
+      ],
+      "evidence_ids": [],
+      "question_id": "OBS-02",
+      "rationale": "Stored chat messages alone do not provide replayable checkpoints, retrieved-source provenance, or sufficient decision logs to reconstruct an execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.74,
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "Malformed-output rejection and task-type checks constitute a basic runtime quality gate, but no evaluation suite, monitoring, drift detection, or feedback analysis is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "question_id": "ADAPT-01",
+      "rationale": "User refinement instructions alter subsequent requirements responses, and new sprint instructions drive revision of an existing plan.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.72,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E016"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "Deterministic conversation state selects between initial, refinement, and approval handling, including a distinct refinement prompt. No model/tool fallback or failure-based router is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "question_id": "ADAPT-03",
+      "rationale": "The system supports explicit sprint-plan revision and iterative requirements refinement that change later execution, though not autonomous reflection or learning.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E008",
+        "E009",
+        "E035",
+        "E036"
+      ],
+      "question_id": "MULTI-01",
+      "rationale": "Audio is an exposed input path backed by Whisper configuration/imports and frontend startAudioChat integration, alongside document ingestion for retrieval.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E022",
+        "E029",
+        "E036"
+      ],
+      "question_id": "MULTI-02",
+      "rationale": "Requirements documentation can be produced and downloaded as a PDF using the ReportLab-backed backend path, but this is a secondary output rather than the dominant behavior.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E008",
+        "E009",
+        "E035"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-03",
+      "rationale": "Audio is converted through Whisper before the text-oriented requirements workflow; no central fusion or reasoning across multiple modalities is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "evidence_ids": [
+        "E003"
+      ],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "Planning and replanning exist, but execution remains user-driven and deterministic, without dominant autonomous delegation or agentic multi-step execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "evidence_ids": [
+        "E003",
+        "E007",
+        "E009",
+        "E016",
+        "E017",
+        "E018",
+        "E038"
+      ],
+      "question_id": "FAM-RAG",
+      "rationale": "Document ingestion, Chroma retrieval, contextual prompts, and RetrievalQA-driven requirements analysis form the primary architectural emphasis, despite the additional sprint-planner feature.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-TOOL",
+      "rationale": "Jira execution is an integrated downstream action, but the dominant behavior is grounded requirements generation rather than broad tool-mediated execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Output validation and approval-before-Jira are supporting controls, not the application's dominant architectural emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [
+        "E003",
+        "E029"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Session history and stored chats support refinement, but persistent memory is not the central architecture or main output.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "Conversation states and sprint replanning are present, but durable checkpoints, retries, replay, and state-machine execution are not shown as dominant concerns.",
+      "status": "absent",
+      "strength": 0
+    }
+  ],
+  "commit_sha": "b3f606e4e26f5580316898f2a9a1020e6ac5463b",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}

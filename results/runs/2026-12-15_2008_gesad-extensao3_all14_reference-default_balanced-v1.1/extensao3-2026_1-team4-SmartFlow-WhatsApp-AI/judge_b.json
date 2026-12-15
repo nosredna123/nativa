@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team4-SmartFlow-WhatsApp-AI",
+  "commit_sha": "2bb4170f359b05a180b10fc3285f681c41897e95",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Webhook process calls IAresponse.generate_response which invokes a LangChain agent at runtime."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E002",
+        "E008",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Chatbot replies to leads are the agent's LLM output; summaries also LLM-generated."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E019"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "create_agent with tools lets the model decide whether to call knowledge or feedback tools."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No explicit planning, decomposition, or delegation; only a default tool-calling agent."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E023",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Agent uses retrieval tool over pgvector knowledge plus conversation history and lead summary in runtime."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E018",
+        "E019"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "LLM selects and parameterizes buscar_base_conhecimento and mandar_feedback tools."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E030",
+        "E032",
+        "E037",
+        "E017",
+        "E036"
+      ],
+      "counterevidence_ids": [
+        "E017"
+      ],
+      "confidence": 0.6,
+      "rationale": "Webhook, queue, message splitting, and DB persist deterministically, but the core output is the LLM reply."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E002",
+        "E008"
+      ],
+      "confidence": 0.7,
+      "rationale": "LLM is core to the chatbot reply, not optional."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "create_agent runs a tool-calling loop where next step depends on model output and tool observations; loop itself is library-implicit."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Single agent; no multiple roles."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "No visible replanning or retry strategy; only a generic exception fallback returning empty."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E018",
+        "E019"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "LangChain @tool-decorated functions with typed args and docstrings."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E019"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Knowledge access and feedback logging are via tools, but only two tools exist."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E019",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Tools have try/except error returns; no timeouts, sandboxing, or permissions."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E014",
+        "E022",
+        "E029",
+        "E023"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Chunks embedded with Gemini embeddings and stored in pgvector/sqlite, with hybrid search."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E024",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Retriever is exposed as agent tool in runtime path."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Documents returned as numbered text without citations, provenance, or versioning."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E008",
+        "E025"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Conversation history is loaded into messages and persisted per lead."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E025",
+        "E026",
+        "E029"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Lead messages and resume are persisted in the DB across sessions."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E016",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Periodic LLM summarization of history is stored as resume; no forgetting or privacy policy."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.45,
+      "rationale": "Prompt-level tool usage restrictions only; no validators."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No human approval or permission boundaries for actions; encryption of credentials is not governance of LLM actions."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No auditability or compliance architecture evident."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Only print statements; no run or step identifiers (observability area not covered)."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No replay or provenance logging seen."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evaluation or monitoring implemented in the evidence."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E019",
+        "E040"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Feedback tool writes unanswered gaps to files for humans; no automatic behavior change."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001",
+        "E015",
+        "E033"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Model/provider selection by config or key format; not runtime failure-based routing."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No reflection or self-repair."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E006"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Images from WhatsApp interpreted via vision models; audio handling imported."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Outputs are text messages only."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E005"
+      ],
+      "confidence": 0.6,
+      "rationale": "Image is converted to text description as preprocessing."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Simple single tool-calling agent; not dominated by planning or delegation."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E014",
+        "E023",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "RAG is a major component but one among chat/memory/WhatsApp integration."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Only two tools; not dominant."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No governance emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E025",
+        "E026",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Persistent history and summaries exist but are supporting, not dominant."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No durable workflow, checkpoints, or replay; only background task and per-phone lock."
+    }
+  ]
+}

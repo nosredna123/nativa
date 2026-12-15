@@ -54,11 +54,23 @@ eventually, the taxonomy itself.
   10 LLM-based, **2 LLM-native** (SoFiA, SmartFlow), 1 borderline, 1 insufficient.
   Bulicoso and Synapse flipped LLM-native → LLM-based on identical evidence. Crucially, balanced v1.1 changed family-rank labeling only — paradigm/gate rules are unchanged from v1.0 — so these paradigm flips are attributable to stochastic judge variation (fresh answers), not to the rule change; the rule effect is isolated by the 1801 rescore (same answers, new family labels, paradigms unchanged), while 1844 isolates stochastic effect. Separating rule effects from stochastic effects this way is itself a research opportunity the framework enables: rescore for deterministic config effects, rerun for stochastic effects.
   See `docs/analysis-all14-rerun-2026-12-15.md`.
+- **Run 2008** (third fresh run, first under the current default — builtin
+  `balanced` = v1.1 — USD 1.770937812, cap USD 3.50): 11 LLM-based, **2 LLM-native**
+  (SoFiA primary tool-heavy, SmartFlow undetermined family), 1 borderline,
+  0 insufficient. Bulicoso and Synapse stayed LLM-based (native in only 1/3 runs);
+  ExamForge flipped insufficient evidence → LLM-based with unanimous fresh judges.
+  Across the three fresh runs, **11/14 paradigms are stable**; flips concentrate at
+  two boundaries — the RAG-centric LLM-native gate and the insufficient-evidence
+  gate. SoFiA tool-heavy and SmartFlow diffuse family replicate 3/3. The 1801
+  rescore remains separate: it isolates the deterministic family-rule effect, while
+  fresh reruns isolate stochastic judge effects.
+  See `docs/analysis-all14-three-runs-2026-12-15.md`.
 - **What this means:** classification is feasible and cheap (~USD 0.12/repo, batch
   Kimi/Sonnet/Sol trio), family-rank semantics behave, observability/provenance is near
   zero across the corpus (native-but-immature), and SmartFlow's diffuse family
-  replicated. But the LLM-native boundary for RAG-centric systems is judge-sensitive:
-  a single run overstates certainty. Reliability measurement comes before scale claims.
+  replicated three times. But boundary verdicts are judge-sensitive: a single run
+  overstates certainty, so boundary repositories should be reported as distributions
+  over repeated runs. Reliability measurement comes before scale claims.
 - **Default preset:** builtin `balanced` resolves to v1.1 (family rank rule);
   `balanced-v1.0` remains an explicit preset for reproducibility.
 
@@ -72,7 +84,7 @@ Already answered (preliminarily): Can repositories be classified evidence-first 
 cost? Yes. Do family labels need rank/threshold semantics? Yes — v1.1 fixed
 secondary-without-primary. Is there a diffuse/undetermined LLM-native pattern? One
 replicating case (SmartFlow). Are verdicts perfectly stable across fresh judges? No —
-2/14 flipped, which is itself a result. Not yet answered: human validity, threshold
+3/14 flipped at least once across three fresh runs (11/14 stable), which is itself a result. Not yet answered: human validity, threshold
 calibration, distribution at scale, taxonomy completeness.
 
 ## Ideas, ordered by quick wins (effort/results)
@@ -101,7 +113,7 @@ measure flips" and share method, metrics, and infrastructure.
 
 ### 1. Repeated runs, same config (stochastic stability)
 RQ: How stable are verdicts under fresh judges? Hypothesis: clear cases stable,
-boundary RAG-centric cases flip (observed 2/14). Method: k=5–10 repeats, fixed
+boundary cases flip (observed: 3/14 flipped across three fresh runs; 11/14 stable). Method: k=5–10 repeats, fixed
 evidence/prompts/rules. Metrics: flip rate, Fleiss' kappa, family stability, cost
 variance. Paper: reliability section every reviewer will ask for.
 

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team5-enembot",
+  "commit_sha": "073df639f573fc01ba05d5d449908564436eecde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E029",
+        "E032",
+        "E048"
+      ]
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E001",
+        "E008",
+        "E009"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E013",
+        "E014",
+        "E029",
+        "E032",
+        "E048"
+      ],
+      "counterevidence_ids": [
+        "E010",
+        "E012",
+        "E015",
+        "E016",
+        "E018"
+      ],
+      "confidence": 0.9,
+      "rationale": "Removing the LLM leaves question retrieval, essay storage, and chat CRUD, but not the core guided tutoring workflow. Both question and essay conversation endpoints depend directly on generated responses, and the frontend uses those endpoints. The surviving deterministic operations support the tutoring experience rather than preserve its core workflow."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E008",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.86,
+      "rationale": "Runtime request handling fetches the selected question from the database and prepares question context and conversation history for generation; the LLM service incorporates context into its prompt. This is runtime use of retrieved records, not merely offline examples. Retrieval by ID qualifies without semantic search or a vector index, so disabled Supabase vector storage in E024 does not establish absence. Some connecting lines are omitted from the excerpts, limiting confidence."
+    }
+  ]
+}

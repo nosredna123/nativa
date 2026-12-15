@@ -1,0 +1,13 @@
+{
+  "repairs": [
+    {
+      "role": "adjudicator",
+      "question_id": "GATE-05",
+      "field": "rationale",
+      "from_chars": 651,
+      "to_chars": 600,
+      "rule": "rationale_truncated_to_schema_max"
+    }
+  ],
+  "repair_count": 1
+}
