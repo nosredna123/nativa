@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+  "commit_sha": "b3f606e4e26f5580316898f2a9a1020e6ac5463b",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-04",
+      "reason": "gate_conflict",
+      "judge_a_strength": 3,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "GATE-06",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ORCH-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ORCH-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-04",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E023"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.96,
+      "rationale": "Runtime LLM calls generate technical tasks from user stories and revise an existing sprint by adding, removing, adjusting, or reestimating tasks. This directly establishes decomposition and replanning; the question does not require an autonomous execution loop."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.92,
+      "rationale": "Model-generated requirements are split and passed directly as arguments to Jira story creation after user approval. Thus the LLM parameterizes external actions, although approval, tool selection, and iteration are controlled deterministically."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.88,
+      "rationale": "Assistant outputs are stored in chat history and incorporated into subsequent refinement calls, whose results can later become Jira tickets. This is a user-driven iterative reasoning/execution workflow dependent on prior model output, not an autonomous tool-observation loop."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E023"
+      ],
+      "confidence": 0.85,
+      "rationale": "The demonstrated decomposition produces sprint-task content within individual LLM calls. A planner persona and separate application functions do not establish work allocation or delegation among agents or specialized execution roles."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E018",
+        "E038",
+        "E039"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.89,
+      "rationale": "Creating Jira stories from approved model output is an implemented external action central to the documented workflow. Vector-store ingestion additionally supports its RAG data dependency. Tool breadth is limited, but deterministic invocation does not negate central external action or data access."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.96,
+      "rationale": "New user instructions and prior assistant output are explicitly used to refine requirements and revise existing sprint tasks. This establishes session-level adaptation from user corrections without implying persistent learning."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.88,
+      "rationale": "The system explicitly revises existing sprint plans, and its refinement workflow replaces the output subsequently used to create Jira stories. This supports user-directed plan revision affecting later execution, but not autonomous self-repair, reflection, or learned policy updates."
+    }
+  ]
+}

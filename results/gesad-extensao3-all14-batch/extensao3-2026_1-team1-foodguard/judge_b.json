@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team1-foodguard",
+  "commit_sha": "afacdd51777047ace22e6ec38ed1af593bbad844",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E019",
+        "E028",
+        "E015",
+        "E006"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Runtime views call GeminiClient/OpenAIClient via DSPy in message endpoint."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E003",
+        "E016",
+        "E029",
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Verdict and explanation are LLM-generated; core output depends on inference."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E016",
+        "E026"
+      ],
+      "counterevidence_ids": [
+        "E035"
+      ],
+      "confidence": 0.6,
+      "rationale": "LLM output (add/remove facts, verdict) affects stored context and badges, but no LLM-chosen next action/tool; the continue vs assess choice is deterministic."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E040"
+      ],
+      "confidence": 0.75,
+      "rationale": "ChainOfThought only; no planning, decomposition, or delegation seen."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E014",
+        "E020",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "LLM prompt integrates anamnesis, user context memory, chat history and external food API data at runtime."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.75,
+      "rationale": "OpenFoodFacts lookup is deterministic backend/frontend code; the LLM doesn't select or parameterize tools."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E011",
+        "E018",
+        "E032"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Auth, anamnesis, chat management, barcode scanning remain without LLM, though core value is the LLM verdict."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E003",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "LLM is the core analysis function, not merely optional."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E040"
+      ],
+      "confidence": 0.75,
+      "rationale": "Single-call pipelines; no iterative loop on observations."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E020",
+        "E006"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "A lightweight auxiliary model runs in a parallel thread to extract context alongside the main model; a limited role split."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E040"
+      ],
+      "confidence": 0.65,
+      "rationale": "Provider selection is config-based; no runtime replan or repair."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Only DSPy signatures with Pydantic output schemas; no tool schemas exposed to the LLM."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.7,
+      "rationale": "External food API is called by deterministic code, not via LLM tools."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "Tool-specific validation is not visible in the evidence; the AI throttle exists but is not tool-specific."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No embeddings, vector index, or ingestion pipeline evident."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Structured product data from OpenFoodFacts is fed to the LLM, but it's an API lookup rather than a retrieval index."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No citations or provenance controls shown."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E004",
+        "E016",
+        "E029"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Chat history is built as dspy.History and passed to follow-up turns."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E014",
+        "E024",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "UserContext persists LLM-extracted facts across chats, injected into prompts."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E026",
+        "E027",
+        "E011"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Memory policy for add/remove of facts, and chats close when anamnesis changes."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E010",
+        "E026",
+        "E019",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Structured verdict outputs, a system prompt protocol, AI throttling, and PII masking before LLM."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E032",
+        "E009",
+        "E031"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "JWT auth and IsAuthenticated permissions exist, but no approval for consequential actions."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E001",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Allergen safety is the domain risk, with a verdict, a doctor recommendation, and privacy masking."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Only debug logging of rationale is seen; no run/step identifiers."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No replay or provenance mechanism seen."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E035"
+      ],
+      "confidence": 0.55,
+      "rationale": "Only unit tests with mocked AI; no evaluation or monitoring."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "User statements update persistent context that alters later answers; not feedback-driven learning."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E019",
+        "E009"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Config-driven provider selection and a barcode engine fallback; not context- or failure-based LLM routing."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No reflection or self-repair seen."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E036",
+        "E049"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Barcode images are processed client-side via zxing/YOLO and feed the flow, but the LLM receives text."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Outputs are text and verdicts."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.65,
+      "rationale": "Image is just decoded to a barcode as preprocessing; the LLM does no cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E040"
+      ],
+      "confidence": 0.8,
+      "rationale": "No autonomous multi-step planning."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No retrieval index; structured API lookup only."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E004"
+      ],
+      "confidence": 0.75,
+      "rationale": "Not LLM tool-mediated."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Safety is the domain, but governance machinery is not the dominant architecture."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E014",
+        "E020",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Persistent user context is a notable feature but not the dominant emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No durable workflow or checkpoint engine."
+    }
+  ]
+}

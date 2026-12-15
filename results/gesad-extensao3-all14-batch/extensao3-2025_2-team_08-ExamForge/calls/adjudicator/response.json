@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_08-ExamForge",
+  "commit_sha": "34c7c0eddec10e6a9a0e5d39a7110b3248d6de24",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-01",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E003",
+        "E010"
+      ]
+    },
+    {
+      "question_id": "GATE-02",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 3,
+      "expanded_evidence_ids": [
+        "E010"
+      ]
+    },
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E010"
+      ]
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "reason": "unknown_key",
+      "judge_a_strength": null,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": []
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "reason": "unknown_key",
+      "judge_a_strength": null,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": []
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "reason": "unknown_key",
+      "judge_a_strength": null,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": []
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "reason": "unknown_key",
+      "judge_a_strength": null,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": []
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.96,
+      "rationale": "The excerpts establish Gemini provider setup and an embedding/indexing path, but not a generative LLM invocation. E001 ends at the response helper's docstring; neither its implementation nor a runtime caller is supplied. Embedding operations alone do not establish this gate."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E008",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "The UI advertises material-based AI question generation, and a stored question artifact is supplied. Neither demonstrates that the main output actually depends on runtime LLM inference. Upload/indexing calls do not close the missing generation path, so strength 3 is unsupported."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E004",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.96,
+      "rationale": "Document chunking, embedding, Chroma persistence, and a document-formatting helper support intended retrieval integration. The excerpts do not show retrieval execution, insertion of retrieved material into a prompt, or subsequent LLM inference. Deep runtime integration therefore remains unverified."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "No supplied excerpt establishes autonomous planning or delegation, but orchestration and LLM-call coverage are explicitly missing. This limited coverage cannot establish absence or assess architectural dominance."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Tool-use coverage is explicitly missing. Ordinary upload and vector-store operations do not establish dominant tool-mediated LLM execution, and their presence does not prove that such execution is absent elsewhere."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Governance and observability coverage are explicitly missing. The supplied excerpts are insufficient to determine whether governance, auditability, risk controls, or human oversight dominate the architecture; an absent finding is unsupported."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Orchestration coverage is explicitly missing, and no durable execution implementation is supplied. The evidence cannot establish either dominant checkpointed workflow execution or its absence."
+    }
+  ]
+}

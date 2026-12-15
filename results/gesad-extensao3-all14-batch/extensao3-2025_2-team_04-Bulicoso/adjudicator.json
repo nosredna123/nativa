@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_04-Bulicoso",
+  "commit_sha": "719b0b1e76b9cbab2f312b8b82b80a29caea0bde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E016",
+        "E003",
+        "E005",
+        "E002",
+        "E012",
+        "E018",
+        "E042"
+      ],
+      "counterevidence_ids": [
+        "E014",
+        "E022"
+      ],
+      "confidence": 0.95,
+      "rationale": "Removing the LLM would break the core workflow: chat intent classification invokes the model, medication answers require model generation, and treatment scheduling requires LLM-based prescription parsing. OAuth and calendar plumbing would remain, but that does not preserve the core workflow. The apparent alternative deterministic medication-search and reminder services are weakened by explicit unimplemented-search and placeholder-event code. E022 describes a reminder flow rather than demonstrating a functioning independent implementation."
+    }
+  ]
+}

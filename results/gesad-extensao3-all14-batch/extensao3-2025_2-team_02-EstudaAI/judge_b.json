@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+  "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E020",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Flask endpoints /generate and /chat invoke LLM chains at runtime, called by the backend."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Summaries, reminders, study plans and chat answers are LLM-generated."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.7,
+      "rationale": "Chains are fixed prompt|llm|parser; no LLM-driven branching shown."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.65,
+      "rationale": "Study plan generated in a single call, not iterative planning or decomposition by the LLM."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E020",
+        "E024"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Chat uses retrieved pgvector chunks plus previous messages as context in the prompt."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool calling by the LLM is evident."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E016",
+        "E025",
+        "E033"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "A deterministic study-management app (subjects, topics, reminders, checklists, auth) would remain, though the AI is a headline feature."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "LLM is central to the advertised value but the workflow is a traditional app; ambiguous."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.65,
+      "rationale": "No loop dependent on model output; fixed pipeline."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No multi-agent roles evident despite LangGraph in dependencies."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No dynamic routing or replanning shown."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool schemas or function calling seen."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No tool controls evident."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E008",
+        "E014",
+        "E015",
+        "E017"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Chunking and embedding pipeline stored in pgvector tables."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E020",
+        "E023",
+        "E024",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Vector similarity retrieval feeds chat context at runtime."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No citations or provenance controls shown; prompt only says not to invent."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E020",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Previous messages loaded and passed into the prompt."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Chat messages are saved and loaded per topic from DB."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E020"
+      ],
+      "confidence": 0.5,
+      "rationale": "Only a simple message slice; no summarization or forgetting policy."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Pydantic output parsers and prompt grounding instructions constrain output."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Only user auth; no approval boundaries for consequential LLM actions."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No audit/compliance emphasis."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tracing evident in selected code."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No replay capability evident."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evaluation or monitoring evident."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No feedback-driven adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No model or strategy routing."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E005"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Docling, ASR and video/audio extraction process documents, audio and video into transcripts."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Outputs are text/JSON only."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E007"
+      ],
+      "confidence": 0.65,
+      "rationale": "Non-text inputs are only transcribed/preprocessed into text."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No autonomous multi-step planning."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E014",
+        "E015",
+        "E020",
+        "E024"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Retrieval-grounded chat over embedded materials is the main AI architecture."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Not a governance emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Memory is basic chat history, not dominant."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No durable workflow engine or checkpoints; the pipeline is a frontend-sequenced set of calls."
+    }
+  ]
+}

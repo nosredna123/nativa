@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_09-SoFiA",
+  "commit_sha": "a6eaad8abcc0f0188f5c536b47520bc11b7bfa35",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "ORCH-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ORCH-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "ORCH-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E011",
+        "E012",
+        "E013",
+        "E030"
+      ],
+      "counterevidence_ids": [
+        "E006",
+        "E007"
+      ],
+      "confidence": 0.87,
+      "rationale": "Runtime helpers persist pending tools, collected parameters, and missing fields, supporting multi-turn parameter collection. However, the excerpts do not show the controlling flow consuming model output or observations to repeat collection or advance to execution. These helpers alone do not establish a closed execution loop. Deterministic tool bodies also do not establish that no surrounding loop exists, so neither judge's definitive conclusion is sufficiently supported."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E016",
+        "E017",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "The runtime code defines intent classification, an intent schema explicitly used for routing messages to tools, and a registry keyed by tool names matching intent values. Together these support bounded runtime routing among predefined handlers. Replanning, changed-strategy retries, and repair are not established, but the question is disjunctive: dynamic routing is sufficient. The excerpts do not expose the complete dispatch path, limiting confidence and strength."
+    }
+  ]
+}

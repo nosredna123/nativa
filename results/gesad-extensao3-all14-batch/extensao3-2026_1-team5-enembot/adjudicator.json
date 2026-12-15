@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team5-enembot",
+  "commit_sha": "073df639f573fc01ba05d5d449908564436eecde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E013",
+        "E014",
+        "E032"
+      ],
+      "counterevidence_ids": [
+        "E015",
+        "E016",
+        "E018",
+        "E031"
+      ],
+      "confidence": 0.92,
+      "rationale": "Question serving, essay storage, theme selection, and chat-history access would survive. However, the core guided tutoring workflow calls the LLM to produce question guidance and essay responses. Those deterministic supporting functions do not preserve that workflow intact when generation is removed."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E004",
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "The runtime answer handler retrieves the selected question from the database, and the runtime prompt/service structure uses question content as context for model reasoning. This is runtime use of retrieved domain content, not merely offline preparation or test examples. Retrieval by explicit ID is sufficient for this question; semantic search or vector retrieval is not required. The excerpts omit some intervening wiring, limiting confidence but not supporting the proposed absence finding."
+    }
+  ]
+}
