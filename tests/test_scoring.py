@@ -64,6 +64,11 @@ def test_rule_set_hash_and_provenance() -> None:
     assert rules.hash.startswith("sha256:")
     assert rules.provenance()["rule_set_name"] == "balanced"
     assert rules.provenance()["gate_set"] == "gate-set-maia-v1"
+    assert rules.version == "1.1"
+    assert load_rule_set("balanced-v1.1").hash == rules.hash
+    legacy = load_rule_set("balanced-v1.0")
+    assert legacy.version == "1.0" and legacy.family_label_mode == "legacy"
+    assert legacy.hash != rules.hash
 
 
 def test_parameterized_specs_load_and_hash() -> None:

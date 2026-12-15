@@ -106,14 +106,19 @@ class RuleSet:
         }
 
 
+_BALANCED_V1_1 = RuleSet(
+    name="balanced", version="1.1", family_label_mode="rank_threshold",
+    family_primary_min_score=0.40, family_primary_alt_min_score=0.40,
+    family_primary_alt_min_margin=0.0, family_secondary_min_score=0.35,
+    family_secondary_max_gap=0.12, family_min_dominance=2,
+)
+
 PRESETS: dict[str, RuleSet] = {
-    "balanced": RuleSet(),
-    "balanced-v1.1": RuleSet(
-        name="balanced", version="1.1", family_label_mode="rank_threshold",
-        family_primary_min_score=0.40, family_primary_alt_min_score=0.40,
-        family_primary_alt_min_margin=0.0, family_secondary_min_score=0.35,
-        family_secondary_max_gap=0.12, family_min_dominance=2,
-    ),
+    # Default alias: latest balanced rule set. Saved verdicts record exact
+    # version/hash, so promoting the alias does not rewrite provenance.
+    "balanced": _BALANCED_V1_1,
+    "balanced-v1.1": _BALANCED_V1_1,
+    "balanced-v1.0": RuleSet(),
     "strict": RuleSet(
         name="strict", dynamic_min_strength=3, integration_min_strength=3,
         integration_dimension_min_score=0.80, unknown_policy="strict",
