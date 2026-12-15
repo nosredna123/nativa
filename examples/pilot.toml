@@ -1,0 +1,23 @@
+[llm]
+provider = "openrouter"
+judge_models = ["moonshotai/kimi-k3.1-pro:batch", "anthropic/claude-sonnet-5.5:batch"]
+adjudicator_model = "openai/gpt-6.1-sol:batch"
+execution_mode = "sync"
+temperature = 0.0
+max_cost_per_repository_usd = 0.75
+planned_batch_budget_usd = 2.00
+max_batch_cost_usd = 2.00
+
+[analysis]
+max_repository_mb = 500
+max_files = 20000
+max_evidence_tokens = 60000
+target_evidence_tokens = 40000
+clone_mode = "blobless"
+clone_timeout_seconds = 180
+analysis_timeout_seconds = 900
+
+[output]
+keep_evidence_excerpts = true
+write_markdown = true
+write_csv_summary = true
