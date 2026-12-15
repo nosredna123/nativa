@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_05-ecoroteiro-ex3",
+  "commit_sha": "df44b480450747308990ca2a036fc2753a5e7d51",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 1,
+      "judge_b_strength": null
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-08",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E007",
+        "E011",
+        "E013"
+      ],
+      "counterevidence_ids": [
+        "E001",
+        "E008",
+        "E020"
+      ],
+      "confidence": 0.82,
+      "rationale": "The runtime excerpts show conventional catalog and profile interfaces, but their existence does not establish that the LLM is mainly optional or supporting. The LLM also powers chat and data enrichment, while the README describes AI-generated personalized routes as a central objective. The supplied excerpts do not establish the primary workflow or its independence from the LLM."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.97,
+      "rationale": "Runtime code explicitly selects different system prompts for greetings, complete profiles, and incomplete profiles. It also changes retrieval behavior and query construction according to those conditions. This demonstrates context-dependent prompt and strategy routing; routing among multiple models is not required by the question."
+    }
+  ]
+}
