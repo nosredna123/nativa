@@ -77,7 +77,14 @@ def paradigm(answers: Mapping[str, RubricAnswer]) -> str:
     gate = {f"GATE-{index:02d}": _strength(answers, f"GATE-{index:02d}") for index in range(1, 9)}
     if gate["GATE-01"] == 0:
         return "traditional"
-    if any(gate[f"GATE-{index:02d}"] is None for index in (1, 2, 3, 4, 5, 6)):
+    # Unknown dynamic/integration evidence prevents proving LLM-native, but it
+    # does not erase proven runtime dependence. Only foundational unknowns, or
+    # a whole gate pair unknown, are insufficient evidence.
+    if gate["GATE-01"] is None or gate["GATE-02"] is None:
+        return "insufficient_evidence"
+    if gate["GATE-03"] is None and gate["GATE-04"] is None:
+        return "insufficient_evidence"
+    if gate["GATE-05"] is None and gate["GATE-06"] is None:
         return "insufficient_evidence"
 
     dimensions = dimension_scores(answers)

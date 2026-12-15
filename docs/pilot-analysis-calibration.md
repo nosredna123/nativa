@@ -70,3 +70,21 @@ token volume at the approved batch trio gives roughly USD 0.15/repository,
 or about USD 2.10 for 14 repositories before contingency. A prudent full-run
 authorization cap is USD 3.50, subject to rechecking batch endpoints/prices
 immediately before launch. This document does not authorize the full run.
+
+
+## Calibrated rerun and unknown-gate rescore
+
+The calibrated sync rerun cost USD 0.724834 recorded, under the USD 1.50 cap:
+
+| Repository | Calibrated paradigm | Agreement | Disputes | Cost |
+|---|---:|---:|---:|---:|
+| SmartFlow | llm_native, secondary rag_centric | 0.9474 | 2 | USD 0.245659 |
+| Bulicoso | insufficient_evidence before rescore | 0.9737 | 1 | USD 0.304550 |
+| RevisAI | insufficient_evidence before rescore | 0.9211 | 3 | USD 0.174625 |
+
+SmartFlow was fixed by boundary evidence. Bulicoso/RevisAI were blocked only by
+unknown dynamic-control evidence. The paradigm rule now returns
+`insufficient_evidence` only when GATE-01/GATE-02 is unknown, both dynamic
+gates are unknown, or both integration gates are unknown. Rescoring the saved
+answers without new paid calls gives SmartFlow `llm_native`, Bulicoso
+`llm_based`, and RevisAI `llm_based`.
