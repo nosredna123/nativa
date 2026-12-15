@@ -28,7 +28,7 @@ top family scores remain RAG-centric (0.545 / 0.429) but the paradigm gate no lo
 SoFiA (tool-heavy primary, 0.445) and SmartFlow (undetermined family) stayed LLM-native;
 Uecencontra stayed borderline; ExamForge stayed insufficient evidence.
 
-Interpretation: the LLM-native boundary for RAG-centric student systems is judge-sensitive.
+Rule vs stochastic separation: balanced v1.1 changed family-rank labeling only; paradigm/gate rules are unchanged. The 1801 rescore isolates the deterministic rule effect (family labels changed, paradigms did not); 1844 fresh answers isolate stochastic judge variation, which caused the paradigm flips. Interpretation: the LLM-native boundary for RAG-centric student systems is judge-sensitive.
 A single run overstates certainty: report paradigm as a distribution over repeated runs
 (e.g., Bulicoso native in 1/2 runs), not a point label, until stability is measured.
 This directly motivates repeated-run reliability (roadmap quick win) before scale claims.

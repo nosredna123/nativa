@@ -52,7 +52,7 @@ eventually, the taxonomy itself.
   undetermined/diffuse family.
 - **Run 1844** (fresh judges, balanced v1.1, USD 1.685535137, cap USD 3.50):
   10 LLM-based, **2 LLM-native** (SoFiA, SmartFlow), 1 borderline, 1 insufficient.
-  Bulicoso and Synapse flipped LLM-native → LLM-based on identical evidence.
+  Bulicoso and Synapse flipped LLM-native → LLM-based on identical evidence. Crucially, balanced v1.1 changed family-rank labeling only — paradigm/gate rules are unchanged from v1.0 — so these paradigm flips are attributable to stochastic judge variation (fresh answers), not to the rule change; the rule effect is isolated by the 1801 rescore (same answers, new family labels, paradigms unchanged), while 1844 isolates stochastic effect. Separating rule effects from stochastic effects this way is itself a research opportunity the framework enables: rescore for deterministic config effects, rerun for stochastic effects.
   See `docs/analysis-all14-rerun-2026-12-15.md`.
 - **What this means:** classification is feasible and cheap (~USD 0.12/repo, batch
   Kimi/Sonnet/Sol trio), family-rank semantics behave, observability/provenance is near
@@ -113,8 +113,7 @@ Metrics: control accuracy, gate patterns. Paper: validity.
 
 ### 3. Human benchmark
 RQ: Agreement with trained human classifiers? Method: labeling guide from rubric,
-≥2 blind raters/repo, adjudicated gold. Metrics: kappa, per-paradigm F1, family
-multi-label F1, human-human vs human-NATIVA. Paper: validity gold standard.
+≥2 blind raters/repo, adjudicated gold. Metrics: kappa, per-paradigm F1, family multi-label F1, human-human vs human-NATIVA, disagreement analysis. Humans are a reference, not ground truth: raters have bias, subjectivity, and inter-rater variation, and can be wrong. Hypothesis: explicit gate rationality plus machine consistency may be more consistent and auditable than human classification. Method therefore uses multiple raters, adjudication, kappa, and disagreement analysis, treating human labels as a fallible reference distribution.
 
 ### 4. Offline ablations on saved answers
 Free analyses: no/narrower adjudication (changed 3/13 paradigms in first check),
