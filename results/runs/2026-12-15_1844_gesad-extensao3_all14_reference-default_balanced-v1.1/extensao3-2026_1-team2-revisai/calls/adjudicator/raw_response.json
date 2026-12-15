@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797371513-0f724520ffa67dfc7ff6",
+  "created": 1797371519,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"extensao3-2026_1-team2-revisai\",\n  \"commit_sha\": \"b42f60eb3762e56bdc842b700f2c0837081c9de7\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": 0,\n      \"judge_b_strength\": 2,\n      \"expanded_evidence_ids\": [\"E002\", \"E021\", \"E026\"]\n    },\n    {\n      \"question_id\": \"MEM-02\",\n      \"reason\": \"low_confidence\",\n      \"judge_a_strength\": 1,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E012\", \"E007\", \"E008\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"status\": \"absent\",\n      \"strength\": 0,\n      \"evidence_ids\": [\"E002\", \"E021\", \"E026\"],\n      \"counterevidence_ids\": [\"E012\", \"E013\"],\n      \"confidence\": 0.85,\n      \"rationale\": \"Generation is part of the core generate-and-review workflow: runtime code invokes the generation service and consumes its artifacts, while the provider implements model-based flashcard generation. Removing the LLM would leave deterministic review and history functionality, but not the core workflow intact. Package metadata does not establish an independent replacement workflow.\"\n    },\n    {\n      \"question_id\": \"MEM-02\",\n      \"status\": \"present\",\n      \"strength\": 1,\n      \"evidence_ids\": [\"E012\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.91,\n      \"rationale\": \"Runtime code defines localStorage reads and writes for week links, day links, and review history, supporting limited persistence across browser sessions. This warrants strength 1 for incidental application memory, not a stronger claim of model-accessible or agent memory. The mocked Firestore tests do not negate the direct localStorage evidence.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIbaIt_8t9ZgnL3JPIcKztVCYNVHoJFGEPFNasMddzsRwUp0CSxoH_EArqIdE4u4FhrVb8X3LHAXGtTG9cWMc5tFqjBkQd2iqCws9d8Ga5a8jlcqkiQfk3BhAnrCXlBOO0KuGXz09Dz0IQ5UxvTEsPof-wradkCO2UDcfHX2cihd6dcOMUwFGNTJW2EVYmyCLybXabfbpuwaDOmKTlJZWtWXcxdEKtkASReZ6TdFnv5PFew6zeJgMZ5R12ozgLWXXiFTSnURBxi-fZ5O-QuWqnbI8oT9vdFyfw2_EvzfRKBVHAZ6HlSlXSgQ61BaMM7NHoFJD914XSwY92U1GUJ9h_poFqjotAXuZH4JD1FPvnaz_W9oQz5NKIVybiMN22mWyKJ3p5yahSrd4ZHcLmdsJ8yHmpCGgWLyIfK0thHLk2GdOOtge4jydvVcjoITBRCKNUOjiQ360D9WA4a-KWJtmZ0VVQWhQ7Le9PE-A_hVmTRSQcJzDccfzOim15KdeDrnEg1NEyit1akNaFekytNvFONX6NF3p93Af4A0catpilcA7jXnd__qhWGxGeaAK8_s6zsLBCY9927dxmtdRzh-BZ23RFCGnuCS84IV6rL2tgVbPszjctCwB8l0lOKBCfkIi4H7dKzWzxuwZAG9LDfONrMl7HoNPPqMmCzosHJgelOpJ7a0USIAJM6QEpA-IJUJ3o6UKHl3XU4FFJqHQ5OzZCf2M12LGFNdtgFd-S5Xg0hqrrXJgJ1pJANjNEmR5CWJWazoFGDrC9uDCCW2zD9oPwTq2G8iL6gw25gtE2CWahBDflnqy3kpoZBMET7eaPFA7Qm8maGMAO2tYMtua9pEY7jRMn1yrr3Qyvn89T55QoIW1H4tgPKcWIjDs-Sn33Q6MhoSrZ-15PWGppiitWb3lVmDPNKxTWoRZlgyezFcMsJCvHuADoZ8esco_GjcnQqCQr_Cs_9q4bXGkCfzHYb06vL4PRbKUywGj8hfw6GRhVxioJyAwnqfsVDcOe2IjHVrOyHlilG58KGrWqMa25IAzLe-6QOZfyeHoUCduKaE35-nZlxwfsLnu6fizYc-JoLyBCzObpz3m-XfaxZ5HWhReTlz1Ra2aJX4tSkl8tAkjJYOrzxa1Ba7xn_mCzQc_CkSHYj4HdJT60gNhRpbL0y6DACG4LLlQFliIUXhypzZe6Kx9F4S2rfG6H9nonKFRKnE1ofrxLUUJ5N0yrBboOVchrLqv9rWp_tyAWwcSab1AM0dpcyzsES7eHjFpSml0vnmkXCwL6Xo3-Omwja-YYgyuseoFUMTwFQq_F0rtcNdwsRVbmoLsq5SjOYdk7gGIM_x_P_Sns_BZDFHxXNmHa2ccEtT0KHdIRW8W0R8Yznh0mGPs9nG9JXz8_trS_sg6MJahWvDyspjL_aMB8yRx6bqQGVfWrzDJzwZtchPJRGvS6yVRYTdSnBhVTFYx51nD7oCavu0OqDSKu2XRQRm8dvRXb3r219WPootzA5UlDJm29JnXsJhtLuLESGWL_CmdxJYK1t0v73NzpinQA0FSdJ3qJm-GFLNVxgoseVcrYdsEACQGIRRkYvQvALyfUXgJjhzq8us-MxfozFz4L4WBfbwv-Y5944cPrwPaNffnmPkRKxEzuhYEcScmuXAQxRTeJ_YhWz3wsg00O6MFkUuGcQrGpkJYKZUe9Ldtuq12alrj9vBIWdT4fRS8zqUTyvLK6JLGOHPYVYcjs3qmEkQhr01awKg2IQpA_zalMx5rLe3FHd002Gqhp-YyIpXJZz94aFQ_8i426iiKBdVhqQ1fJ5H30WTCADHWepthNFP4c-u9EEct9JPkmWMSyg5E85mDRJ1oFxyE81885o6WcLYc3dMa5McdchmJ067rlUP2uQOxFfJu-EuBf6fDctHOghYFWc0Hpu-cStTRxRfDD-JquLvzwml5SeLTmI3Sfm2djFQDf-ER3lYa19bFzbSZV0nj5Vs64vFdG1vQqaN8hBi2VdHh7dUmVjnGZ3JWQVt1AWwaCp87EPcs-AwENgCoz8tMdL7Vp6aS7C2xmqqtQcERFe7VNBJhgAKZlENcAaQJVbLDpoeFrjCk2sECkv1fIQzc139yzswJJeSEBH_hwQb5l1mlzZjChYBaG6CRV3TUuxYR8tKxn7oB3ZRdwWEDUwVxht78W5pkBxhW1Uk7AeqGMbltFMQ1U7d0NzU5jHpJF9wBCNa5jbwEkLvimZinpx1pDWnqkw3KkwY2BUBM3oyAhSH6xb1q7toIdgQjqrF7Gnr1zGdTS8oVLD1xbTvbQynNoVTsuPyTfhDww5XNfQ9z27g0gseCL5RilPGYDzpmGuKZRjsmqN6I7eS8BinjoITRK4tYC4mHyhJXTl_DyJ2OADnfWhoAeJTUbkCwGc42UzJQZgqrMxI-3GC7x87ynNSK9LlQkxO1oE0ex5Sc2ttpgDidZ9llEk2qdvhJfpG7fd9RpTUMfTOgqHJ6deE0d1-UlU9eRY4I-Aue0nrq174oVyDFWBpDYldLQV7v38NaOK36jX2ajF2lCgAY0EriCdNb_4M575D-mTNuYnJY-55xMvDZNfzWX2hAi-7LnB-s2OajIrVAvkoX9myiJtH-x24gwqI2wYMcNm7cpVYhIemWfha8D4iMoh9Qtf5ejrS-P0sMIJYxDMpBQODK0ltqiG1KMN4GN73K6guZ_ZfrNJxhYBBtCXEW-wdeu6nquCrwoK4dRUgSFO8XY6KYHEEZvXRSPKj2X7xrMLLUUytcxXhqp5-fTSWQMAh9VwC-M-ceHeI3HzYtCH7Wqps9r7G4OkgF-OYdSfRwHV8M9RGU4ECKCAlB2Tg01-36QteJV2gXpq-Th4UuEXvqVpbVbERUrGdtPc_AqrK1KPDeMpjlk_9GoydczXJRBZyt-TsjmHRk6OWRyMTtagWoHctHsqan4lA2qv18xK0TBU8IY5cpgMlYPE2hAZPjHXL-_3Ikhwxy1-TtKQ5QdJmGfkhk4GzJlYH5kt83vWmlHIa-mkOvGw-61ooI1wgfiPPQf6rRD1qs_YaTIaVaA7Li-nx6OUuJS1wz6FFpWj_N90N84sLUeG6gtSKJ3qOGKwRAFmuUQoTH-EJKg3OfuZdF2mGsNNNr2CfewK77xONgPmwx0L74qUVmJFZHCVhmO5dXwi10XM0XqZI66VSnlJhwxhQo3LnnvpdDRVlxnhJiJzv9zoli5A5nFeaw--yAPQKWS4XckgrECwM1ShWYLoHRkS1guqlOmXorU_RnsD-gRy95Cnf_enjIHdxXIXdjvpZAitDj1s99ZzuzS7jMOidXiZNtiWGOCDLlZ0iLhMtrBfAkzOH9qWP7puAq21ZsTE2X2hSnw1XLnXUcrH9GijmgkNlpUvAqCDk3S2abI4KIopgpUuZ987G4_3Kh3HlW71KXL4O3q9qhsgHGXC94ZzIiTMw4knpecHDNx0fYPwxr9fYEtPOsXxeuDgM2B16rnKQPD93sijVWg90pOe5oGOKVldRiAXEvdZar9BPFR3IYyP4JaLuwBGEn7lk7M4Va6HBYR5PKTnTqGa6IFKcZbrMpl9HH5vfSE3SH86MZbgvMO24zUdk9h5wWNlvrvUztwTnyMNePylOmY2FT236aGuo8KlVLZlOJ-YhAV-V0Zx2qs0W17Rrs9g7D43YJ1pPQRmcBuokrdi9DecepKr-qLa5h2RdbvGgaXmtFy_Okiyz_2eaKbYgM99MPZ2S69yAChruvmCBfaS6BeNSJ1Faegmil_AVOuJHcvyZfyzVJ7pjlCQefAduKQZckKg66W4ypLhqdtGV4NM0ErN0PbGPGc1QcNGcBqa2soYGhQG5JOByBhRkVSJT9nnMDuERXbIQCN4da_rHDZJZKXJs1GniVhTU=",
+            "id": "rs_05a09debe5712451016b21b680138487d1a04671b8a4864c51",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 12546,
+    "completion_tokens": 590,
+    "total_tokens": 13136,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 86,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}

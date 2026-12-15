@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797371616-8b0bb6b7c3bc111f3dec",
+  "created": 1797371621,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"extensao3-2026_1-team3-interview\",\n  \"commit_sha\": \"9d78b1b335a56befe43c0d10487ea8e98dd0183a\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"GATE-05\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": 2,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E008\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"GATE-05\",\n      \"status\": \"present\",\n      \"strength\": 2,\n      \"evidence_ids\": [\"E003\", \"E010\", \"E008\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.81,\n      \"rationale\": \"Runtime code shows substantive contextual integration: resume text is extracted from an uploaded PDF, a resume profile is derived, and compatibility analysis receives that profile together with the original resume and job description. The image-based pipeline also feeds extracted job information into this analysis. The compatibility prompt explicitly grounds conclusions in the supplied texts. Retrieval or persistent memory is not demonstrated, but the gate permits contextual knowledge as an alternative; their absence does not negate the demonstrated integration. The evidence supports strength 2 without establishing a stronger, dynamically retrieved or memory-driven grounding mechanism.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIbbuiGXlA93hG6yTqJwxkZz7L_VoGeW2NGKAZnkVPauFFXpcE8dimTtG_pr6MNudT4HMav4_gila0QT-QnArmw6_lh02lHyLr6ZaMTu2eyJsYPFAJDqPo2l6uvJAfq4Z9rOnhz9qMUU2vcmtEIDdxFseLarTA-DLIrqBEsM-3hoNa1jU2yMJGTz1Z3n7R32xDZE9Reh1Z6li4ACNICxQ6_dFcDX01uph0iFaYf_YRpFQTnqi_T1MdK3B0MnyfJKNs05jaFYUfgLpvrY9ywFFF-_6qRYXRihRUagbbZvBRyo2oXDMnwEo0TKP2GK-bvCMCniZ9y8oK1csMEj3CBQRpkYCmOUnLx6qx-dHGBrxO3PBGepwXZmDZH6B5HcUbElbP12tKGlHsmXnSL6YMssE7Q82O3BikpFyDMOTRMjF0E7ZgUfpFxZdrfCfvEBNJTNQuzc4Zk3pEhXo9kEC6GkJhPm_QgsslFbjuNz4K15x3O4PyPz1b1UHp4rh1xOwA2xcCD2hEgSAxiUklbw0DKOZtBqbqbIofbWiKk2d1j_2O7FdNTZpWJ6pLkUsjhoqVnguND3Y0iXBDhqi_fUWnywsTN6bFgmAd5nUX7CrbJh4NPWi6U4omOhI1UMhoFIGyk6-QmyB3Xch32Osi-t7Omb9dflGTnODOsAEOq_X0n0CLPnr7TCsjWL2KIM_AJDEkKKc4kb-LoLSAnbbTdZCRqLsO3p3uZ_518ffhc5xHtoaNHVRyGnDxAUBNSic-K4v2QvMdMWt3ccls0EqhnAoWhpaK8O2WdY8odOr4bWycKuU54K4vp-3bcv_vUnWr7r6W2Q_KAHM_ywZvRNotF-RznkzBWrprxJQr-OQvQgau1VTtApbSWpvJw9Y0xzxc82OCHFlrnJjc15zNIyYQQGmUkyeY6Zcarjqdf_qI_ah_UDu6KHTifj652UxPVZiAO3ig7NKwSVBZj7-TyUXBzHacrd7oo82rjh4t_EIHuRRRT5M3w47pR6A0WF6N8ZZ4Usu-teujjClj1YglJVzZKkM-RayfezHAi5L30AURHOuDaAByPV8hzqpz2u3RfVml9XlEX7kBECpKOdejDAu_Apcfaa0kQLsAegnVkBv3TLvD5VEgRSJs03xwDYahRe6-BotvRw0H52habUHRWVsWhisbS5PfAKEqSxZwhoihEEqM6ft6MamlBJvA1E6oCBiraCjIar0KPeCn5hhPmebi3E_S1Q0GopCZPBSp9aDQJ6-m8U33I2Di9x1liqK_yJ11XNzWj2kxNy9jEKAPuBV6RMlIa1snn8Hvad6Cv7ZkAMpDfqSTzUCQcZdkF6FnrwaoOZSdA9QVYTtXRk_c5KLIzf1DbjEDtW8UHIDUi5FsO4AqbA7X2woHruWxdTm9rt7qrR9AXugINaOxpHZ6fHYyTdWkZ_C882NXtwF2Sxqg2IyTVEXsfSyGfEVEDH0bpiCQoyuZ5y5UGysMe7GqroW5DKpMQdUiOkkwcjuLqrf8MVvooIKrpQQrojaSetTf69xPUVjoBTUrXN-77MwHp9CRV-JPHoG8-ALLtS_cKMtcjjRZRqDM110egZ8DmFFuofJDBMTZ3jLNpNTig9HjhvU9NB7Wi68Fe2fwsaDkdk7bACAQ_s6nuG6meKKnfEcWakesNOieov8SaDSCehOkKdZfCaZEXepF4lYQ2X6w2KyyVsFyVacxB0bZmmRon0hqBAHXbapGJ4zhz3HQ0WdO4A1ZURwzpdjG-D08OiIBsEh2EYliRVBIy63Gjel_VTG2Uc-HwIyC6WMCiVGlq9VnYKVEvuvfQ0HShDDm-E_KseFp20AHrnaUZ6xwv0Ae5_lTMun03Vsn3g-Q8jASaUn3S3NiJP3xodWVn-JzQo-Q6h1jLfkW5ar1Mv-ktqwQJ2mSjwxBmvifrIxq9YUn39GkPawQu9XINjwD_PegM3xDmvHn3bqpl7v6cy9xeqq0i_w38h27lWzUr_mR87eZo7oAP9rqqWwbok_WSi9KuXBJkRuxgquKZgfLAe3cxXS1h35OQXvlyqt22GSAqbZUPMvaORAA4WmNC4Ep_mMMSl1tfw7qVxEnuS0cUYz_6gj70ZQuX6dhW56eayLF9YQ7mO4TaOcq_WHGIIlQZ5otdQJy5YMU3yy57B8C1hzGJZzC5wVFnYphywNipm-zQANAevbLzIrtI9acBcMmq8JeE-ef3FGG_a-VPs9Mx6ZB2Xl58Ibd_FY5cYmg492Z7c8Gu5LGUc3EvCwtG5WBo6uTP3c1vo-Kk7Plw3l1L6fSBlRN4aHJWPuc85JtkIDa85MRH7ZCMCG-tthKjR091woeTVIKwlg2HzFWlDBTkhCD7wmYn1lyDWM5wWyLakPihBVtwWmuP2ZtX5lOx96PO2NPBGxzdClGnEypjRveBh0DiEcE1nraZ68Q-5QXeTXu2kj4rnMz_rho1BhkLVys3djKzsgTG27upbY1Z6VznaIpnvDGo8hPiTw-Y-ARg-Y380TEAajl1cCFo4MX-TFAJ_XOPQCPjfLUSS7eKiUjPa2u1GBvtgIBikBmtspDwciS0ISGimVTN4iZb4NiE6QoFDGr3ZHeE9-zETn7JzLczBAoaYZvN_Pa5Wr1pvLwMCvPYzqoD7qvGDwzMIjMkg943iaJwji4Ha3lBZqIWbIg-gMcCTfWvECSHnFdgu0DlMEPlF13UwAkg7hcrUy8iQPaIzz-0jSAaYsr4A65mSuBZYpj7dPhO4l48dzajjGHBJei6IFIJCLVeO65hf9dOhHwEmFpP40-aAnVNKlpv1oflmY0rWh-YuKPXaSjMIALsIJwXLfnsx_dhXKle5vr-YsFCns9g7-Eg4Zc659hIKTjH_uNqUK8G2e-rHAYsGWTvBe_KtAr9octOzIrB8CwTYEuwEBTbsv-tQM9yuxtZpUZZhj_7hKwlnAc1ZxfPSfd8e5QRxSe5_rXd84daVqVODsijndjFuF5fp_s6wqqzBUX66SqWBoPZLUmGAnrSEip5sVVTbv-rQtUGPrUmEs5YeAH2uFQPwpzIgi1KZEl-rf0RedxV1u-QBjcDoxea9CqJ6nW3zJGVXcIfJwIMRE_lk0ps9VaJjdM80qcZEsTq0NCSAMdV4JHs5YBzU4W182cfoYZcKM1Y8mJOjBvVUY2I0AyOq_0NhHkyojBQs_Ty1ycNvqZgXtl07dHjDarWZt6lpLiC7QI1EnlJ3R4E2Or6ae_FHTVTv0iax4LY3lwUYMb1wdSOlj7RvvH7_39TC1ztqsDU6MMoZ5Hivz1PYAC-GqIFNF1AWK_soeWTlk9rtdeWy79_rPgSSlFrpButXwwBqkPBvlQGKn8EDv8nwpCxIJqgkJxjRH6qUh-EwAwgoDIBpgWqlpdnNYO-TItjw9--rcb3pqzxtM5ohwottYUoBu8D3qSWOtVC3TPIKHs1pmXgzsN5smK1m269xt2DtjazdITYXgLz1myz7Vsx3dlrJ8bkbn1R-THhfxS4fVn8HIQhmRq3GG4uvuOrqO_UEA9Lc0X3AhGfULlIuUF4seg6i5mhzjbkfCPNB8zxf-TyjzX0XHvm3flaEZedxBJH_UDeVJtkc-9OxpvznP9R9i8aMF5rG4SHlZ1UJ8eAYPa7kEb2gCRhveTf4TpYosj4AmNDh-y66BBWy1xvGdYCJRZnvxg3OcX9YX5EMB6qI39Dt-5oV1-T1D7E2F5pzpJn_cgXXr5SMRZy5tnQ2DiXCJzc6t9kjG9uSWZc_8u3RVqfAavhG3lR-VYENajb4UwiYk7TGpqaiIxUIx1MvkIrALlCLkoM9sKQMxqWN244HykWUTpvQVECMU5J5gQZwErgXKStfmqkLWhv9NSfxa0nZbCe6hvgKmk115KOZIaMIke5P6Dn2v9nRJhVfbQ09xvi0ko_KsKVt8gqbiunwuKYMRQW7GOO4QOw==",
+            "id": "rs_0a2126c8c332c613016b21b6e6d9f487d19ffb4881b93fd675",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 7601,
+    "completion_tokens": 445,
+    "total_tokens": 8046,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 94,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}
