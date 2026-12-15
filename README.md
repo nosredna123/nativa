@@ -18,7 +18,7 @@ Repository code is never executed. NATIVA builds a commit-pinned, cited evidence
 
 ## Status
 
-Design phase. The MVP is a local Python CLI monolith:
+Design phase with initial CLI scaffold. The MVP is a local Python CLI monolith:
 
 ```bash
 nativa validate repos.json
@@ -46,7 +46,7 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 
 ## Next steps
 
-1. Draft JSON schemas for evidence, judge answers, disagreement, adjudication, verdict, and run manifest.
-2. Scaffold the Python CLI package.
+1. Implement repository acquisition, inventory, and evidence-pack generation.
+2. Implement OpenRouter batch judge/adjudicator execution with cache/resume.
 3. Pilot on SmartFlow, Bulicoso, and RevisAI.
 4. Run the 14-repository target corpus and calibrate against human labels and external controls.
