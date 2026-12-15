@@ -153,3 +153,16 @@ def test_provider_schema_removes_conditional_constraints() -> None:
         assert keyword not in text
     assert schema["properties"]["schema_version"]["enum"] == ["1.0"]
     assert provider_safe_schema({"const": None}) == {"enum": [None]}
+
+
+def test_official_provider_routing() -> None:
+    for model, provider in (
+        ("moonshotai/kimi-k3.1-pro", "moonshotai"),
+        ("anthropic/claude-sonnet-5.5", "anthropic"),
+        ("openai/gpt-6.1-sol", "openai"),
+    ):
+        routing = request_body(model, [], "judge-answers.schema.json", 0.0)["provider"]
+        assert routing["only"] == [provider]
+        assert routing["allow_fallbacks"] is False
+        assert routing["max_price"] == {"prompt": 2.5, "completion": 12.5}
+        assert "quantizations" not in routing

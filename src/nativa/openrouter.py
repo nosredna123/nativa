@@ -91,6 +91,27 @@ def _schema(name: str) -> dict:
     return provider_safe_schema(schema)
 
 
+OFFICIAL_PROVIDERS = {
+    "moonshotai": "moonshotai",
+    "anthropic": "anthropic",
+    "openai": "openai",
+}
+
+
+def provider_routing(model: str) -> dict:
+    """Pin approved model families to official providers with a price guard."""
+    family = model.removesuffix(":batch").split("/", 1)[0]
+    provider = OFFICIAL_PROVIDERS.get(family)
+    routing = {
+        "require_parameters": True,
+        "allow_fallbacks": False,
+        "max_price": {"prompt": 2.5, "completion": 12.5},
+    }
+    if provider:
+        routing["only"] = [provider]
+    return routing
+
+
 def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:
     return {
         "model": model,
@@ -98,10 +119,7 @@ def request_body(model: str, messages: list[dict], schema_name: str, temperature
         "temperature": temperature,
         "max_tokens": 12000,
         "reasoning": {"effort": "medium", "exclude": True},
-        "provider": {
-            "require_parameters": True,
-            "quantizations": ["fp8", "bf16", "fp16"],
-        },
+        "provider": provider_routing(model),
         "response_format": {
             "type": "json_schema",
             "json_schema": {
