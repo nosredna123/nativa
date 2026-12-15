@@ -106,6 +106,8 @@ def provider_routing(model: str, panel=None) -> dict:
     """Pin approved model families to official providers with a price guard."""
     family = model.removesuffix(":batch").split("/", 1)[0]
     provider = OFFICIAL_PROVIDERS.get(family)
+    overrides = getattr(panel, "provider_overrides", {}) or {}
+    provider = overrides.get(model, overrides.get(f"{family}:batch" if model.endswith(":batch") else family, provider))
     routing = {
         "require_parameters": True,
         "allow_fallbacks": bool(getattr(panel, "allow_provider_fallbacks", False)),
