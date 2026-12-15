@@ -1,0 +1,399 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_01-software_development_extension_lll",
+  "commit_sha": "56c95468fee5c1b0e76948b3884d651990e2d803",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "The /chat route calls GroqService.gerarResposta, which posts to the Groq chat completions API at runtime."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "The chatbot's answer is the LLM response, returned directly to the frontend."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "confidence": 0.75,
+      "rationale": "Keyword rules over the LLM text pick an image, which is deterministic post-processing and does not choose actions or workflow steps."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.8,
+      "rationale": "There is a single LLM call and no decomposition or planning."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "The prompt injects the current time and weekday plus the conversation messages, which is only light context."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.8,
+      "rationale": "No tool or function calling; the request carries only a model and messages."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "confidence": 0.7,
+      "rationale": "Without the LLM the chat answer would be gone, and only a UI and an image mapping would remain."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "confidence": 0.7,
+      "rationale": "The LLM is the core of the chat feature, not an optional add-on."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.8,
+      "rationale": "There is no multi-step loop."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No agents or roles appear in the evidence."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.7,
+      "rationale": "There is only a try/catch around the single call, with no routing or replanning."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.8,
+      "rationale": "No tool schemas are defined."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No tool execution appears in the evidence."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No tool controls appear in the evidence."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No ingestion or indexing pipeline is shown; campus knowledge likely sits in the prompt."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "The system prompt may embed campus data, but the excerpt is truncated."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No grounding or provenance controls appear in the evidence."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "A mensagens list is appended with the user message, which suggests some history, but its persistence is unclear."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No persistent store appears in the evidence."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No memory policies appear in the evidence."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "The system prompt constrains the output to natural text, and the code checks for blank or error responses."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E008"
+      ],
+      "confidence": 0.7,
+      "rationale": "The login is a stub and there is no approval flow."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Governance is not a central concern in the evidence."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.7,
+      "rationale": "Only println logging exists, with no run or step identifiers."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No replay or provenance mechanism appears in the evidence."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No evaluation or monitoring appears in the evidence."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No feedback-driven adaptation appears in the evidence."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.75,
+      "rationale": "A single model is hardcoded and there is no fallback routing."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No self-repair or reflection appears in the evidence."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Inputs are text only."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001",
+        "E004"
+      ],
+      "counterevidence_ids": [
+        "E006",
+        "E009"
+      ],
+      "confidence": 0.55,
+      "rationale": "A map image path is returned alongside the text, chosen by keyword rules on the LLM reply and not generated, and the frontend also uses mock maps."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E009"
+      ],
+      "confidence": 0.75,
+      "rationale": "There is no cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.85,
+      "rationale": "It is a single-call chatbot."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "No retrieval appears in the evidence."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No tools appear in the evidence."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Governance is not the dominant emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Memory is not the dominant emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "No durable workflow or state machine appears in the evidence."
+    }
+  ]
+}
