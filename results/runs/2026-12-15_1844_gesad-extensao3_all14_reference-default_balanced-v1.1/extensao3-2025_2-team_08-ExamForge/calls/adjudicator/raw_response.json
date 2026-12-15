@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797371988-72d01b6643ac1a5a5bc7",
+  "created": 1797372258,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"extensao3-2025_2-team_08-ExamForge\",\n  \"commit_sha\": \"34c7c0eddec10e6a9a0e5d39a7110b3248d6de24\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"GATE-01\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": null,\n      \"judge_b_strength\": 2,\n      \"expanded_evidence_ids\": [\"E003\", \"E010\"]\n    },\n    {\n      \"question_id\": \"GATE-02\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": null,\n      \"judge_b_strength\": 3,\n      \"expanded_evidence_ids\": [\"E006\", \"E007\", \"E010\"]\n    },\n    {\n      \"question_id\": \"GATE-05\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": null,\n      \"judge_b_strength\": 2,\n      \"expanded_evidence_ids\": [\"E003\", \"E004\", \"E010\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"GATE-01\",\n      \"status\": \"unknown\",\n      \"strength\": null,\n      \"evidence_ids\": [\"E001\", \"E002\", \"E003\", \"E010\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.95,\n      \"rationale\": \"The backend imports Gemini and declares a response helper, but the excerpt omits its implementation and any caller or generation endpoint. The upload flow and vector-base construction establish embedding-related processing, not generative LLM invocation. Runtime LLM invocation remains unconfirmed rather than absent.\"\n    },\n    {\n      \"question_id\": \"GATE-02\",\n      \"status\": \"unknown\",\n      \"strength\": null,\n      \"evidence_ids\": [\"E001\", \"E002\", \"E005\", \"E008\", \"E010\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.93,\n      \"rationale\": \"UI copy describes AI-generated exams, but no supplied code connects exam generation or delivery to an inference call. The stored questions do not establish their provenance or runtime use; their style cannot demonstrate LLM dependence. The evidence therefore does not establish whether the application's core output requires inference.\"\n    },\n    {\n      \"question_id\": \"GATE-05\",\n      \"status\": \"unknown\",\n      \"strength\": null,\n      \"evidence_ids\": [\"E001\", \"E002\", \"E003\", \"E004\", \"E010\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.95,\n      \"rationale\": \"Document upload, chunking, embedding, Chroma initialization, and a document-formatting helper support an intended contextual pipeline. However, no excerpt shows retrieval, a call to the formatting helper, or retrieved content entering an LLM prompt. Deep runtime integration of reasoning with contextual knowledge is therefore unconfirmed.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIbluK3816GXu8RBdiEqBuHkPoaMJg_Rr9w1clt6gMXS8n2FuaYvr-9h2XX9GTBjZeKBae5vsE84DDMyTljkPAr0jviRZQ3RDvshNPuWS_CDfCAhKXeMnxqAkEcP8wpdejkgB6eJ_ACj9Oq5NF7MpsTNZ-tvVXwKhCJEs8HgbnWcIp4nwpNSp261_JLPEjl_SOtPAqOLKqqnkYXNfJFZnPeUxsQe-jIFH81K-N6ttpwsMrIGOFHuvW0bvNfep0XNrE02jWRz7pYLy4v_g2yypvu6o_4p3PHspIxwhffyPtr5GdiZSqukLfhZecz3KPF2NOaCALaImnsukCHsOsvuJjvMvMzZxNzbjC6bdFBKiTlR_Us1XK3PDXGgSvR1gJ2r5U5bt-UDgqGqONNabemzZNf2PDmK0oss3EBN8a37UHTcicRQFAP2GYs-Ad0qz4FpjITIkIxAxDS_-6xICBARGcH1_99wHvmLHq2Uy6VEGkPCd5hPb2rU3z2ZPYLAw5AUwCmC_-viGRw3b75dZYQh2K7MjNdxl86SWBSzsz-AFHy6gdlOkRn7iogq2egn95tbvTcwCNqbF6miCKYh0aDn0AQbF0rnuceocbYknltbPs0jPf6APin6dQ2vAlC5IgiLmRQAe8Qc_kfXWVp9sgTfQjEfnV27o6ftTk2EzlUp5hOiwbi4KxvowR0Bh5oMm_atfN7A2LvHmkMxoxFePR3Geezfod8l9kdbx7ZG4_QOnZ4Uup66qF5VqYmyFnYuOGCvyYu_9fyqsTqu0q7Ea9esz0ruf5hUWFELxzKeMfYkG7tcdB-4S4qqwLSTbx03OzTzKwgr0-WwvHWabpqPb5YNhywtQdNjNT-bwDqeW2A1SriE7twnvltIJLy6VG9tWcy3cuavouO8F9xwic5Fr5sJkY8XHcK6n5nmSg4drnKI6BkI_0l5Fc-uarGXAoKYig-wCvsD81r6EzwcHO9ZRVC_pguRwbScArvk2d6un49NozFv9AhIP-g5FKsiMawR1q7SITRnkpqZtW98jhnLcs-gcATa0MK0DdO7j9wXkGIssDw1caqBl8Ht2Bd_Hna9XX5Lw6dmvypUdIXl4H9h7d6j059doxlyhbJXY3DBDBnqOHA5OZqd-d-kq1CMEhNvhlCmDnGCu_-jpkly7xLPW1Dq0jD4FYPBY-rARjK4M9SCzSof_YRoaaGdrKj9iM_kgW9Z4vR-p0f9l_ADIAHmOj9_RjA6vZqHw_n_8N2cW55bArzApw_m7i7Kd6iLCIUA_FIQjKBP7YtJkhzMdVW_EKsGOfxUAY-E7VW8hyJOKj86tQ9GIuz0PI8CGXiW-90DD3UO_TR_sfSHM_bx0WqCFqEtKYYJNyS3gZmQ79iyQVL_PfkzXOvOetvGJiKnOtuqixyv-MAFFd5v-vfsrl1B8F6Wklnk2tkAqxBFnJz8rktnCEG68n2oxAWwTNMjo72Xj7-0dwOjrtlnkxnP-vlZAY6_49fHM7YfS-NoGcEQJLP15r31hPBqNtivDyFWPVY81KS2j5ohc7hXS57Ttj9RwPVPlpNi23iqfec85RgXbgZFMQdJI6HlUoU0YgSerZeIeqj7qfn_m0h6OTYURgqYuPR_KgsCydyxshboqsh-2LRaSwBFuYD2VDwB0AfnVGE6tNU_9HRgiOGu3u_PAZNWHUvfpOtvGx5qzmdelVQzw4Ao00NnkCXv2DTwTf-bAFUyVx9_xwEUvxo4pT8hkm3n2BZ1gGyOpSBJyCordIghS6Pjf_St0tC2JnyAgctyqHLZSeZjZSvilVAvjLZKaUnpViPjrnLxeS1iJsoIrB0XnT8dcifQRGJISXlmJMOOrvqNVXxdBm4D6HFzbrBrl0aScrX3Lf_ZKc_vroGEte5DuezWbW_GJovwFUdgqiKAxVbIMhdS0d9aN-b_5Hp3LeJJ2bGySGQidqgs-e-1nkOc2DJHMNKq4sqDbJh5tXUGkME5Ya691uk-enVVC7Lj-stWPD8YyM39Kq1B9TSR6VIHMlb-ZirePfSQQdbRXThZtov7_tOyCJsHrBUEcU-6EfBEwNkbc3OoCuzI7jg8xZcfKcTchSP8dBJcmyxTJZJLrqbEmHQhZvWsNWH41alzadxx9kre4ZyHhY0CDfJeHx8YC-RuBx6HEOtlav2_kQjc7FlzEbnH2KRKCQ3xUM2I3--6iVnu95CQmVDdW1nByPrCR96kifpKcdAlDUNYqc93x0_bm76ydzA4IbmlzkHyYqM0IbqHf1jCdQyxigmnbZ75RO8BO59Nu3VoyS7nz4SmbuA__uWz5g-ln4K7HlP4cHQAbx0A7u0ottGc4SOkTetRw5cQ6EKPnWE3RZZyS4WeHFbzb6BuMCEpxkEDkARc1Hp_fklEGZMErwlXeWVii5HOrqB7IpGFQ7sQ3hjuwzVr0NccED3E777EWhV9H6w0xbioH2hNCMjguPB2am9GnyF8Pan__silH8Oyo8KNtqFkt7rcS7jnI7T7gVJwxFoLG4EV4ZjJRYPWBJyA_FVdoCCX-IM0PyvCuV7j88NilkFJ4PZ2RCK1ukni7vqVAevSqF_0IPxoD7znHKIS9q2TIqxzDakpr6P1Kye0ymoWv9XgzeR4gIEJdpY9AqTwS67KP8rtZnWz4ZKkMX3wkbEohRlBrEpo7W3uU9h-8o9CFA8AB_43hwDZ6Y6dnMlJLa5RDiS0Ol_74W5H3iwRak2hMiYVpmw1dev2Ec71PI_TlF7tnRrtOQuQvbZAY7yjLbdXsGnt_BIE0UTs6ZY3draJLH3BcZkkntSBurbtHgokOL-EZ9-AFvThnRnOBkrCOVeIqfFojycfkuXxU_RYNm3M_QW9LQLtoSEfJG3iO0pYlgQUNvrCYQzgVmw8Umuv5tDdydoq1pQV1JV9AahuUzOBl_T__nZyVopTso4DzvuNgQ9koTLhutIXRcqqQdyFi4lJ-nMMI6omrVA6us4k_RNeYwl136kfOcZxF5iRj1_l5VkS__yqz4j0PkhvXc35eI1AxZJlAak1J1mVCAKBP8YakurNY34-j3LCoBO8U7RaeJoK_nX8mBVQmngldv0uj3nIpMefvhVZgKQhMmL0M8ly3NduO-uDfvdNim3KUhBgg98q1wb-4B2CY3woWhWe9cvkGbObBPLkDWPO8uPWJEMgoR58EodzG_aFDFdTyn_w8lqONvDhMW_Lo9SNIMR4bSzzIH_BhPwPJOTsUayc8YmJdwMVoIJAktAba4_qH8tivKf-d_AjxO2bflb49C0v3PzmlRhVcifnB5lqTRarCMEaZSuC4BvgQhylJrwUGwFhDJOipmbKF2TN-LAJiuxHFn62gX6C_6l7n4L1butV2ixLQvpwxWzz0q947BFtlR6oAScSx5YWWVH5KPmHnwJK9EiAbq_YOGGVGLO0RAyZH5qBtGZIdx4eQPmuPpeNBJB-wbgVt6zcqox3A74-D6OXuJygfnCneh9suKndsESafmQhYtVWcp0XLkfIAVAIIFL3H5p61xKLHz4HRigQVZuF5u-9byWPU5Aa6zFfaW5P6yT7CptWliGEGtRhHqihiuJBeYN4VwaCTlw5g8wMUk4RSfDisNmNjMMsxYiEYDZUACL-rJzMVACNGslwIzBTAPRVqj0_8R_EYYH220AKcbaI7UEogfQ_1ESJspgP3wBYHgi4Lpij7Qm6HxFwMmo539EcrSJsJ5VuwTB2XbZFr5_1oYkBtWe7OyIuQndbEbEL3vm7WQKIvWRz4eX6vIu0=",
+            "id": "rs_0cc31a5e81c8586b016b21b963619087d195c19af9a0ad0731",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 6779,
+    "completion_tokens": 776,
+    "total_tokens": 7555,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 78,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}

@@ -132,6 +132,16 @@ def normalize_answers(document: dict, *, adjudication: bool = False) -> list[dic
     answers = document.get("final_answers" if adjudication else "answers", [])
     repairs = []
     for answer in answers:
+        rationale = answer.get("rationale")
+        if isinstance(rationale, str) and len(rationale) > 600:
+            repairs.append({
+                "question_id": answer.get("question_id"),
+                "field": "rationale",
+                "from_chars": len(rationale),
+                "to_chars": 600,
+                "rule": "rationale_truncated_to_schema_max",
+            })
+            answer["rationale"] = rationale[:597].rstrip() + "..."
         strength = answer.get("strength")
         if answer.get("status") == "absent" and strength and not answer.get("evidence_ids"):
             repairs.append({

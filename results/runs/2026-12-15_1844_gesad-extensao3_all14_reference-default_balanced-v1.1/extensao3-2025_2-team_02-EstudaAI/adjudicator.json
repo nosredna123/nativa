@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+  "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 3,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-08",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E025",
+        "E030",
+        "E033"
+      ],
+      "counterevidence_ids": [
+        "E003",
+        "E020",
+        "E021",
+        "E032",
+        "E038"
+      ],
+      "confidence": 0.82,
+      "rationale": "Manual reminder, task, and subject controls establish substantial deterministic functionality, but do not establish that the LLM is mainly an optional attachment. Runtime code also makes LLM generation integral to summaries and conversational answers. The excerpts do not resolve which workflow is primary or demonstrate equivalent non-LLM paths for those outputs, so neither a strong positive nor a definitive negative is justified."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E017",
+        "E020",
+        "E024"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Implemented grounding combines topic-filtered vector retrieval with material context supplied to the chat endpoint and runtime instructions to prioritize that material and avoid unsupported invention. Chunks retain transcript relationships and indices. This supports grounding beyond a standalone prompt, although output citations, freshness checks, and index/version controls are not demonstrated."
+    }
+  ]
+}

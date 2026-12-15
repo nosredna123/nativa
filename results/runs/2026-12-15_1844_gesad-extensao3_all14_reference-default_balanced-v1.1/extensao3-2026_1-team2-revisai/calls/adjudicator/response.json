@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team2-revisai",
+  "commit_sha": "b42f60eb3762e56bdc842b700f2c0837081c9de7",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E002",
+        "E021",
+        "E026"
+      ]
+    },
+    {
+      "question_id": "MEM-02",
+      "reason": "low_confidence",
+      "judge_a_strength": 1,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E012",
+        "E007",
+        "E008"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E002",
+        "E021",
+        "E026"
+      ],
+      "counterevidence_ids": [
+        "E012",
+        "E013"
+      ],
+      "confidence": 0.85,
+      "rationale": "Generation is part of the core generate-and-review workflow: runtime code invokes the generation service and consumes its artifacts, while the provider implements model-based flashcard generation. Removing the LLM would leave deterministic review and history functionality, but not the core workflow intact. Package metadata does not establish an independent replacement workflow."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.91,
+      "rationale": "Runtime code defines localStorage reads and writes for week links, day links, and review history, supporting limited persistence across browser sessions. This warrants strength 1 for incidental application memory, not a stronger claim of model-accessible or agent memory. The mocked Firestore tests do not negate the direct localStorage evidence."
+    }
+  ]
+}

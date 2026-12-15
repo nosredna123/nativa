@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_08-ExamForge",
+  "commit_sha": "34c7c0eddec10e6a9a0e5d39a7110b3248d6de24",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-01",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E003",
+        "E010"
+      ]
+    },
+    {
+      "question_id": "GATE-02",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 3,
+      "expanded_evidence_ids": [
+        "E006",
+        "E007",
+        "E010"
+      ]
+    },
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E003",
+        "E004",
+        "E010"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "The backend imports Gemini and declares a response helper, but the excerpt omits its implementation and any caller or generation endpoint. The upload flow and vector-base construction establish embedding-related processing, not generative LLM invocation. Runtime LLM invocation remains unconfirmed rather than absent."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E005",
+        "E008",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.93,
+      "rationale": "UI copy describes AI-generated exams, but no supplied code connects exam generation or delivery to an inference call. The stored questions do not establish their provenance or runtime use; their style cannot demonstrate LLM dependence. The evidence therefore does not establish whether the application's core output requires inference."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Document upload, chunking, embedding, Chroma initialization, and a document-formatting helper support an intended contextual pipeline. However, no excerpt shows retrieval, a call to the formatting helper, or retrieved content entering an LLM prompt. Deep runtime integration of reasoning with contextual knowledge is therefore unconfirmed."
+    }
+  ]
+}

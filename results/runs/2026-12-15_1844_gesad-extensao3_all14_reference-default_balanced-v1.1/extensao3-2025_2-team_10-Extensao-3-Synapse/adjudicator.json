@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_10-Extensao-3-Synapse",
+  "commit_sha": "b3f606e4e26f5580316898f2a9a1020e6ac5463b",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "ORCH-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "TOOL-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-03",
+      "reason": "low_confidence",
+      "judge_a_strength": 1,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E038"
+      ],
+      "counterevidence_ids": [
+        "E028",
+        "E029",
+        "E030",
+        "E031"
+      ],
+      "confidence": 0.92,
+      "rationale": "Requirements generation and sprint generation/replanning depend directly on model calls. Authentication, history, export, and manual task editing could remain, but these supporting capabilities do not preserve the core analysis-and-generation workflow without the LLM."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E003",
+        "E025",
+        "E026"
+      ],
+      "counterevidence_ids": [
+        "E016"
+      ],
+      "confidence": 0.82,
+      "rationale": "The demonstrated flow repeats a fixed model invocation when the user requests refinement and publishes the latest response when the user approves. Carrying previous responses into chat context establishes conversational continuity, not an output- or observation-dependent reasoning/execution loop. No such loop is demonstrated."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E007",
+        "E018",
+        "E038",
+        "E039"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "External data access and actions are central to the demonstrated workflow: a persisted document index supports RAG, and approved model-generated requirements are passed to Jira story creation. Deterministic, user-approved dispatch limits autonomy but does not negate dependence on these external capabilities."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E016",
+        "E017",
+        "E018",
+        "E039"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.91,
+      "rationale": "Basic grounding is implemented through document ingestion, chunking, persisted embeddings, and a context-based answer prompt with an uncertainty instruction. Grounding alone satisfies the disjunctive question. The pack does not demonstrate citations, enforced provenance, freshness validation, or index-version controls, so stronger credit is unwarranted."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E025",
+        "E026"
+      ],
+      "counterevidence_ids": [
+        "E016"
+      ],
+      "confidence": 0.83,
+      "rationale": "The system revises requirements and sprint-task artifacts in response to explicit user instructions. It does not demonstrate repairing its own execution, evaluating observations to revise an execution plan, reflection, or learning that changes subsequent execution. Invalid model JSON raises an error rather than triggering repair."
+    }
+  ]
+}

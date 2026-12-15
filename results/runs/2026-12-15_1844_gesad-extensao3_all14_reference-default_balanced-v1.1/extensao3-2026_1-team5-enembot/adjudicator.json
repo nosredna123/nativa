@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team5-enembot",
+  "commit_sha": "073df639f573fc01ba05d5d449908564436eecde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E001",
+        "E013",
+        "E014",
+        "E032"
+      ],
+      "counterevidence_ids": [
+        "E012",
+        "E015",
+        "E016",
+        "E018",
+        "E043"
+      ],
+      "confidence": 0.9,
+      "rationale": "Deterministic question serving, theme selection, essay editing, and chat storage would remain. However, the central guided tutoring workflow depends on generated responses: both question and essay prompt endpoints invoke the LLM. The remaining content and CRUD functions do not establish that the core workflow would remain intact."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E010",
+        "E003",
+        "E004",
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Runtime code retrieves the current question from Supabase within the response-generation route, while tutoring and hint prompts include question context and the LLM service formats that context for generation. This supports runtime use of retrieved domain material rather than examples alone. The question does not require vector search or semantic retrieval; lookup by ID is not grounds for exclusion."
+    }
+  ]
+}

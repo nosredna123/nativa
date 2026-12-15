@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team1-foodguard",
+  "commit_sha": "afacdd51777047ace22e6ec38ed1af593bbad844",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2,
+      "expanded_evidence_ids": [
+        "E011",
+        "E019",
+        "E049",
+        "E052"
+      ]
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1,
+      "expanded_evidence_ids": [
+        "E006",
+        "E014",
+        "E028",
+        "E052"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003",
+        "E016",
+        "E028",
+        "E029",
+        "E052"
+      ],
+      "confidence": 0.95,
+      "rationale": "Authentication, profile/anamnesis management, chat-history CRUD, and barcode decoding would remain, but these do not preserve the core personalized food-safety workflow. Safety verdicts and conversational responses depend on LLM clients; the shown error paths raise rather than provide deterministic safety assessments. Judge B also acknowledges that the core safety analysis would be lost, which does not satisfy the question's core-workflow-intact condition."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E006",
+        "E014",
+        "E028",
+        "E052"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.87,
+      "rationale": "The evidence supports runtime use of external food information and persisted health context, not merely offline preparation: the assessment interface takes ingredients and anamnesis, accumulated user context is designated for prompt injection, and an auxiliary inference call receives existing anamnesis and context. Structured API lookup can supply retrieved knowledge; vector search is not required by this question. Strength is limited to 2 because the supplied runtime excerpts do not show the complete external lookup-to-assessment invocation, while the clearest end-to-end description is documentation."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team3-interview",
+  "commit_sha": "9d78b1b335a56befe43c0d10487ea8e98dd0183a",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.81,
+      "rationale": "Runtime code shows substantive contextual integration: resume text is extracted from an uploaded PDF, a resume profile is derived, and compatibility analysis receives that profile together with the original resume and job description. The image-based pipeline also feeds extracted job information into this analysis. The compatibility prompt explicitly grounds conclusions in the supplied texts. Retrieval or persistent memory is not demonstrated, but the gate permits contextual knowledge as an alternative; their absence does not negate the demonstrated integration. The evidence supports streng..."
+    }
+  ]
+}

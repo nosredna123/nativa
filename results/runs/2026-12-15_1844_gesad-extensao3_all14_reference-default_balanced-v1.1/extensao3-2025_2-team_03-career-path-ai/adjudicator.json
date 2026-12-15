@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+  "commit_sha": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "GATE-07",
+      "reason": "low_confidence",
+      "judge_a_strength": 0,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-05",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E005",
+        "E007",
+        "E010",
+        "E020"
+      ],
+      "counterevidence_ids": [
+        "E009",
+        "E033"
+      ],
+      "confidence": 0.81,
+      "rationale": "The shown integration supplies extracted resume text, a job description, and form-derived constraints to generation prompts. This establishes contextualized input, but not the deep runtime knowledge integration asked about. No retrieval, reusable reasoning memory, or environment-observation integration is demonstrated. PDF extraction and a history interface do not establish those mechanisms."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E003",
+        "E009",
+        "E017"
+      ],
+      "counterevidence_ids": [
+        "E018",
+        "E023",
+        "E033"
+      ],
+      "confidence": 0.94,
+      "rationale": "The core workflows—development trails, interview guides, and resume analyses—depend directly on Gemini generation. Authentication, account management, and viewing existing history could remain, but would not preserve those core workflows. The README's local-analysis fallback claim lacks executable support in the supplied evidence and does not establish preservation of the other workflows."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.88,
+      "rationale": "The production service invokes an adaptive prompt builder that calculates the user's timeframe and selects a corresponding phase structure. The prompt also specifies different planning strategies for short, medium, and long horizons. This supports context-dependent prompt/strategy adaptation, although not model or tool routing. The README-only fallback claim is not needed for this finding."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_09-SoFiA",
+  "commit_sha": "a6eaad8abcc0f0188f5c536b47520bc11b7bfa35",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": null
+    },
+    {
+      "question_id": "ORCH-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ORCH-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-08",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E002",
+        "E005",
+        "E019",
+        "E022",
+        "E046"
+      ],
+      "counterevidence_ids": [
+        "E004",
+        "E016",
+        "E045",
+        "E053"
+      ],
+      "confidence": 0.85,
+      "rationale": "Deterministic finance endpoints exist, but their existence does not establish that the LLM is mainly supporting. The README and use cases position chat as a central interface, and runtime code assigns intent interpretation to the LLM. The dummy default is a testing placeholder, not evidence of equivalent non-LLM functionality. The evidence does not resolve the feature's overall primacy or optionality."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E011",
+        "E012",
+        "E013",
+        "E030"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Runtime helpers persist pending tools, collected parameters, and missing fields, supporting a possible multi-turn execution loop. However, the excerpts do not show the orchestration call sites that read this state, invoke extraction, and choose between another collection turn and execution. State storage alone does not establish the loop; deterministic tool bodies do not establish its absence."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E016",
+        "E017",
+        "E026",
+        "E030"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.84,
+      "rationale": "Runtime code defines LLM-based intent classification, explicitly identifies its schema as routing messages to tools, and registers tools keyed by matching intent names. This supports bounded, input-dependent runtime routing among predefined actions. Replanning, changed-strategy retries, and repair are not demonstrated, but the question is disjunctive and routing suffices."
+    }
+  ]
+}

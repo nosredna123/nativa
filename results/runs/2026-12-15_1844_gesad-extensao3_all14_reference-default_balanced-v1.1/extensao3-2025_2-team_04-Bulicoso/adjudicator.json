@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_04-Bulicoso",
+  "commit_sha": "719b0b1e76b9cbab2f312b8b82b80a29caea0bde",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-03",
+      "reason": "gate_conflict",
+      "judge_a_strength": null,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "TOOL-03",
+      "reason": "low_confidence",
+      "judge_a_strength": 2,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "GOV-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E003",
+        "E030",
+        "E042"
+      ],
+      "counterevidence_ids": [
+        "E016"
+      ],
+      "confidence": 0.9,
+      "rationale": "The LLM generates intent labels, but the supplied code only returns those labels through an endpoint and API wrapper. No consumer selecting a subsequent action or workflow from the labels is shown. The scheduling parse-success check is validation, not evidence of model-directed action selection."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E016"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Runtime code parses the model response as JSON, requires the medication, interval, and duration fields, and returns failure on malformed output or exceptions. The scheduling endpoint rejects failed parsing with HTTP 400. This establishes implemented validation without relying on OAuth declarations or implying comprehensive sandboxing, retries, or semantic parameter checks."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E014",
+        "E020",
+        "E029"
+      ],
+      "counterevidence_ids": [
+        "E034",
+        "E035"
+      ],
+      "confidence": 0.84,
+      "rationale": "Calendar scopes and authentication integration are declared, but the excerpts do not show authorization enforcement around consequential actions. The alternate authentication helper explicitly contains an unimplemented OAuth flow. OAuth authorization can satisfy this question without per-action human approval, so absence is not justified; however, declarations and credential-storage descriptions alone do not establish implementation."
+    }
+  ]
+}

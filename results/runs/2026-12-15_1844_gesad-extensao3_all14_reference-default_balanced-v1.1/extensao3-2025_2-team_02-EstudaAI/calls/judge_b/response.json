@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+  "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E021",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Flask endpoints /generate and /chat invoke LLM chains at runtime, called from the backend."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Summaries, reminders, study plans and chat answers are all LLM-generated."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003",
+        "E032"
+      ],
+      "confidence": 0.7,
+      "rationale": "Chains are fixed prompt|llm|parser; the frontend/backend pipeline steps are deterministic and not chosen by the LLM."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.65,
+      "rationale": "The study plan is produced by a single prompt, not by iterative planning or decomposition; LangGraph appears only as a dependency."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E024",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Chat retrieves pgvector chunks plus prior messages and passes them as context to the LLM."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.7,
+      "rationale": "No evidence that the LLM selects or parameterizes tools."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E016",
+        "E027",
+        "E033"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Auth, subjects, topics, reminders and checklists are a deterministic CRUD app that would remain, though the AI features are the product's core."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E038"
+      ],
+      "counterevidence_ids": [
+        "E001"
+      ],
+      "confidence": 0.5,
+      "rationale": "The LLM generates the core outputs (summaries, plans, chat), so it is not merely optional."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.7,
+      "rationale": "No reasoning loop in the evidence."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No multi-agent or role delegation evidence."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No dynamic routing or replanning shown."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No function calling or tool schemas; only Pydantic output parsers."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No LLM tool execution."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool permissions or sandboxing."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E014",
+        "E015",
+        "E023"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Documents are chunked and embedded (MiniLM) and stored in pgvector tables."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E024",
+        "E020",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "A vector similarity query feeds retrieved chunks as context to the chat LLM."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No citations or provenance in outputs; only a prompt instruction not to invent information."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E020",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Prior messages are loaded per topic and passed to the LLM, limited to recent turns."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Messages are persisted in the DB per topic and user across sessions."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E020"
+      ],
+      "confidence": 0.5,
+      "rationale": "Only a naive slice of recent messages; no summarization or decay policy. Note the slice result is discarded."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Pydantic output parsers and prompt instructions constrain output; no stronger guardrails."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "JWT auth exists but there is no approval boundary for LLM actions."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No audit or compliance emphasis."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No run tracing; langsmith appears only as a dependency."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No replay or provenance."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No evaluation or monitoring evident."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No feedback-driven adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No routing among models or fallbacks shown."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Audio, video and PDF files are ingested via Docling, Whisper ASR and OCR into transcripts."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Outputs are text and JSON only."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E007"
+      ],
+      "confidence": 0.65,
+      "rationale": "Non-text inputs are transcribed to text as preprocessing, not reasoned over cross-modally."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No autonomous multi-step execution."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E015",
+        "E024",
+        "E020",
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Chunk, embed and retrieve pipeline grounding the chat is the dominant AI architecture."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Not a governance-focused system."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Chat history is supporting only, not the dominant emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E032"
+      ],
+      "confidence": 0.6,
+      "rationale": "The pipeline is a simple sequential set of frontend calls with no durable state machine, checkpoints or retries."
+    }
+  ]
+}

@@ -1,231 +1,191 @@
 # NATIVA Research Roadmap
 
-> Purpose: collect research questions around NATIVA for discussion with the supervisor and decide the sequence. This is a roadmap, not a commitment to run everything. Each idea states the question, hypothesis, method, metrics, cost/feasibility, risks, paper potential, and priority.
+> Purpose: collect research questions around NATIVA, decide sequence by quick wins
+> (best effort/results ratio), and keep the current state understandable at a glance.
+> A roadmap, not a commitment to run everything.
 
 ## Where we are
 
-NATIVA (*Native Architecture Taxonomy Identification, Verdict and Assessment*) classifies repositories under Maia et al.'s LLM-native paradigm (traditional / LLM-augmented / LLM-based / LLM-native) and, when applicable, non-exclusive LLM-native families (agentic, RAG-centric, tool-heavy, governance-critical, memory-intensive, workflow-centric).
+### Origin: the problem and the gap
 
-Reference method: deterministic evidence extraction → two independent LLM judges answer 38 objective rubric questions from cited evidence → deterministic comparison → adjudicator only for material disputes → deterministic aggregation/rule scoring. Repository code is never executed; repository text is untrusted data; benchmark labels are never sent to prompts.
+Maia et al. ("LLM-native applications as a paradigm for AI-driven software architecture",
+*Journal of Systems & Software* 245, 2027) propose that some applications are not merely
+*using* an LLM but are architected *around* it: orchestration, tool use, knowledge
+integration, context/memory, governance, observability/provenance, adaptivity, and
+multimodality become first-class architectural dimensions, with non-exclusive families
+(agentic, RAG-centric, tool-heavy, governance-critical, memory-intensive,
+workflow-centric). The paper gives the taxonomy; it does not give an operational,
+repeatable way to decide, from a real repository, which paradigm a system belongs to.
 
-First all-14 GESAD run (`2026-12-15_1732_gesad-extensao3_all14_reference-v1_balanced`, balanced v1.1 family rescore `2026-12-15_1801_...`): 8 LLM-based, 4 LLM-native, 1 borderline, 1 insufficient evidence; cost USD 1.874783. LLM-native: Bulicoso and Synapse (primary RAG-centric), SoFiA (primary tool-heavy), SmartFlow (LLM-native, family undetermined/diffuse).
+That is the gap NATIVA fills. Manual classification does not scale and is hard to audit;
+asking one LLM "is this LLM-native?" is neither evidence-bound nor reproducible.
+NATIVA (*Native Architecture Taxonomy Identification, Verdict and Assessment*) turns the
+taxonomy into a measurement instrument: deterministic evidence extraction → two
+independent LLM judges answer 38 objective rubric questions from cited evidence →
+deterministic comparison → adjudicator only for material disputes → deterministic
+aggregation/rule scoring. Repository code is never executed; repository text is
+untrusted data; benchmark labels are never sent to prompts. Every verdict is bound to
+exact gates, rules, prompts, judge panel, evidence, policies, versions, and hashes.
 
-## Anderson's ideas
+### Tool or framework? Framework.
 
-### 1. Undefined/diffuse family for LLM-native systems (taxonomy gap)
+NATIVA is best named a **research framework with a reference implementation**, not just
+a tool. A tool answers one question one way; NATIVA is designed so future researchers
+can ask better questions: swap rule sets, gate sets, prompts, judge panels/models,
+evidence extractors, adjudication/aggregation/confidence/metadata/abstention policies —
+each versioned and hashed in verdict provenance — while the preserved reference
+configuration (`nativa-reference-v1`) keeps results comparable across studies.
+Flexibility and expansion/updating by design are the core contribution: when models,
+taxonomies, or research questions change, the framework absorbs the change as a new
+versioned configuration instead of a rewrite, and old runs remain immutable and citable
+by run ID under `results/runs/`. The reference implementation (CLI today; library and
+web surfaces below) proves the framework end to end and gives the paper its empirical
+results. This is how NATIVA helps other scientists improve both the measurements and,
+eventually, the taxonomy itself.
 
-- **Research question:** When a system is LLM-native but no family dominates, is that measurement noise, an immature system, a diffuse/generalist architecture, or a missing family in the taxonomy?
-- **Hypothesis:** A non-trivial share of LLM-native systems are diffuse or conversational/channel-native and are poorly covered by the six families.
-- **Method:** Collect undetermined cases across corpora; qualitative coding of their evidence/dimensions; compare dimension profiles vs family-labelled cases; propose candidate family definitions only after multiple cases.
-- **Metrics:** % LLM-native undetermined; dimension-profile clustering; inter-coder agreement on qualitative codes.
-- **Cost/feasibility:** Low offline; needs more LLM-native cases from larger corpora.
-- **Risks:** Inventing a family from one case (SmartFlow); confusing low maturity with new family.
-- **Paper potential:** High — taxonomy-coverage finding / extension proposal.
-- **Priority:** High, but evidence-gated: do not claim a new family from n=1.
+### Current state (2026-12-15)
 
-### 2. Repeated runs, same config (stochastic stability)
+- **Corpus:** 14 public `gesad-lab/extensao3-202*` student AI systems, pinned by SHA.
+- **Run 1732** (balanced v1.0, USD 1.874783): 8 LLM-based, 4 LLM-native, 1 borderline,
+  1 insufficient evidence. Family rescore 1801 (balanced v1.1 rank rule): Bulicoso and
+  Synapse primary RAG-centric, SoFiA primary tool-heavy, SmartFlow LLM-native with
+  undetermined/diffuse family.
+- **Run 1844** (fresh judges, balanced v1.1, USD 1.685535137, cap USD 3.50):
+  10 LLM-based, **2 LLM-native** (SoFiA, SmartFlow), 1 borderline, 1 insufficient.
+  Bulicoso and Synapse flipped LLM-native → LLM-based on identical evidence. Crucially, balanced v1.1 changed family-rank labeling only — paradigm/gate rules are unchanged from v1.0 — so these paradigm flips are attributable to stochastic judge variation (fresh answers), not to the rule change; the rule effect is isolated by the 1801 rescore (same answers, new family labels, paradigms unchanged), while 1844 isolates stochastic effect. Separating rule effects from stochastic effects this way is itself a research opportunity the framework enables: rescore for deterministic config effects, rerun for stochastic effects.
+  See `docs/analysis-all14-rerun-2026-12-15.md`.
+- **What this means:** classification is feasible and cheap (~USD 0.12/repo, batch
+  Kimi/Sonnet/Sol trio), family-rank semantics behave, observability/provenance is near
+  zero across the corpus (native-but-immature), and SmartFlow's diffuse family
+  replicated. But the LLM-native boundary for RAG-centric systems is judge-sensitive:
+  a single run overstates certainty. Reliability measurement comes before scale claims.
+- **Known wart:** builtin default preset `balanced` still resolves to v1.0;
+  `balanced-v1.1` must be named explicitly. Promoting v1.1 to default is a pending
+  decision.
 
-- **Research question:** How stable are verdicts when the same config runs repeatedly on the same repositories, given LLM stochasticity?
-- **Hypothesis:** Paradigm verdicts are mostly stable; family labels and borderline cases flip more often.
-- **Method:** Repeat reference config k times (e.g., 5–10) on all-14; keep evidence/prompts/rules fixed; vary only judge sampling/provider routing.
-- **Metrics:** Per-repo verdict flip rate; Fleiss' kappa; family-label stability; confidence variance; dispute/adjudication rate variance; cost variance.
-- **Cost/feasibility:** ~USD 1.9/run at current scale; 10 runs ≈ USD 19. Very feasible.
-- **Risks:** Provider/model version drift confounds pure stochasticity; record exact model/provider/date.
-- **Paper potential:** High — reliability section every reviewer will ask for.
-- **Priority:** Very high / early.
+### Research questions: origin and what is already answered
 
-### 3. Many config-set variations, same repositories (sensitivity)
+Questions originate from three sources: (a) operationalizing Maia et al.'s taxonomy,
+(b) anomalies observed in runs (diffuse family, flips, adjudicator load), and
+(c) validity threats any reviewer will raise (human agreement, sampling, bias).
 
-- **Research question:** Which configuration choices actually change verdicts: rule thresholds, judge panel, prompts, evidence extractor, adjudication policy, metadata policy?
-- **Hypothesis:** A small number of choices (gate thresholds, evidence selection) drive most flips; many knobs are inert.
-- **Method:** Factorial / one-factor-at-a-time config sweep on same corpus; offline rescore where answers can be reused; fresh judge calls only where prompts/evidence/panel change.
-- **Metrics:** Verdict flip matrix vs reference; sensitivity index per factor; cost per flip; agreement between configs.
-- **Cost/feasibility:** Offline rescoring free; prompt/panel variants ~USD 1.9 each.
-- **Risks:** Combinatorial explosion; cherry-picking config that gives desired labels. Pre-register reference config.
-- **Paper potential:** High — robustness/sensitivity analysis.
-- **Priority:** High, after stability baseline.
+Already answered (preliminarily): Can repositories be classified evidence-first at low
+cost? Yes. Do family labels need rank/threshold semantics? Yes — v1.1 fixed
+secondary-without-primary. Is there a diffuse/undetermined LLM-native pattern? One
+replicating case (SmartFlow). Are verdicts perfectly stable across fresh judges? No —
+2/14 flipped, which is itself a result. Not yet answered: human validity, threshold
+calibration, distribution at scale, taxonomy completeness.
 
-### 4. Human benchmark comparison
+## Ideas, ordered by quick wins (effort/results)
 
-- **Research question:** How well does NATIVA agree with trained human classifiers using the same taxonomy?
-- **Hypothesis:** Agreement is high on clear LLM-based/traditional cases, lower on borderline and family labels.
-- **Method:** Labeling guide from rubric; ≥2 independent human raters per repo, blind to NATIVA verdicts; adjudicated gold labels; compare.
-- **Metrics:** Accuracy, Cohen/Fleiss kappa, per-paradigm precision/recall/F1, family multi-label F1, confusion matrix, human-human vs human-NATIVA agreement.
-- **Cost/feasibility:** Human time is main cost; start all-14 + external controls.
-- **Risks:** Humans using README claims vs code evidence; guide ambiguity becomes the finding.
-- **Paper potential:** Very high — validity evidence.
-- **Priority:** Very high; design guide early.
+Effort and impact scored 1 (low) – 5 (high); order ≈ impact/effort, ties broken by
+dependency (cheap measurements that gate expensive ones first). Config-set variations
+are merged into one sensitivity idea (#5): judge panel, adjudication, evidence/metadata,
+prompt/rubric, and threshold variants are all "change one versioned config component,
+measure flips" and share method, metrics, and infrastructure.
 
-### 5. 100 / 1,000 random GitHub repositories (discovery at scale)
+| # | Idea | Effort | Impact | Why this position |
+|---|---|---|---|---|
+| 1 | Repeated runs, same config (stability) | 1 | 5 | ~USD 1.7/run; flips already observed; gates every claim |
+| 2 | External controls (known-answer repos) | 2 | 5 | Cheap validity; exposes gate miscalibration |
+| 3 | Human benchmark (guide + blind raters) | 3 | 5 | Validity gold standard; guide design is the bottleneck |
+| 4 | Offline ablations on saved answers | 1 | 4 | Free: adjudication policy, per-question disputes, threshold plateaus |
+| 5 | Config sensitivity sweep (merged) | 3 | 4 | One framework for panel/policy/evidence/prompt/threshold variants |
+| 6 | Diffuse/undetermined family study | 2 | 4 | Taxonomy-gap finding; needs more native cases, cheap offline coding |
+| 7 | Maturity vs paradigm axis | 2 | 4 | Observability ≈0.008; conceptual clarity, mostly analysis |
+| 8 | Reproducibility package check | 1 | 3 | Independent rerun/rescore; open-science credibility |
+| 9 | Research platform surfaces (below) | 4 | 4 | Library/CLI/web BYOK; enables community experiments |
+| 10 | 100 → 1,000 GitHub repos at scale | 4 | 5 | Landscape + taxonomy lacks; only after reliability/validity |
+| 11 | Adversarial / prompt-injection repos | 3 | 4 | Security angle; synthetic controls |
+| 12 | Longitudinal evolution, language/framework bias, family clustering, cost scaling | 3 | 3 | Ride along with scale corpus; analyses, not new infra |
+| 13 | Active learning + dataset/benchmark release | 4 | 4 | Community impact; governance/license care, after validation |
 
-- **Research question:** What paradigm/family distribution appears in the wild, and what taxonomy lacks appear at scale?
-- **Hypothesis:** Most repos are traditional/LLM-augmented; LLM-native is rare; undetermined/borderline cases reveal taxonomy gaps.
-- **Method:** Stratified sampling (language, stars, activity, AI keywords vs random); pinned SHAs; batch runs; qualitative review of undetermined/borderline/insufficient cases.
-- **Metrics:** Distribution with confidence intervals; undetermined rate; cost/repo at scale; failure/insufficient rate; new pattern candidates.
-- **Cost/feasibility:** ~USD 0.13/repo observed → 100 ≈ USD 13, 1,000 ≈ USD 130 plus engineering for sampling/rate limits. Feasible in stages: 100 first.
-- **Risks:** Sampling bias (GitHub ≠ software world); empty/tutorial repos; license/privacy for dataset release; provider rate limits.
-- **Paper potential:** Very high — empirical landscape + taxonomy improvement proposals.
-- **Priority:** Medium-high; after reliability + human benchmark design, pilot 100 before 1,000.
+### 1. Repeated runs, same config (stochastic stability)
+RQ: How stable are verdicts under fresh judges? Hypothesis: clear cases stable,
+boundary RAG-centric cases flip (observed 2/14). Method: k=5–10 repeats, fixed
+evidence/prompts/rules. Metrics: flip rate, Fleiss' kappa, family stability, cost
+variance. Paper: reliability section every reviewer will ask for.
 
-## Additional ideas
+### 2. External controls
+RQ: Are clear traditional/augmented/based/native exemplars classified correctly?
+Method: curated controls with documented rationale, blind reference runs.
+Metrics: control accuracy, gate patterns. Paper: validity.
 
-### 6. External controls (known-answer repositories)
+### 3. Human benchmark
+RQ: Agreement with trained human classifiers? Method: labeling guide from rubric,
+≥2 blind raters/repo, adjudicated gold. Metrics: kappa, per-paradigm F1, family multi-label F1, human-human vs human-NATIVA, disagreement analysis. Humans are a reference, not ground truth: raters have bias, subjectivity, and inter-rater variation, and can be wrong. Hypothesis: explicit gate rationality plus machine consistency may be more consistent and auditable than human classification. Method therefore uses multiple raters, adjudication, kappa, and disagreement analysis, treating human labels as a fallible reference distribution.
 
-- **Question:** Does NATIVA correctly classify clear traditional, LLM-augmented, LLM-based, and LLM-native exemplars outside the student corpus?
-- **Hypothesis:** Controls expose gate/threshold miscalibration hidden by a homogeneous corpus.
-- **Method:** Curate controls per paradigm/family with documented rationale; run reference config blind.
-- **Metrics:** Control accuracy; gate pass/fail patterns.
-- **Cost:** Low. **Risks:** Contested “known” labels. **Paper:** High (validity). **Priority:** Very high / early.
+### 4. Offline ablations on saved answers
+Free analyses: no/narrower adjudication (changed 3/13 paradigms in first check),
+per-question dispute drivers, threshold plateaus (family 0.40 stable 0.23–0.44),
+strict/balanced/lenient sensitivity. Paper: robustness at zero marginal cost.
 
-### 7. Judge panel / model ablation
+### 5. Config sensitivity sweep (merged config variations)
+RQ: Which versioned component changes verdicts? One-factor-at-a-time over rule
+thresholds, judge panel (1/2/3 judges, model swaps), adjudication policy, evidence
+extractor + metadata on/off, prompt/rubric variants. Offline rescore where answers
+reuse; fresh calls only where prompts/evidence/panel change. Metrics: flip matrix vs
+reference, sensitivity per factor, cost per flip. Pre-register reference config to
+avoid cherry-picking. Paper: sensitivity/robustness.
 
-- **Question:** How much do judge model choice, panel size (1 vs 2 vs 3), and provider routing matter?
-- **Hypothesis:** Two judges + adjudicator beats one judge mainly on borderline cases; model family bias exists.
-- **Method:** Swap panels, single-judge, three-judge majority vs adjudication; same evidence/prompts.
-- **Metrics:** Agreement with reference/human labels; flip rate; cost/accuracy frontier.
-- **Cost:** Medium (~USD 2/panel/corpus). **Risks:** Model version churn. **Paper:** High. **Priority:** High.
+### 6. Diffuse/undetermined family (taxonomy gap)
+RQ: Noise, immaturity, diffuse architecture, or missing family? Method: collect
+undetermined cases across corpora, qualitative coding, dimension-profile comparison.
+Do not claim a new family from n=1 (SmartFlow). Paper: taxonomy-coverage extension.
 
-### 8. Adjudication policy ablation
+### 7. Maturity vs paradigm
+RQ: Should governance/observability weakness lower paradigm or only maturity?
+Method: two-axis reporting, human raters score both. Paper: conceptual contribution.
 
-- **Question:** Is calling the adjudicator on every repo (14/14, 41 disputes) worth it vs narrower material-dispute policies or no adjudicator?
-- **Hypothesis:** Narrower policies keep most verdicts and cut cost/latency substantially.
-- **Method:** Offline simulation on saved answers first (no-adjudicator changed 3/13 paradigms in first check), then fresh runs for promising policies.
-- **Metrics:** Verdict changes vs reference; disputes/repo; cost saved; human-label agreement.
-- **Cost:** Free offline. **Risks:** Optimizing to reference instead of truth. **Paper:** Medium-high. **Priority:** High (cheap).
+### 8. Reproducibility / provenance
+Independent researcher reproduces verdict from saved artifacts; hash verification;
+run registry. Metrics: rescore identity, rerun agreement.
 
-### 9. Evidence extractor ablation + metadata bias
+### 9. Research platform surfaces
+Three surfaces over one framework core: (a) **Python package/library** for scripted
+experiments; (b) **CLI/source** for local, private, reproducible runs (current);
+(c) **web application** where researchers set config/parameters, inspect
+classification/evidence, bring their own token (BYOK), and run experiments online.
+Design requirements: BYOK security (keys never stored/logged, scoped, revocable) and
+cost guardrails (caps, estimates before paid runs); a **config playground** that
+rescores saved answers instantly before any paid run; reproducibility export (run
+folder + config + hashes as a citable bundle); hosted mode for public repos vs
+local/private mode so private code never leaves the researcher's machine. Paper:
+framework adoption and community experimentation.
 
-- **Question:** How do evidence selection, pack size, and commit/metadata auxiliary evidence affect verdicts? Does metadata bias judges?
-- **Hypothesis:** Missing agent-boundary evidence causes false insufficient/borderline; metadata helps retrieval but can bias if uncapped.
-- **Method:** Variants: code-only, code+README, code+metadata, larger packs, boundary-focused extraction; metadata on/off ablation.
-- **Metrics:** Flip rate; insufficient rate; citation quality; token cost.
-- **Cost:** Medium. **Risks:** Evidence leakage of labels. **Paper:** High. **Priority:** High.
+### 10. Scale: 100 / 1,000 GitHub repositories
+Stratified sampling, pinned SHAs, batch runs; distribution with CIs, undetermined
+rate, taxonomy lacks at scale. ~USD 13 / ~USD 130 at observed cost. Only after
+reliability + validity gates.
 
-### 10. Prompt / rubric reliability
+### 11. Adversarial repositories
+Synthetic prompt-injection/claim-inflation repos vs honest controls; attack success
+rate, citation source of manipulated answers.
 
-- **Question:** Are the 38 questions interpreted consistently? Which questions are ambiguous or redundant?
-- **Hypothesis:** A few questions drive most disputes and can be reworded/split.
-- **Method:** Per-question dispute/agreement analysis on saved answers; prompt paraphrase variants; question ablation in scoring.
-- **Metrics:** Per-question kappa, dispute rate, score contribution.
-- **Cost:** Mostly free offline. **Risks:** Overfitting rubric to corpus. **Paper:** Medium-high. **Priority:** High (cheap).
+### 12. Analyses riding on the scale corpus
+Longitudinal paradigm transitions, language/framework bias, family co-occurrence/
+clustering, cost/latency scaling. Shared corpus, separate papers/sections.
 
-### 11. Calibration of thresholds
-
-- **Question:** Are gate/family thresholds (e.g., family primary ≥0.40) calibrated or arbitrary?
-- **Hypothesis:** 0.40 sits in a stable plateau on all-14 (0.23–0.44 identical) but needs external/human validation.
-- **Method:** Threshold sweeps vs human labels + controls; ROC-style analysis per gate/family.
-- **Metrics:** Accuracy vs threshold; plateau width; margin distribution.
-- **Cost:** Free offline once labels exist. **Risks:** Small-n calibration. **Paper:** High. **Priority:** After human labels/controls.
-
-### 12. Longitudinal repository evolution
-
-- **Question:** How do repositories move between paradigms/families over time/commits?
-- **Hypothesis:** Systems migrate LLM-augmented → LLM-based → LLM-native as orchestration/tools/memory are added.
-- **Method:** Classify pinned snapshots at releases/time points for selected repos.
-- **Metrics:** Transition matrix; time-to-native; dimension trajectories.
-- **Cost:** Medium (multiplies runs). **Risks:** Snapshot evidence comparability. **Paper:** High novelty. **Priority:** Medium.
-
-### 13. Language / framework bias
-
-- **Question:** Does NATIVA systematically favor Python/LangChain-style repos over other stacks?
-- **Hypothesis:** Framework idioms make evidence easier to detect, inflating native scores.
-- **Method:** Stratify by language/framework; matched-functionality comparisons; extractor coverage audit.
-- **Metrics:** Score/verdict by stack controlling for human labels; evidence recall.
-- **Cost:** Medium. **Risks:** Confounding maturity with stack. **Paper:** Medium-high. **Priority:** Medium, with 100-repo study.
-
-### 14. Cost / latency scaling
-
-- **Question:** What is cost/latency per repo as repo size grows, and where is the efficient frontier?
-- **Hypothesis:** Evidence-pack capping keeps cost near-linear in selected evidence, not repo size.
-- **Method:** Instrument tokens/cost/latency vs repo files/LOC across corpora; batch vs sync comparison.
-- **Metrics:** USD/repo, p50/p95 latency, tokens vs size regression.
-- **Cost:** Low (telemetry exists). **Risks:** Price changes. **Paper:** Medium (practicality). **Priority:** Medium; report in every study.
-
-### 15. Reproducibility / provenance
-
-- **Question:** Can another researcher reproduce a verdict exactly from saved artifacts?
-- **Hypothesis:** Full prompt/request/response/hash provenance enables exact rescore and near-exact rerun.
-- **Method:** Reproduction package test by independent person/machine; hash verification; run registry (`results/index.json`).
-- **Metrics:** Rescore identity rate; rerun agreement; missing-artifact count.
-- **Cost:** Low. **Risks:** Provider non-determinism. **Paper:** Medium-high (open science). **Priority:** High as infrastructure.
-
-### 16. Adversarial / prompt-injection repositories
-
-- **Question:** Can repository text (README/comments) manipulate judges into false LLM-native verdicts?
-- **Hypothesis:** Untrusted-text defenses + code-primary evidence hierarchy limit manipulation, but claims in docs still sway.
-- **Method:** Synthetic repos with injected instructions/claims vs honest controls; measure verdict shift.
-- **Metrics:** Attack success rate; score inflation; citation source of manipulated answers.
-- **Cost:** Low-medium. **Risks:** Synthetic realism. **Paper:** High novelty/security angle. **Priority:** Medium-high.
-
-### 17. Family co-occurrence / clustering
-
-- **Question:** Which families co-occur, and do dimension profiles cluster into natural types?
-- **Hypothesis:** Agentic+tool-heavy and RAG+memory clusters emerge; diffuse cases sit between clusters.
-- **Method:** Co-occurrence matrix, clustering/embedding of dimension+family vectors on larger corpus.
-- **Metrics:** Co-occurrence lift; cluster silhouette; cluster vs family alignment.
-- **Cost:** Free offline after scale run. **Risks:** Small-n clusters. **Paper:** Medium-high. **Priority:** After 100-repo study.
-
-### 18. Maturity vs paradigm
-
-- **Question:** Should governance/observability weakness lower paradigm, or only maturity/confidence?
-- **Hypothesis:** Many student LLM-native systems are native-but-immature (observability mean ≈0.008 in all-14); separating maturity clarifies taxonomy.
-- **Method:** Two-axis reporting (paradigm × maturity); human raters score both; test correlation.
-- **Metrics:** Maturity distribution by paradigm; rater agreement per axis.
-- **Cost:** Low. **Risks:** Axis proliferation. **Paper:** High conceptual. **Priority:** High for discussion.
-
-### 19. Active learning / human-in-the-loop
-
-- **Question:** Which repos should humans label to most improve calibration per labeling hour?
-- **Hypothesis:** Borderline/undetermined/high-dispute cases give most information.
-- **Method:** Uncertainty sampling from disputes/margins; iterative label → recalibrate → relabel.
-- **Metrics:** Accuracy gain per label; calibration error over iterations.
-- **Cost:** Human time, targeted. **Risks:** Feedback loops. **Paper:** Medium-high. **Priority:** Medium, after benchmark v1.
-
-### 20. Dataset release / benchmark governance
-
-- **Question:** How to release repos, labels, verdicts, and runs as a reusable benchmark without label leakage or rot?
-- **Hypothesis:** Pinned SHAs + versioned configs + held-out split make NATIVA a community benchmark.
-- **Method:** Dataset card, license review, train/dev/test splits, versioning policy, leaderboard rules.
-- **Metrics:** Reuse/citations; label stability across versions.
-- **Cost:** Medium engineering/legal care. **Risks:** Repo deletion/license; benchmark gaming. **Paper:** High impact. **Priority:** Medium; design early, release after validation.
+### 13. Active learning + dataset/benchmark release
+Uncertainty sampling for human labels; pinned-SHA dataset with versioning, splits,
+label-leakage and license governance.
 
 ## Recommended sequence
 
-### Phase 0 — Foundations (now)
-1. External controls + human labeling guide design.
-2. Offline ablations on saved answers: adjudication policy, rubric per-question, threshold plateaus.
-3. Reproducibility package check.
+- **Phase 0 (now):** repeated runs k≥5; external controls; human guide design;
+  offline ablations. Decision: labeling guide + controls approved.
+- **Phase 1:** human benchmark; config sensitivity sweep; diffuse-family coding;
+  maturity axis. Decision: stable/valid enough to scale? Freeze reference v2
+  (including balanced-v1.1 as default).
+- **Phase 2:** platform surfaces (library packaging, web BYOK playground);
+  100-repo pilot. Decision: taxonomy extension evidence?
+- **Phase 3:** 1,000-repo scale, adversarial + longitudinal/bias/clustering analyses,
+  dataset release.
 
-**Decision point:** supervisor approves labeling guide + control set.
+## Open decisions
 
-### Phase 1 — Reliability & validity (all-14 + controls)
-4. Repeated runs same config (stability).
-5. Human benchmark on all-14 + controls.
-6. Judge panel + evidence/metadata ablations.
-
-**Decision point:** are verdicts stable and human-valid enough to scale?
-
-### Phase 2 — Sensitivity & calibration
-7. Config-set sweep; threshold calibration vs human labels.
-8. Maturity-vs-paradigm reporting; diffuse-family qualitative coding.
-
-**Decision point:** freeze reference config v2 for scale study.
-
-### Phase 3 — Scale & discovery
-9. 100-repo stratified GitHub pilot → analysis → 1,000 if justified.
-10. Family co-occurrence/clustering; language/framework bias; cost/latency scaling.
-11. Adversarial repo study; longitudinal snapshots for selected repos.
-
-**Decision point:** taxonomy extension proposal (new family? maturity axis?) with multi-case evidence.
-
-### Phase 4 — Community
-12. Dataset/benchmark release with governance; active-learning labeling rounds.
-
-## Open decisions for supervisor discussion
-
-1. Primary contribution: tool, empirical landscape, taxonomy extension, or benchmark?
-2. Human labeling: how many raters, which repos first, student vs expert raters?
+1. Promote balanced-v1.1 to the default preset?
+2. Human labeling: raters, repos first, student vs expert?
 3. Scale target: 100 first, or design directly for 1,000?
-4. Diffuse family: label as undetermined, propose candidate family, or add maturity axis?
-5. Budget envelope per phase and acceptable cost/repo.
-6. Publication target and timeline vs NEURON thesis priority.
+4. Diffuse family: undetermined label, candidate family, or maturity axis?
+5. Budget envelope per phase; publication target and timeline.
