@@ -102,33 +102,36 @@ OFFICIAL_PROVIDERS = {
 }
 
 
-def provider_routing(model: str) -> dict:
+def provider_routing(model: str, panel=None) -> dict:
     """Pin approved model families to official providers with a price guard."""
     family = model.removesuffix(":batch").split("/", 1)[0]
     provider = OFFICIAL_PROVIDERS.get(family)
     routing = {
         "require_parameters": True,
-        "allow_fallbacks": False,
-        "max_price": {"prompt": 2.5, "completion": 12.5},
+        "allow_fallbacks": bool(getattr(panel, "allow_provider_fallbacks", False)),
+        "max_price": {
+            "prompt": float(getattr(panel, "provider_max_price_prompt", 2.5)),
+            "completion": float(getattr(panel, "provider_max_price_completion", 12.5)),
+        },
     }
     if provider:
         routing["only"] = [provider]
     return routing
 
 
-def request_body(model: str, messages: list[dict], schema_name: str, temperature: float) -> dict:
+def request_body(model: str, messages: list[dict], schema_name: str, temperature: float, panel=None, schema: dict | None = None) -> dict:
     body = {
         "model": model,
         "messages": messages,
-        "max_tokens": 12000,
-        "reasoning": {"effort": "medium", "exclude": True},
-        "provider": provider_routing(model),
+        "max_tokens": int(getattr(panel, "max_tokens", 12000)),
+        "reasoning": {"effort": getattr(panel, "reasoning_effort", "medium"), "exclude": True},
+        "provider": provider_routing(model, panel),
         "response_format": {
             "type": "json_schema",
             "json_schema": {
                 "name": schema_name.removesuffix(".schema.json").replace("-", "_"),
                 "strict": True,
-                "schema": _schema(schema_name),
+                "schema": provider_safe_schema(schema) if schema is not None else _schema(schema_name),
             },
         },
     }

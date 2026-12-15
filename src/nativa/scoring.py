@@ -56,12 +56,13 @@ def _strength(answers: Mapping[str, RubricAnswer], question_id: str) -> int | No
 
 
 def dimension_scores(
-    answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None,
+    answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None, rubric=None,
 ) -> dict[str, dict[str, float | None]]:
     """Return normalized dimension score and coverage for each dimension."""
     rules = rules or PRESETS["balanced"]
     result: dict[str, dict[str, float | None]] = {}
-    for dimension, question_ids in DIMENSIONS.items():
+    dimensions_map = rubric.dimensions if rubric else DIMENSIONS
+    for dimension, question_ids in dimensions_map.items():
         known = []
         total_weight = 0.0
         known_weight = 0.0
@@ -90,32 +91,37 @@ def _pair_passes(first: int | None, second: int | None, minimum: int, mode: str)
     return max(values.values()) >= minimum
 
 
-def paradigm(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None) -> str:
+def paradigm(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None, rubric=None) -> str:
     """Compute paradigm verdict under a declarative rule set."""
     rules = rules or PRESETS["balanced"]
-    gate = {f"GATE-{index:02d}": _strength(answers, f"GATE-{index:02d}") for index in range(1, 9)}
-    if gate["GATE-01"] == 0:
+    roles = rubric.gate_roles if rubric else {
+        "runtime": "GATE-01", "main_dependence": "GATE-02", "dynamic": "GATE-03",
+        "planning": "GATE-04", "integration": "GATE-05", "tool_selection": "GATE-06",
+        "deterministic_core": "GATE-07", "optional_support": "GATE-08",
+    }
+    gate = {role: _strength(answers, qid) for role, qid in roles.items()}
+    if gate["runtime"] == 0:
         return "traditional"
-    if rules.unknown_policy == "strict" and any(gate[f"GATE-{i:02d}"] is None for i in range(1, 7)):
+    if rules.unknown_policy == "strict" and any(gate[role] is None for role in ("runtime","main_dependence","dynamic","planning","integration","tool_selection")):
         return "insufficient_evidence"
-    if gate["GATE-01"] is None or gate["GATE-02"] is None:
+    if gate["runtime"] is None or gate["main_dependence"] is None:
         return "insufficient_evidence"
     if rules.unknown_policy != "lenient":
-        if gate["GATE-03"] is None and gate["GATE-04"] is None:
+        if gate["dynamic"] is None and gate["planning"] is None:
             return "insufficient_evidence"
-        if gate["GATE-05"] is None and gate["GATE-06"] is None:
+        if gate["integration"] is None and gate["tool_selection"] is None:
             return "insufficient_evidence"
 
-    dimensions = dimension_scores(answers, rules)
-    runtime_core = (gate["GATE-01"] or 0) >= rules.runtime_min_strength
-    main_dependence = (gate["GATE-02"] or 0) >= rules.main_dependence_min_strength
-    dynamic_control = _pair_passes(gate["GATE-03"], gate["GATE-04"], rules.dynamic_min_strength, rules.dynamic_mode)
-    deep_integration = _pair_passes(gate["GATE-05"], gate["GATE-06"], rules.integration_min_strength, rules.integration_mode) or max(
+    dimensions = dimension_scores(answers, rules, rubric)
+    runtime_core = (gate["runtime"] or 0) >= rules.runtime_min_strength
+    main_dependence = (gate["main_dependence"] or 0) >= rules.main_dependence_min_strength
+    dynamic_control = _pair_passes(gate["dynamic"], gate["planning"], rules.dynamic_min_strength, rules.dynamic_mode)
+    deep_integration = _pair_passes(gate["integration"], gate["tool_selection"], rules.integration_min_strength, rules.integration_mode) or max(
         dimensions[name]["score"] or 0
         for name in ("knowledge_integration", "tool_use", "context_memory")
     ) >= rules.integration_dimension_min_score
-    deterministic_core = (gate["GATE-07"] or 0) >= rules.counterevidence_min_strength
-    optional_support = (gate["GATE-08"] or 0) >= rules.counterevidence_min_strength
+    deterministic_core = (gate["deterministic_core"] or 0) >= rules.counterevidence_min_strength
+    optional_support = (gate["optional_support"] or 0) >= rules.counterevidence_min_strength
 
     if runtime_core and dynamic_control and deep_integration:
         if rules.counterevidence_policy == "both_block" and deterministic_core and optional_support:
@@ -130,10 +136,10 @@ def paradigm(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None) 
     return "borderline"
 
 
-def family_scores(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None) -> dict[str, float]:
+def family_scores(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = None, rubric=None) -> dict[str, float]:
     """Compute family scores from rule-set profile/dominance weights."""
     rules = rules or PRESETS["balanced"]
-    dimensions = dimension_scores(answers, rules)
+    dimensions = dimension_scores(answers, rules, rubric)
     scores: dict[str, float] = {}
     for family, default_profile in FAMILY_PROFILES.items():
         profile = rules.family_profile_weights.get(family, default_profile)
@@ -141,6 +147,6 @@ def family_scores(answers: Mapping[str, RubricAnswer], rules: RuleSet | None = N
             weight * (dimensions[dimension]["score"] or 0)
             for dimension, weight in profile.items()
         )
-        dominance = _strength(answers, FAMILY_QUESTIONS[family]) or 0
+        dominance = _strength(answers, (rubric.family_questions if rubric else FAMILY_QUESTIONS)[family]) or 0
         scores[family] = rules.family_profile_weight * profile_score + rules.family_dominance_weight * (dominance / 3)
     return scores

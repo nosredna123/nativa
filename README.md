@@ -28,6 +28,7 @@ nativa benchmark verdicts/ --labels labels.json
 nativa classify repos.json --rules strict --out verdicts-strict/
 nativa rescore verdicts/ --rules lenient --out verdicts-lenient/
 nativa compare-rules verdicts/ --rules strict,balanced,lenient
+nativa classify repos.json --gate-set examples/specs/gate-set-reference.toml --prompt-template examples/specs/prompt-template-reference.toml --judge-panel examples/specs/judge-panel-reference.toml --evidence-extractor examples/specs/evidence-extractor-reference.toml --adjudication-policy examples/specs/adjudication-policy-reference.toml
 ```
 
 Default execution is all-batch through OpenRouter:

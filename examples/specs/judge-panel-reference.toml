@@ -1,0 +1,14 @@
+[judge_panel]
+name = "judge-panel-openrouter-batch-v1"
+version = "1.0"
+judge_a_model = "moonshotai/kimi-k3.1-pro:batch"
+judge_b_model = "anthropic/claude-sonnet-5.5:batch"
+adjudicator_model = "openai/gpt-6.1-sol:batch"
+execution_mode = "batch"
+temperature = 0.0
+reasoning_effort = "medium"
+max_tokens = 12000
+provider_max_price_prompt = 2.5
+provider_max_price_completion = 12.5
+allow_provider_fallbacks = false
+adjudication_policy = "material-disputes-v1"
