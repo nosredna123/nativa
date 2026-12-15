@@ -1,0 +1,7 @@
+[report_policy]
+name = "markdown-evidence-report-v1"
+version = "1.0"
+language = "en"
+detail = "standard"
+include_evidence = true
+include_configuration = true

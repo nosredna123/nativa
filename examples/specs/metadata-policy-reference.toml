@@ -1,0 +1,6 @@
+[metadata_policy]
+name = "all-evidence-tiers-v1"
+version = "1.0"
+allowed_tiers = ["runtime_code", "runtime_config", "deployment", "tests", "architecture_doc", "readme", "package_metadata", "commit_metadata", "github_metadata"]
+metadata_max_strength = 1
+popularity_weight = 0.0

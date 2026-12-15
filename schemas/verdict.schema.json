@@ -440,7 +440,47 @@
         "aggregation_policy",
         "aggregation_policy_version",
         "aggregation_policy_source",
-        "aggregation_policy_hash"
+        "aggregation_policy_hash",
+        "subject_policy",
+        "subject_policy_version",
+        "subject_policy_source",
+        "subject_policy_hash",
+        "taxonomy_policy",
+        "taxonomy_policy_version",
+        "taxonomy_policy_source",
+        "taxonomy_policy_hash",
+        "evidence_expansion_policy",
+        "evidence_expansion_policy_version",
+        "evidence_expansion_policy_source",
+        "evidence_expansion_policy_hash",
+        "confidence_policy",
+        "confidence_policy_version",
+        "confidence_policy_source",
+        "confidence_policy_hash",
+        "metadata_policy",
+        "metadata_policy_version",
+        "metadata_policy_source",
+        "metadata_policy_hash",
+        "abstention_policy",
+        "abstention_policy_version",
+        "abstention_policy_source",
+        "abstention_policy_hash",
+        "cost_latency_policy",
+        "cost_latency_policy_version",
+        "cost_latency_policy_source",
+        "cost_latency_policy_hash",
+        "report_policy",
+        "report_policy_version",
+        "report_policy_source",
+        "report_policy_hash",
+        "benchmark_policy",
+        "benchmark_policy_version",
+        "benchmark_policy_source",
+        "benchmark_policy_hash",
+        "reproducibility_policy",
+        "reproducibility_policy_version",
+        "reproducibility_policy_source",
+        "reproducibility_policy_hash"
       ],
       "properties": {
         "reference_configuration": {
@@ -534,6 +574,126 @@
           "type": "string"
         },
         "aggregation_policy_hash": {
+          "type": "string"
+        },
+        "subject_policy": {
+          "type": "string"
+        },
+        "subject_policy_version": {
+          "type": "string"
+        },
+        "subject_policy_source": {
+          "type": "string"
+        },
+        "subject_policy_hash": {
+          "type": "string"
+        },
+        "taxonomy_policy": {
+          "type": "string"
+        },
+        "taxonomy_policy_version": {
+          "type": "string"
+        },
+        "taxonomy_policy_source": {
+          "type": "string"
+        },
+        "taxonomy_policy_hash": {
+          "type": "string"
+        },
+        "evidence_expansion_policy": {
+          "type": "string"
+        },
+        "evidence_expansion_policy_version": {
+          "type": "string"
+        },
+        "evidence_expansion_policy_source": {
+          "type": "string"
+        },
+        "evidence_expansion_policy_hash": {
+          "type": "string"
+        },
+        "confidence_policy": {
+          "type": "string"
+        },
+        "confidence_policy_version": {
+          "type": "string"
+        },
+        "confidence_policy_source": {
+          "type": "string"
+        },
+        "confidence_policy_hash": {
+          "type": "string"
+        },
+        "metadata_policy": {
+          "type": "string"
+        },
+        "metadata_policy_version": {
+          "type": "string"
+        },
+        "metadata_policy_source": {
+          "type": "string"
+        },
+        "metadata_policy_hash": {
+          "type": "string"
+        },
+        "abstention_policy": {
+          "type": "string"
+        },
+        "abstention_policy_version": {
+          "type": "string"
+        },
+        "abstention_policy_source": {
+          "type": "string"
+        },
+        "abstention_policy_hash": {
+          "type": "string"
+        },
+        "cost_latency_policy": {
+          "type": "string"
+        },
+        "cost_latency_policy_version": {
+          "type": "string"
+        },
+        "cost_latency_policy_source": {
+          "type": "string"
+        },
+        "cost_latency_policy_hash": {
+          "type": "string"
+        },
+        "report_policy": {
+          "type": "string"
+        },
+        "report_policy_version": {
+          "type": "string"
+        },
+        "report_policy_source": {
+          "type": "string"
+        },
+        "report_policy_hash": {
+          "type": "string"
+        },
+        "benchmark_policy": {
+          "type": "string"
+        },
+        "benchmark_policy_version": {
+          "type": "string"
+        },
+        "benchmark_policy_source": {
+          "type": "string"
+        },
+        "benchmark_policy_hash": {
+          "type": "string"
+        },
+        "reproducibility_policy": {
+          "type": "string"
+        },
+        "reproducibility_policy_version": {
+          "type": "string"
+        },
+        "reproducibility_policy_source": {
+          "type": "string"
+        },
+        "reproducibility_policy_hash": {
           "type": "string"
         }
       }

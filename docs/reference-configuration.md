@@ -305,3 +305,14 @@ Verdicts and manifests record the name, version, source, and hash of every
 layer. Rule-only changes can use `rescore`/`compare-rules`; gate, prompt,
 panel, extractor, or adjudication changes create new answer/configuration
 identities.
+
+
+## 12. Pluggable extension policies with reference defaults
+
+NATIVA keeps a reference implementation for every layer, while each layer is
+pluggable for future research. Additional named/versioned/hashed policies cover
+classification subject, taxonomy, evidence expansion, confidence calibration,
+metadata inclusion, abstention, cost/latency, report rendering, benchmark
+design, and reproducibility. Reference defaults preserve current behavior;
+custom policies are explicit experimental variants and are recorded in verdict
+and manifest provenance and in the cache key.

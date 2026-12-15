@@ -211,6 +211,95 @@ class EvidenceExtractor:
     def hash(self) -> str:
         return _hash(self.to_dict())
 
+@dataclass(frozen=True)
+class SubjectPolicy:
+    name: str = "whole-repository-v1"; version: str = "1.0"; source: str = "builtin"
+    mode: str = "whole_repository"; subject_path: str = ""
+    include_prefixes: tuple[str, ...] = (); exclude_prefixes: tuple[str, ...] = ()
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class TaxonomyPolicy:
+    name: str = "maia-llm-native-taxonomy-v1"; version: str = "1.0"; source: str = "builtin"
+    paradigms: tuple[str, ...] = ("traditional", "llm_augmented", "llm_based", "llm_native", "borderline", "insufficient_evidence")
+    dimensions: tuple[str, ...] = ("orchestration", "tool_use", "knowledge_integration", "context_memory", "governance", "observability_provenance", "adaptivity", "multimodality")
+    families: tuple[str, ...] = ("agentic", "rag_centric", "tool_heavy", "governance_critical", "memory_intensive", "workflow_centric")
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class EvidenceExpansionPolicy:
+    name: str = "no-expansion-reference-v1"; version: str = "1.0"; source: str = "builtin"
+    enabled: bool = False; triggers: tuple[str, ...] = ("material_dispute", "unknown_gate")
+    max_rounds: int = 0; max_additional_tokens: int = 0; adjudicator_evidence_scope: str = "full_pack"
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class ConfidencePolicy:
+    name: str = "inherit-rule-weights-v1"; version: str = "1.0"; source: str = "builtin"
+    mode: str = "inherit_rules"; coverage_weight: float = 0.35; agreement_weight: float = 0.35; answer_weight: float = 0.30
+    counterevidence_penalty: float = 0.0; unknown_penalty: float = 0.0
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class MetadataPolicy:
+    name: str = "all-evidence-tiers-v1"; version: str = "1.0"; source: str = "builtin"
+    allowed_tiers: tuple[str, ...] = ("runtime_code", "runtime_config", "deployment", "tests", "architecture_doc", "readme", "package_metadata", "commit_metadata", "github_metadata")
+    metadata_max_strength: int = 1; popularity_weight: float = 0.0
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class AbstentionPolicy:
+    name: str = "no-abstention-reference-v1"; version: str = "1.0"; source: str = "builtin"
+    min_confidence: float = 0.0; min_coverage: float = 0.0; action: str = "borderline"
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class CostLatencyPolicy:
+    name: str = "batch-cost-optimized-v1"; version: str = "1.0"; source: str = "builtin"
+    execution_preference: str = "batch"; max_cost_per_repository_usd: float = 1.0
+    max_batch_cost_usd: float = 15.0; max_latency_hours: float = 24.0; escalate_on_dispute: bool = False
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class ReportPolicy:
+    name: str = "markdown-evidence-report-v1"; version: str = "1.0"; source: str = "builtin"
+    language: str = "en"; detail: str = "standard"; include_evidence: bool = True; include_configuration: bool = True
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class BenchmarkPolicy:
+    name: str = "reference-benchmark-v1"; version: str = "1.0"; source: str = "builtin"
+    metrics: tuple[str, ...] = ("paradigm_accuracy", "macro_f1", "family_precision", "family_recall", "family_f1", "citation_precision", "abstention_rate", "judge_agreement", "cost", "latency")
+    require_external_controls: bool = True; labels_in_prompts: bool = False
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
+@dataclass(frozen=True)
+class ReproducibilityPolicy:
+    name: str = "pinned-provenance-v1"; version: str = "1.0"; source: str = "builtin"
+    require_exact_commit: bool = True; require_provider_pinning: bool = True
+    require_spec_hashes: bool = True; seed: int = 0; allow_provider_fallbacks: bool = False
+    def to_dict(self): return asdict(self)
+    @property
+    def hash(self): return _hash(self.to_dict())
+
 
 def load_rubric_spec(value: str | Path | None = None) -> RubricSpec:
     if value is None or str(value) in {"reference", "gate-set-maia-v1", "rubric-v1"}:
@@ -269,3 +358,25 @@ def load_aggregation_policy(value: str | Path | None = None) -> AggregationPolic
     if policy.confidence_strategy not in {"minimum", "average", "weighted"}:
         raise ValueError(f"unknown aggregation confidence_strategy: {policy.confidence_strategy}")
     return policy
+
+
+def _load_policy(value, section, cls):
+    if value is None or str(value) in {"reference", cls().name}:
+        return cls()
+    data, source = _load_mapping(value, section)
+    data.setdefault("source", source)
+    for key, val in list(data.items()):
+        if isinstance(val, list):
+            data[key] = tuple(val)
+    return cls(**data)
+
+def load_subject_policy(value=None): return _load_policy(value, "subject_policy", SubjectPolicy)
+def load_taxonomy_policy(value=None): return _load_policy(value, "taxonomy_policy", TaxonomyPolicy)
+def load_evidence_expansion_policy(value=None): return _load_policy(value, "evidence_expansion_policy", EvidenceExpansionPolicy)
+def load_confidence_policy(value=None): return _load_policy(value, "confidence_policy", ConfidencePolicy)
+def load_metadata_policy(value=None): return _load_policy(value, "metadata_policy", MetadataPolicy)
+def load_abstention_policy(value=None): return _load_policy(value, "abstention_policy", AbstentionPolicy)
+def load_cost_latency_policy(value=None): return _load_policy(value, "cost_latency_policy", CostLatencyPolicy)
+def load_report_policy(value=None): return _load_policy(value, "report_policy", ReportPolicy)
+def load_benchmark_policy(value=None): return _load_policy(value, "benchmark_policy", BenchmarkPolicy)
+def load_reproducibility_policy(value=None): return _load_policy(value, "reproducibility_policy", ReproducibilityPolicy)

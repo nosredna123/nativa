@@ -1,0 +1,6 @@
+[benchmark_policy]
+name = "reference-benchmark-v1"
+version = "1.0"
+metrics = ["paradigm_accuracy", "macro_f1", "family_precision", "family_recall", "family_f1", "citation_precision", "abstention_rate", "judge_agreement", "cost", "latency"]
+require_external_controls = true
+labels_in_prompts = false
