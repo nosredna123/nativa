@@ -2,7 +2,7 @@
 
 **Native Architecture Taxonomy Identification, Verdict and Assessment**
 
-*An evidence-based classifier for LLM-native software architectures.*
+*An evidence-based research framework and reference implementation for classifying LLM-native software architectures.*
 
 NATIVA classifies GitHub repository systems under Maia et al.'s LLM-native paradigm — traditional, LLM-augmented, LLM-based, or LLM-native — and, when applicable, identifies their non-exclusive LLM-native families: agentic, RAG-centric, tool-heavy, governance-critical, memory-intensive, and workflow-centric.
 
@@ -18,7 +18,7 @@ Repository code is never executed. NATIVA builds a commit-pinned, cited evidence
 
 ## Status
 
-Design phase with initial CLI scaffold. The MVP is a local Python CLI monolith:
+Working local Python CLI research framework. Start with the [user guide](docs/user-guide.md).
 
 ```bash
 nativa validate repos.json
@@ -41,6 +41,7 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 
 ## Documents
 
+- [User guide](docs/user-guide.md)
 - [Architecture](docs/architecture.md)
 - [Rubric v1](docs/rubric-v1.md)
 - [Reference configuration and extension points](docs/reference-configuration.md)
@@ -51,5 +52,5 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 
 ## Next steps
 
-1. Rerun the pilot under the parameterized reference configuration.
-2. Run the 14-repository target corpus and calibrate against human labels and external controls.
+1. Complete the 14-repository reference batch run and commit all verdicts/results/data.
+2. Calibrate against human labels and external controls.
