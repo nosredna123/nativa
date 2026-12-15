@@ -1,0 +1,462 @@
+{
+  "answers": [
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E009",
+        "E015",
+        "E017"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Authenticated runtime routes invoke Gemini through services for development trails, interview guides, and resume analysis; these are application endpoints, not tests or documentation.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E023"
+      ],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E007",
+        "E017"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "The core responses are Gemini-generated JSON that is parsed, validated, persisted, and returned. The README-only local fallback claim does not establish independence of the main outputs from LLM inference.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E017"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "Model output is parsed, checked for expected fields, and saved. No output-dependent selection of an action, tool, agent, branch, or subsequent workflow step is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E010",
+        "E011",
+        "E020"
+      ],
+      "question_id": "GATE-04",
+      "rationale": "Gemini authors a user-facing career plan with phases and milestones, but the system does not use LLM output for execution planning, system task decomposition, delegation, replanning, or iterative problem solving.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E006",
+        "E010",
+        "E020"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "Runtime prompts incorporate resume text, job descriptions, and structured user context, including timeframe and availability. This is integrated prompt contextualization, although no retrieval or memory architecture is shown.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "GATE-06",
+      "rationale": "No LLM-selected or parameterized tool, API, or service execution is shown; the application makes direct deterministic Gemini calls.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E023"
+      ],
+      "evidence_ids": [
+        "E002",
+        "E009",
+        "E017"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "Authentication and CRUD could remain, but the analysis, trail, and interview-guide workflows would lose their core generated content. The documented fallback is not shown preserving the overall core workflow.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E009",
+        "E017"
+      ],
+      "question_id": "GATE-08",
+      "rationale": "LLM generation is the main behavior of the three flagship features rather than an optional attachment to an otherwise intact deterministic workflow.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "question_id": "ORCH-01",
+      "rationale": "The evidenced generation paths are single model calls followed by parsing and persistence, with no next step conditioned on prior model output or observations.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006",
+        "E010"
+      ],
+      "question_id": "ORCH-02",
+      "rationale": "Prompts assign a single specialist persona, but no planner, executor, critic, multi-agent delegation, or role-based work distribution exists.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.62,
+      "counterevidence_ids": [
+        "E017"
+      ],
+      "evidence_ids": [
+        "E023"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "The README claims local fallback when the API fails, but its runtime implementation is not included. No changed-strategy retry, replanning, routing, or repair is otherwise demonstrated.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-01",
+      "rationale": "No typed tool schemas, function calling, MCP, or structured tool interfaces are evidenced; lists of recommended tools in generated content are not tool interfaces.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-02",
+      "rationale": "Core behavior does not depend on external actions or data access through LLM-invoked tools.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-03",
+      "rationale": "No tool execution layer or tool-specific permissions, sandboxing, validation, timeouts, retries, or recovery mechanisms are shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E009",
+        "E017"
+      ],
+      "question_id": "KNOW-01",
+      "rationale": "PDF text extraction is input preprocessing, not an ingestion/indexing pipeline with embeddings, vector search, or structured knowledge retrieval.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "KNOW-02",
+      "rationale": "No retrieved external or domain knowledge is inserted into the runtime reasoning path; prompts use directly supplied user inputs.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Instructions to rely only on the resume are prompt constraints, not implemented citations, provenance, freshness, or index/version controls.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E033"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "Each prompt is constructed from the current input, while the history page merely lists prior analyses. No conversational or session context is carried into later LLM calls.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E017",
+        "E033"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "Resume analyses are saved and exposed through a history page, providing persistence across visits. This is limited CRUD/history persistence rather than memory reused for reasoning.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E017",
+        "E033"
+      ],
+      "question_id": "MEM-03",
+      "rationale": "Storage and history are shown without summarization, forgetting, versioning, privacy, relevance-decay, or memory-retrieval policies.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E005",
+        "E017"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "Strict JSON-only instructions are combined with response extraction, type checks, nonempty checks, and expected-field validation before persistence across LLM paths.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E015",
+        "E016"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "Bearer-token dependencies protect generation and user-data routes, establishing basic access boundaries. No human approval workflow or finer-grained consequential-action permissions are shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E015"
+      ],
+      "question_id": "GOV-03",
+      "rationale": "Validation and authentication are ancillary controls; auditability, compliance, explainability, and domain-risk management are not central architectural concerns.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004"
+      ],
+      "question_id": "OBS-01",
+      "rationale": "Debug and warning messages log truncation and response prefixes, but no run/step identifiers or systematic prompt, model-call, cost, latency, or error tracing are shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "OBS-02",
+      "rationale": "No checkpoints, decision provenance, source records, replay mechanism, or execution reconstruction capability is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.72,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E017"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "Pre-save nonempty, dictionary, and expected-field checks provide basic structural quality gates. No broader evaluation, drift detection, feedback analysis, or monitoring system is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E033"
+      ],
+      "question_id": "ADAPT-01",
+      "rationale": "Historical feedback can be displayed, but no feedback, outcome, correction, or evaluation signal is used to change subsequent system behavior.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E020"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "The development-trail runtime changes prompt phase structure and planning instructions from calculated timeframe and availability. This is integrated context-based prompt/strategy adaptation, not model or tool routing.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "ADAPT-03",
+      "rationale": "No self-repair, reflection, plan revision, or learning mechanism changes later execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E009",
+        "E015",
+        "E017",
+        "E028"
+      ],
+      "question_id": "MULTI-01",
+      "rationale": "PDF resumes are uploaded and processed through text extraction in the runtime paths for resume analysis and interview-guide generation.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "question_id": "MULTI-02",
+      "rationale": "The evidenced outputs are textual JSON analyses and guides; no image, audio, video, or other non-text artifact generation or coordination is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E009",
+        "E017"
+      ],
+      "question_id": "MULTI-03",
+      "rationale": "PDF handling is transcription-like preprocessing before a text-only Gemini prompt, with no cross-modal reasoning.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "Single-shot content generation dominates; autonomous planning, delegation, and multi-step execution are absent.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-RAG",
+      "rationale": "No retrieval or grounding pipeline exists, so retrieval-grounded knowledge access cannot be dominant.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-TOOL",
+      "rationale": "No tool-mediated execution architecture is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E015"
+      ],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Output validation and access control support the application but are subordinate to LLM content generation, not its dominant emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E017",
+        "E033"
+      ],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Persisted analyses and history are supporting CRUD features; persistent context or memory does not dominate the architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E025",
+        "E026"
+      ],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "The frontend token-refresh queue is not a durable LLM workflow. No state machine, checkpoints, replay, durable retries, or plan repair dominates execution.",
+      "status": "absent",
+      "strength": 0
+    }
+  ],
+  "commit_sha": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}
