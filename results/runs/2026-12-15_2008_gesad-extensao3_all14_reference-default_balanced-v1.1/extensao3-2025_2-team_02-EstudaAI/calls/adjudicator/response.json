@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+  "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E020",
+        "E021",
+        "E026"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E032",
+        "E021",
+        "E020",
+        "E003",
+        "E038"
+      ],
+      "counterevidence_ids": [
+        "E025",
+        "E029",
+        "E030",
+        "E033"
+      ],
+      "confidence": 0.79,
+      "rationale": "The LLM implements substantive study functions, including summary generation, study-plan generation, and contextual chat. The frontend processing pipeline explicitly invokes AI generation, and the backend processes its output into application records. Manual reminders, subject creation, and checklist editing demonstrate conventional functionality, but do not establish that the LLM is mainly an optional supporting add-on. Deterministic orchestration and separate endpoints alone do not satisfy this gate."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+  "commit_sha": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "OBS-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-05",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E005",
+        "E007",
+        "E010",
+        "E020"
+      ],
+      "counterevidence_ids": [
+        "E033"
+      ],
+      "confidence": 0.85,
+      "rationale": "The demonstrated integration consists of single-call prompts populated with user-supplied resume text, job descriptions, and planning constraints. This establishes contextual input, but not deep execution-time integration with knowledge, retrieval, memory, or environment observations. The history interface does not demonstrate that saved analyses feed subsequent reasoning."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E003",
+        "E009",
+        "E017"
+      ],
+      "counterevidence_ids": [
+        "E016",
+        "E018",
+        "E023"
+      ],
+      "confidence": 0.93,
+      "rationale": "The core workflows generate development trails, interview guides, and resume analyses through Gemini. Removing the LLM leaves supporting account management, PDF processing, and persistence, not the core workflow intact. The README's local-fallback claim lacks runtime implementation evidence and does not establish a substantial deterministic replacement."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E004",
+        "E009",
+        "E017"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Runtime services reject empty or non-dictionary generated results before saving, implementing basic output-quality gates. Truncation and incomplete-field checks also produce diagnostic logs, although missing expected fields can merely warn and allow processing. This supports limited validation and monitoring, not semantic evaluation, drift detection, or feedback analysis."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "The live generation path constructs an adaptive prompt, deriving total months from the user's timeframe and selecting a phase structure through get_phases_structure(total_months). Instructions also vary the planning approach by duration and availability. This supports bounded context-dependent prompt strategy adaptation; model switching or failure-driven fallback is not demonstrated."
+    }
+  ]
+}

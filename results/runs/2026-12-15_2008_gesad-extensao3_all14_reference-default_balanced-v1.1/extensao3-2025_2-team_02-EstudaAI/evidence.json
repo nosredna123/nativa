@@ -1,0 +1,780 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "id": "extensao3-2025_2-team_02-EstudaAI",
+    "url": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI",
+    "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51"
+  },
+  "components": [
+    {
+      "id": "component-1",
+      "kind": "other",
+      "paths": [
+        "."
+      ],
+      "languages": [],
+      "frameworks": []
+    },
+    {
+      "id": "component-2",
+      "kind": "ai_service",
+      "paths": [
+        "ai-service"
+      ],
+      "languages": [
+        "Python"
+      ],
+      "frameworks": [
+        "Flask",
+        "LangChain",
+        "LangGraph"
+      ]
+    },
+    {
+      "id": "component-3",
+      "kind": "backend",
+      "paths": [
+        "backend"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "frameworks": [
+        "Express"
+      ]
+    },
+    {
+      "id": "component-4",
+      "kind": "frontend",
+      "paths": [
+        "frontend"
+      ],
+      "languages": [
+        "TypeScript"
+      ],
+      "frameworks": [
+        "Next.js",
+        "React"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E001",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-2",
+      "path": "ai-service/modelo.py",
+      "start_line": 120,
+      "end_line": 160,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/modelo.py#L120-L160",
+      "excerpt": "\n    1) Priorize SEMPRE o conteúdo presente no CONTEXTO DO MATERIAL.  \n    Se a resposta estiver ali, use-a diretamente.\n\n    2) As MENSAGENS ANTERIORES servem apenas para manter continuidade da conversa  \n    (ex: preferências, contexto da dúvida, histórico imediato).  \n    Se alguma delas não tiver relevância para a pergunta atual, ignore.\n\n    3) Caso o material não contenha informação suficiente para responder com exatidão:\n    - NÃO invente informações.\n    - Ao invés disso, ofereça:  \n        a) os pontos do material mais próximos do tema solicitado,  \n        b) possíveis direções para aprofundamento,  \n        c) sugestões de tópicos correlatos presentes no contexto dado.\n\n    4) Evite digressões. Seja direto, completo e claro.\n    \"\"\"\n\n    prompt = ChatPromptTemplate.from_template(prompt_template)\n    chain = prompt | llm\n    response = chain.invoke({\n        \"mensagens_anteriores\":mensagensAnteriores,\n        \"context\": contexto,\n        \"input\": mensagem\n    })\n    return response.content\n\ndef gerar_plano_de_estudo(user_prompt):\n    template_plano_de_estudo =  \"\"\"\n                                Seu trabalho é trazer um plano de estudos, no estilo de um roadmap, para orientar um aluno em quais conteúdos priorizar, dado uma série de\n                                materiais e assuntos.\n                                O conteúdo esperado do plano de estudos consiste de:\n\n                                - Uma lista simplificada do fluxo geral dos conteúdos, organizada em tópicos baseados em prioridade. Essa prioridade consiste em definir\n                                o quão crucial aquele conteúdo é para que se possa compreender os assuntos seguintes. A lista deve conter todos os assuntos relevantes. Ex:\n                                        1. Introdução a Ponteiros;\n                                        2. Aritmética de Ponteiros;\n                                        3. Ponteiros Aplicados em Estrutura de Dados;\n                                        4. ...\n                                    - Uma lista expandida, estruturada com a ordem dos tópicos, explicando o motivo para aquele conteúdo ter sido escolhido naquela ordem.\n                                        OBS1: A explicação DEVE ser composta de 2 a 3 sentenças curtas.",
+      "content_hash": "sha256:4c2cf4f657c4a84d8af588464496583057d6df5fceab6502e20137bd9550dd3f",
+      "signals": [
+        "llm_call",
+        "memory_context",
+        "orchestration",
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E002",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-2",
+      "path": "ai-service/modelo.py",
+      "start_line": 74,
+      "end_line": 114,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/modelo.py#L74-L114",
+      "excerpt": "                        - If there are two dates in the same line (e.g., “11/11 e 13/11”), generate two identical reminders, varying only the date.  \n                        - The title of the reminder must be the text immediately after the date (e.g., “Architecture Class”, “Project Delivery”, “Final Presentation”).  \n                        - The description may be generated based on the general context of the material (e.g., “Delivery activity”, “Review class”, “Presentation of results”).  \n                        - Whenever a line contains a date, generate a reminder, even if there is no verb or narrative context.  \n                        - Interpret expressions such as “Calendar”, “Schedule”, “Agenda”, “Planning” as indications that the text is a list of events with dates.\n\n                        In the reminders area, if there are no relevant reminders in the analyzed content, keep the reminders field empty, e.g., \"lembretes\": {{}}.\n                        This reminder area is strictly for announcements made in class or within the material and is NOT directly related to the content of the summary.\n\n                        The topic of this material is '{input}'.\n\n                        THE OUTPUT ***MUST ALWAYS BE IN PORTUGUESE***, even though the instructions are written in English.\n                        \"\"\"\n    \n    parser_saida = PydanticOutputParser(pydantic_object=SaidaResumo)\n\n    prompt = ChatPromptTemplate.from_template(template_resumo)\n\n    chain = prompt | llm_json | parser_saida\n\n    output = chain.invoke({\n        \"input\": user_prompt\n    })\n\n    return output.model_dump()\n\ndef conversar_com_llm(mensagem:str, contexto, mensagensAnteriores):\n\n    prompt_template = \"\"\"\n    Seu objetivo é responder a perguntas baseadas no contexto oferecido. Esse contexto é dividido da seguinte maneira:\n\n    1) O CONTEXTO DO MATERIAL (principal fonte)\n    2) AS MENSAGENS ANTERIORES (somente as que forem úteis)\n\n    Use essas duas fontes para formular uma resposta precisa, objetiva e fiel ao conteúdo fornecido.\n\n    MENSAGENS ANTERIORES (últimos turnos):\n    {mensagens_anteriores}\n\n    CONTEXTO DO MATERIAL ():\n    {context}",
+      "content_hash": "sha256:303cb02f8fac46360f35baba6b7082017a915e23a24af9cffd44d820ed772201",
+      "signals": [
+        "llm_call",
+        "memory_context",
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E003",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-2",
+      "path": "ai-service/modelo.py",
+      "start_line": 268,
+      "end_line": 308,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/modelo.py#L268-L308",
+      "excerpt": "                                                    \"description\": \"Descrição do que deve ser verificado / estudado\"\n                                                }},\n                                                \"item2\": {{\n                                                    \"title\": \"Outro item da checklist\",\n                                                    \"orderIndex\": 2,\n                                                    \"description\": \"Descrição resumida do item\"\n                                                }}\n                                                ...\n                                            }}\n                                        }}\n\n                                    Os assuntos do plano de estudos são os seguintes {input}\n                                    \"\"\"\n    \n    parser_plano_de_estudos = PydanticOutputParser(pydantic_object=SaidaPlanoDeEstudos)\n\n    prompt = ChatPromptTemplate.from_template(template_plano_de_estudo)\n\n    chain = prompt | llm_json | parser_plano_de_estudos\n\n    output = chain.invoke({\n        \"input\": user_prompt\n    })\n\n    return output.model_dump()\n\n@app.route(\"/generate\", methods=[\"POST\"])\ndef generate_summary():\n    \n    try:\n        data = request.get_json()\n        user_prompt = \"\"\n\n        for transcript in data:\n            user_prompt += transcript.get(\"content\")\n        if user_prompt == \"\":\n            return jsonify({\"error\": \"Campo 'material' é obrigatório\"}), 400\n\n        result = geracao_resumo_json_mode(user_prompt)\n        try:\n            json_result = result",
+      "content_hash": "sha256:cad7c8d06d3c3da92651980da1088278011d09d8e9302572a33bdc2627f56fc8",
+      "signals": [
+        "llm_call",
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E004",
+      "tier": "package_metadata",
+      "kind": "dependency",
+      "component_id": "component-2",
+      "path": "ai-service/requirements.txt",
+      "start_line": 1,
+      "end_line": 39,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/requirements.txt#L1-L39",
+      "excerpt": "accelerate==1.11.0\naiohappyeyeballs==2.6.1\naiohttp==3.13.2\naiosignal==1.4.0\nannotated-types==0.7.0\nantlr4-python3-runtime==4.9.3\nanyio==4.11.0\nappdirs==1.4.4\nattrs==25.4.0\naudiolab==0.3.6\naudioop-lts==0.2.2\naudioread==3.0.1\nav==16.0.1\nbackoff==2.2.1\nbcrypt==5.0.0\nbeautifulsoup4==4.14.2\nblinker==1.9.0\nbuild==1.3.0\ncachetools==6.2.1\ncertifi==2025.10.5\ncffi==2.0.0\ncharset-normalizer==3.4.4\nchromadb==1.3.2\nclick==8.3.0\ncolorama==0.4.6\ncoloredlogs==15.0.1\ncolorlog==6.10.1\ncontourpy==1.3.3\ncryptography==46.0.3\ncycler==0.12.1\ndataclasses-json==0.6.7\ndecorator==5.2.1\ndeprecation==2.1.0\ndill==0.4.0\ndistro==1.9.0\ndocling==2.60.1\ndocling-core==2.50.1\ndocling-ibm-models==3.10.2\ndocling-parse==4.7.0",
+      "content_hash": "sha256:f81049c85a0388b11e3094df869ee2f09fe275232b0d20e7762c24a0e57243d0",
+      "signals": [
+        "adaptivity",
+        "knowledge_rag",
+        "llm_provider",
+        "multimodality",
+        "observability"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E005",
+      "tier": "package_metadata",
+      "kind": "dependency",
+      "component_id": "component-2",
+      "path": "ai-service/requirements.txt",
+      "start_line": 97,
+      "end_line": 137,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/requirements.txt#L97-L137",
+      "excerpt": "langchain-ollama==1.0.0\nlangchain-text-splitters==1.0.0\nlanggraph==1.0.2\nlanggraph-checkpoint==3.0.1\nlanggraph-prebuilt==1.0.2\nlanggraph-sdk==0.2.9\nlangsmith==0.4.41\nlatex2mathml==3.78.1\nlazy_loader==0.4\nlibrosa==0.11.0\nllvmlite==0.45.1\nloguru==0.7.3\nlxml==6.0.2\nmarkdown-it-py==4.0.0\nmarko==2.2.1\nMarkupSafe==3.0.3\nmarshmallow==3.26.1\nmatplotlib==3.10.7\nmdurl==0.1.2\nmmh3==5.2.0\nmore-itertools==10.8.0\nmoviepy==2.2.1\nmpire==2.10.2\nmpmath==1.3.0\nmsgpack==1.1.2\nmultidict==6.7.0\nmultiprocess==0.70.18\nmypy_extensions==1.1.0\nnetworkx==3.5\nninja==1.13.0\nnoisereduce==3.0.3\nnumba==0.62.1\nnumpy==2.2.6\noauthlib==3.3.1\nollama==0.6.0\nomegaconf==2.3.0\nonnxruntime==1.23.2\nopenai-whisper==20250625\nopencv-python==4.12.0.88\nopencv-python-headless==4.12.0.88\nopenpyxl==3.1.5",
+      "content_hash": "sha256:714cbe2cd0888330b52504c79ab40fccc4eee844a0367b3103600bcde58c9336",
+      "signals": [
+        "llm_provider",
+        "multimodality",
+        "observability"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E006",
+      "tier": "package_metadata",
+      "kind": "dependency",
+      "component_id": "component-2",
+      "path": "ai-service/requirements.txt",
+      "start_line": 187,
+      "end_line": 227,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/requirements.txt#L187-L227",
+      "excerpt": "pytz==2025.2\npywin32==311\nPyYAML==6.0.3\nrapidocr==3.4.2\nrealtime==2.24.0\nreferencing==0.37.0\nregex==2025.11.3\nrequests==2.32.5\nrequests-oauthlib==2.0.0\nrequests-toolbelt==1.0.0\nrich==14.2.0\nrpds-py==0.28.0\nrsa==4.9.1\nrtree==1.4.1\nsafetensors==0.6.2\nscikit-image==0.25.2\nscikit-learn==1.7.2\nscipy==1.16.3\nsemchunk==2.2.2\nsentence-transformers==5.1.2\nsetuptools==80.9.0\nshapely==2.1.2\nshellingham==1.5.4\nsix==1.17.0\nsmart_open==7.4.1\nsniffio==1.3.1\nsoundfile==0.13.1\nsoupsieve==2.8\nsoxr==1.0.0\nSQLAlchemy==2.0.44\nstandard-aifc==3.13.0\nstandard-chunk==3.13.0\nstandard-sunau==3.13.0\nstorage3==2.24.0\nStrEnum==0.4.15\nsupabase==2.24.0\nsupabase-auth==2.24.0\nsupabase-functions==2.24.0\nsympy==1.14.0\ntabulate==0.9.0\ntenacity==9.1.2",
+      "content_hash": "sha256:7d456a426ebb9e681b500ae4d74c4712ac49f26edbbc5788581a521dd12c7732",
+      "signals": [
+        "adaptivity",
+        "multimodality"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E007",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-2",
+      "path": "ai-service/Coletor.py",
+      "start_line": 1,
+      "end_line": 13,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/Coletor.py#L1-L13",
+      "excerpt": "from moviepy.audio.io.AudioFileClip import AudioFileClip\nfrom moviepy.video.io.VideoFileClip import VideoFileClip\nfrom docling.document_converter import DocumentConverter, PdfFormatOption, AudioFormatOption\nfrom docling.datamodel.base_models import InputFormat\nfrom docling.datamodel.pipeline_options import OcrOptions, AsrPipelineOptions\nfrom docling.datamodel import asr_model_specs\nfrom langchain_huggingface import HuggingFaceEmbeddings\n\nembedding_model = HuggingFaceEmbeddings(\n    model_name=\"sentence-transformers/all-MiniLM-L6-v2\",\n)\n\nocr_opts = OcrOptions(",
+      "content_hash": "sha256:821ddfc86b7c01a2166d0c18ef9858b116c7c07d44d397066dd5ad384d7fb89a",
+      "signals": [
+        "knowledge_rag",
+        "multimodality"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E008",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-2",
+      "path": "ai-service/Coletor.py",
+      "start_line": 55,
+      "end_line": 67,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/ai-service/Coletor.py#L55-L67",
+      "excerpt": "            return False\n        \n    elif file_path.lower().endswith(\".mp4\"):\n        try:\n            clip = VideoFileClip(file_path)\n        except FileExistsError:\n            return False\n        \n    if clip is not None:\n        return True\n\ndef gerar_embeddings(chunk):\n    return embedding_model.embed_query(chunk)",
+      "content_hash": "sha256:edf28e18cfb90a39fb6196a3282030a776febad479c1adace10563e2eb6fed12",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E009",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/0001_initvector/migration.sql",
+      "start_line": 1,
+      "end_line": 1,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/0001_initvector/migration.sql#L1-L1",
+      "excerpt": "CREATE EXTENSION IF NOT EXISTS \"vector\";",
+      "content_hash": "sha256:2b9e3652011d9d06e8a5e3c5c3664f0688a262c0a4e3a58a1dacca8dcc454b56",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E010",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251105220559_refactor_discipline_to_subject/migration.sql",
+      "start_line": 1,
+      "end_line": 16,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251105220559_refactor_discipline_to_subject/migration.sql#L1-L16",
+      "excerpt": "/*\n  Warnings:\n\n  - You are about to drop the column `discipline_id` on the `Topic` table. All the data in the column will be lost.\n  - You are about to drop the `Discipline` table. If the table is not empty, all the data it contains will be lost.\n  - Added the required column `subject_id` to the `Topic` table without a default value. This is not possible if the table is not empty.\n\n*/\n-- DropForeignKey\nALTER TABLE \"public\".\"Discipline\" DROP CONSTRAINT \"Discipline_userId_fkey\";\n\n-- DropForeignKey\nALTER TABLE \"public\".\"Topic\" DROP CONSTRAINT \"Topic_discipline_id_fkey\";\n\n-- AlterTable\nALTER TABLE \"Topic\" DROP COLUMN \"discipline_id\",",
+      "content_hash": "sha256:c83d67b88a7715c35dc07515208028b812beeebf78d872bc65fe4e5bfbe2ee91",
+      "signals": [
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E011",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251118215157_remove_studyplan_columns/migration.sql",
+      "start_line": 1,
+      "end_line": 12,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251118215157_remove_studyplan_columns/migration.sql#L1-L12",
+      "excerpt": "/*\n  Warnings:\n\n  - You are about to drop the column `complementary_materials` on the `StudyPlan` table. All the data in the column will be lost.\n  - You are about to drop the column `justifications` on the `StudyPlan` table. All the data in the column will be lost.\n  - You are about to drop the column `roadmap` on the `StudyPlan` table. All the data in the column will be lost.\n\n*/\n-- AlterTable\nALTER TABLE \"StudyPlan\" DROP COLUMN \"complementary_materials\",\nDROP COLUMN \"justifications\",\nDROP COLUMN \"roadmap\";",
+      "content_hash": "sha256:4e5ee9174b2939a21d075f670cbfa4c185e5a16cd0ea8a60c45f01f1ef079d34",
+      "signals": [
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E012",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251119213443_change_checklist_name_to_checklist_item/migration.sql",
+      "start_line": 1,
+      "end_line": 16,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251119213443_change_checklist_name_to_checklist_item/migration.sql#L1-L16",
+      "excerpt": "/*\n  Warnings:\n\n  - You are about to drop the `StudyPlanChecklist` table. If the table is not empty, all the data it contains will be lost.\n\n*/\n-- DropForeignKey\nALTER TABLE \"public\".\"StudyPlanChecklist\" DROP CONSTRAINT \"StudyPlanChecklist_plan_id_fkey\";\n\n-- DropTable\nDROP TABLE \"public\".\"StudyPlanChecklist\";\n\n-- CreateTable\nCREATE TABLE \"StudyPlanChecklistItem\" (\n    \"id\" SERIAL NOT NULL,\n    \"plan_id\" INTEGER NOT NULL,",
+      "content_hash": "sha256:8aed8a16d58a57bc63863ccbda58144f4e282f775caae54ec40fe68a4b7941b9",
+      "signals": [
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E013",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251127144135_add_bucket_path_to_material/migration.sql",
+      "start_line": 1,
+      "end_line": 12,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251127144135_add_bucket_path_to_material/migration.sql#L1-L12",
+      "excerpt": "/*\n  Warnings:\n\n  - You are about to drop the column `file_path` on the `Material` table. All the data in the column will be lost.\n  - Added the required column `bucket_path` to the `Material` table without a default value. This is not possible if the table is not empty.\n  - Added the required column `public_url` to the `Material` table without a default value. This is not possible if the table is not empty.\n\n*/\n-- AlterTable\nALTER TABLE \"Material\" DROP COLUMN \"file_path\",\nADD COLUMN     \"bucket_path\" TEXT NOT NULL,\nADD COLUMN     \"public_url\" TEXT NOT NULL;",
+      "content_hash": "sha256:4e261e0c9a9182e0c375cac9baf28a755bd9026b7a0a581a53f52333a2502c1f",
+      "signals": [
+        "prompt"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E014",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251130212726_add_chunking_tables/migration.sql",
+      "start_line": 1,
+      "end_line": 14,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251130212726_add_chunking_tables/migration.sql#L1-L14",
+      "excerpt": "-- CreateSchema\nCREATE SCHEMA IF NOT EXISTS \"embeddings\";\n\n-- CreateTable\nCREATE TABLE \"embeddings\".\"MaterialChunk\" (\n    \"id\" SERIAL NOT NULL,\n    \"transcript_id\" INTEGER NOT NULL,\n    \"index\" INTEGER NOT NULL,\n    \"text\" TEXT NOT NULL,\n\n    CONSTRAINT \"MaterialChunk_pkey\" PRIMARY KEY (\"id\")\n);\n\n-- CreateTable",
+      "content_hash": "sha256:140c8abefa2a53977b145a9f0d985b49c12629f2ad423c2466cd69fb21baf7e9",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E015",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/migrations/20251130212726_add_chunking_tables/migration.sql",
+      "start_line": 15,
+      "end_line": 30,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/migrations/20251130212726_add_chunking_tables/migration.sql#L15-L30",
+      "excerpt": "CREATE TABLE \"embeddings\".\"MaterialEmbedding\" (\n    \"id\" SERIAL NOT NULL,\n    \"chunk_id\" INTEGER NOT NULL,\n    \"embedding\" vector(384) NOT NULL,\n\n    CONSTRAINT \"MaterialEmbedding_pkey\" PRIMARY KEY (\"id\")\n);\n\n-- CreateIndex\nCREATE UNIQUE INDEX \"MaterialEmbedding_chunk_id_key\" ON \"embeddings\".\"MaterialEmbedding\"(\"chunk_id\");\n\n-- AddForeignKey\nALTER TABLE \"embeddings\".\"MaterialChunk\" ADD CONSTRAINT \"MaterialChunk_transcript_id_fkey\" FOREIGN KEY (\"transcript_id\") REFERENCES \"public\".\"Transcript\"(\"id\") ON DELETE RESTRICT ON UPDATE CASCADE;\n\n-- AddForeignKey\nALTER TABLE \"embeddings\".\"MaterialEmbedding\" ADD CONSTRAINT \"MaterialEmbedding_chunk_id_fkey\" FOREIGN KEY (\"chunk_id\") REFERENCES \"embeddings\".\"MaterialChunk\"(\"id\") ON DELETE RESTRICT ON UPDATE CASCADE;",
+      "content_hash": "sha256:cb22f81354e83b95eb429282c7f42f49192a36861639b538a136e232533bb980",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E016",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/schema.prisma",
+      "start_line": 1,
+      "end_line": 21,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/schema.prisma#L1-L21",
+      "excerpt": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n  schemas = [\"public\", \"embeddings\"]\n}\n\nmodel User {\n  id                   Int          @id @default(autoincrement())\n  name                 String\n  email                String       @unique\n  password             String\n  logged_in            Boolean      @default(false)\n  user_token           String       @default(\"\")\n  token_expiration     DateTime     @default(now())\n  profile_picture_path String       @default(\"src/uploads/676-6764065_default-profile-picture-transparent-hd-png-download.png\")\n  subjects          Subject[]",
+      "content_hash": "sha256:8c2213def9c3d7a576a8f6c917c740cb1f72103dd16c462e1625299c4e12ef2f",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E017",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/prisma/schema.prisma",
+      "start_line": 192,
+      "end_line": 216,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/prisma/schema.prisma#L192-L216",
+      "excerpt": "  completed Boolean @default(false)\n\n  study_plan StudyPlan @relation(fields: [plan_id], references: [id], onDelete: Cascade)\n\n  @@schema(\"public\")\n}\n\nmodel MaterialChunk {\n  id          Int     @id @default(autoincrement())\n  transcript_id Int\n  index       Int\n  text        String\n  embedding   MaterialEmbedding?\n\n  transcript Transcript @relation(fields: [transcript_id], references: [id], onDelete: Cascade)\n\n  @@schema(\"embeddings\")\n}\n\nmodel MaterialEmbedding {\n  id       Int     @id @default(autoincrement())\n  chunk_id Int     @unique\n  embedding Unsupported(\"vector(384)\")\n\n  chunk MaterialChunk @relation(fields: [chunk_id], references: [id], onDelete: Cascade)",
+      "content_hash": "sha256:43ee8a4d801074a4d80de8bdfb261170b096772de0ba728df56c0113de062501",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E018",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/config/pgvector.ts",
+      "start_line": 1,
+      "end_line": 14,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/config/pgvector.ts#L1-L14",
+      "excerpt": "import pg from \"pg\";\nimport { registerType } from \"pgvector/pg\"; // API correta e atual\n\nconst pool = new pg.Pool({\n  connectionString: process.env.DATABASE_URL,\n  // Para Supabase local:\n  // ssl: { rejectUnauthorized: false }\n});\n\n// Registrar o type vector para o PostgreSQL client\npool.on(\"connect\", (client) => {\n  registerType(client);\n});\n",
+      "content_hash": "sha256:60ac527b58f23879a4db75ffa959835af55f8b6c63426b4127c5edc1a643d476",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E019",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/controllers/chunks.controller.ts",
+      "start_line": 6,
+      "end_line": 30,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/controllers/chunks.controller.ts#L6-L30",
+      "excerpt": "export const processChunksAndEmbeddings = async (\n    req: Request,\n    res: Response,\n    next: NextFunction\n) => {\n    try {\n        const topicId = Number(req.body.topicId);\n        if (!topicId) throw new Error(\"topicId é obrigatório\");\n\n        const result = await chunkService.processTranscripts(topicId);\n\n        res.status(200).json({\n            message: \"Chunks e embeddings gerados com sucesso\",\n            data: result\n        });\n    } catch (error) {\n        next(error);\n    }\n};\n\n\nexport const getRelevantChunks = async (\n    req: Request,\n    res: Response,\n    next: NextFunction",
+      "content_hash": "sha256:816d4e6f62c0e6f71506639070b686c03c5f606ed802bb7ec4d369a9234e519b",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E020",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/controllers/chunks.controller.ts",
+      "start_line": 39,
+      "end_line": 61,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/controllers/chunks.controller.ts#L39-L61",
+      "excerpt": "        let prevMessages = await studentService.loadMessages(topicId)\n        prevMessages.slice(0, 6)\n        const formattedMessages= prevMessages.map((message) => {\n            let role\n            if(message.userId) { role = \"user\" }\n            else { role = \"system\" }\n            return {\n                \"message\": message.content,\n                role\n            }\n        })\n        studentService.saveMessage(message, userId, topicId)\n        const result = await axios.post(\"http://127.0.0.1:5000/chat\", {\n            message,\n            context,\n            formattedMessages\n        })\n        studentService.saveMessage(result.data.resposta, null, topicId)\n        res.status(200).json(result.data);\n    } catch (error) {\n        next(error);\n    }\n};",
+      "content_hash": "sha256:8bea18914fd5e3ec635a84b10007c2f82febc2027301373dd3d835516317e0e7",
+      "signals": [
+        "llm_call"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E021",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/controllers/student.controller.ts",
+      "start_line": 101,
+      "end_line": 125,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/controllers/student.controller.ts#L101-L125",
+      "excerpt": "        res.status(201).json(subjects)\n    } catch (error) {\n        next(error)\n    }\n}\n\nexport const getAISummaryAndReminders = async (req: Request, res: Response, next: NextFunction) => {\n    try {\n        const userId = Number(req.auth?.id)\n        const topicId = Number(req.body.topicId)\n        const transcripts = await studentService.getTranscripts([topicId])\n        console.log(transcripts[0])\n        const aiResponse = await axios.post(\"http://127.0.0.1:5000/generate\", transcripts[0])\n        // res.status(200).json(aiResponse)\n\n        const result = await studentService.processSummaryRemindersJSON(userId, topicId, aiResponse.data)\n        res.status(200).json(result)\n    } catch (error) {\n        next(error)\n    }\n}\n\nexport const createSummary = async (req: Request, res: Response, next: NextFunction) => {\n    try {\n        const data = req.body.aiResponse.resumo",
+      "content_hash": "sha256:9dfba2ac04e91d0032019fceec3b8d283499711f73a9e367e998c3367476764e",
+      "signals": [
+        "llm_call"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E022",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/controllers/student.controller.ts",
+      "start_line": 320,
+      "end_line": 344,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/controllers/student.controller.ts#L320-L344",
+      "excerpt": "        const subjectId = Number(req.query.subjectId)\n        // console.log(subjectId)\n        const topics = await studentService.getSubjectTopics(subjectId)\n        res.status(200).json(topics)\n    } catch (error) {\n        next(error)\n    }\n}\n\nexport const chat = async (req: Request, res: Response, next: NextFunction) => {\n    try {\n        const message = req.body.message\n        const response = axios.post(\"http://127.0.0.1:5000/chat\", message)\n        res.status(200).json(response)\n    } catch (error) {\n        next(error)\n    }\n}\n\nexport const loadMessages = async (req: Request, res: Response, next: NextFunction) => {\n    try {\n        const topicId = Number(req.query.topicId)\n        const messages = await studentService.loadMessages(topicId)\n        res.status(200).json(messages)\n    } catch (error) {",
+      "content_hash": "sha256:17904d6d53506d2971289f255a49a79312ef271e0ecddcaaa128b3adeaaf4b7e",
+      "signals": [
+        "llm_call"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E023",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/services/chunking.service.ts",
+      "start_line": 1,
+      "end_line": 15,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/services/chunking.service.ts#L1-L15",
+      "excerpt": "import axios from \"axios\";\nimport { prisma } from \"../database/index.js\";\nimport { pool } from \"../config/pgvector.js\";\nimport { registerType, toSql } from \"pgvector/pg\";\n\nexport class ChunkService {\n\n    // ---------- (A) Fazer embedding da query usando Flask ----------\n    async embedQuery(query: string): Promise<number[]> {\n        const resp = await axios.post(\"http://127.0.0.1:5000/embed\", {\n            text: query\n        });\n\n        return resp.data.results; // array de floats\n    }",
+      "content_hash": "sha256:353c90e132a485f322682ec1605422c4ec4388e576331ed92cb4f6ed130095e0",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E024",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-3",
+      "path": "backend/src/services/chunking.service.ts",
+      "start_line": 19,
+      "end_line": 43,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/src/services/chunking.service.ts#L19-L43",
+      "excerpt": "        const vector = await this.embedQuery(query);\n\n        const client = await pool.connect();\n        try {\n            registerType(client);\n\n            const result = await client.query(\n            `\n            SELECT \n                e.chunk_id,\n                mc.text,\n                mc.index AS chunk_index,\n                (e.embedding <-> $1) AS distance\n            FROM embeddings.\"MaterialEmbedding\" e\n            JOIN embeddings.\"MaterialChunk\" mc \n                ON mc.id = e.chunk_id\n            JOIN public.\"Transcript\" t\n                ON t.id = mc.transcript_id\n            WHERE t.\"topicId\" = $2\n            ORDER BY e.embedding <-> $1\n            LIMIT $3;\n            `,\n            [toSql(vector), topicId, k]\n        );\n",
+      "content_hash": "sha256:f565cb5800257774b74d316d8235cf72ff100e238ca61007497720d637b2911f",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E025",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/reminders/page.tsx",
+      "start_line": 298,
+      "end_line": 322,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/reminders/page.tsx#L298-L322",
+      "excerpt": "        </div>\n      </div>\n\n      {/* Modal de criar lembrete */}\n      {showCreateModal && (\n        <div className=\"fixed inset-0 flex items-center justify-center z-50\">\n          <div className=\"bg-white rounded-2xl w-96 shadow-lg\">\n            <div className=\"bg-[#098842] rounded-t-xl p-6\">\n              <div className=\"flex justify-between items-center\">\n                <div className=\"w-6 h-6\"></div>\n                <h2 className=\"text-xl font-semibold text-white text-center flex-1\">Criar Lembrete</h2>\n                <button onClick={() => setShowCreateModal(false)} className=\"text-white hover:text-gray-200 cursor-pointer\">\n                  <Image src=\"/imagens/X-branco.svg\" width={16} height={16} alt=\"Fechar\" />\n                </button>\n              </div>\n            </div>\n\n            <div className=\"p-6 bg-white\">\n              <div className=\"space-y-4 text-[#686464]\">\n                <div>\n                  <label className=\"block text-sm font-medium mb-2\">Título (obrigatório)</label>\n                  <input type=\"text\" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} className=\"w-full p-3 border border-gray-300 rounded-lg\" placeholder=\"Digite o título\" />\n                </div>\n\n                <div>",
+      "content_hash": "sha256:15b1a221983569824dc29deff1dfe0723530c6138f1136ee6dbde620a81fe38d",
+      "signals": [
+        "counter_mock_fallback",
+        "multimodality"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E026",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/topicos/[id]/page.tsx",
+      "start_line": 596,
+      "end_line": 620,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/topicos/[id]/page.tsx#L596-L620",
+      "excerpt": "                  <div className=\"text-[0.7rem] opacity-80 mt-1 text-right\">{mensagem.tempo}</div>\n                </div>\n              ))}\n            </div>\n\n            <div className=\"flex items-center h-12 border-2 border-[#098842] bg-white rounded-xl px-4 gap-2 box-border drop-shadow-md\">\n              <button \n                className=\"w-6 h-6 cursor-pointer\" \n                aria-label=\"Enviar mensagem\"\n                onClick={handleEnviarMensagem}\n                disabled={!mensagem.trim() || chatProcessando}\n              >\n                <Image src=\"/imagens/send.svg\" width={24} height={24} alt=\"Enviar\"/>\n              </button>\n              <input\n                type=\"text\"\n                value={mensagem}\n                onChange={handleInputChange}\n                onKeyPress={handleKeyPress}\n                placeholder={chatProcessando ? \"IA está respondendo...\" : \"Faça uma pergunta\"}\n                className=\"font-montserrat font-normal text-[#494949] p-2 flex-1 bg-transparent border-none outline-none box-border placeholder:text-[#989898] placeholder:italic\"\n                aria-label=\"Digite sua pergunta\"\n                disabled={chatProcessando}\n              />\n            </div>",
+      "content_hash": "sha256:da981d5c316a896d752e2e122a49196ea32998405e85ea16de673198746cef64",
+      "signals": [
+        "counter_mock_fallback",
+        "multimodality"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E027",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/cadastro/page.tsx",
+      "start_line": 114,
+      "end_line": 138,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/cadastro/page.tsx#L114-L138",
+      "excerpt": "    <Background>\n      <main className=\"w-full max-w-md block flex-col justify-center items-center\">\n        <div className=\"mb-8 w-full\">\n          <h2 className=\"text-[#494949] text-4xl font-bold text-center mb-16\">\n            Cadastro\n          </h2>\n          \n          <form onSubmit={handleSubmit}>\n            <div className=\"mb-6\">\n              <input \n                type=\"text\" \n                name=\"nome\"\n                placeholder=\"Nome completo\"\n                value={formaCerta.nome}\n                onChange={handleChange}\n                className={`text-[#494949] w-full border-2 rounded-lg px-4 py-3 focus:outline-none ${\n                  formaErrada.nome ? 'border-red-500' : 'border-[#494949] focus:border-[#494949]'\n                }`}\n              />\n              {formaErrada.nome && (\n                <p className=\"text-red-500 text-sm mt-1\">{formaErrada.nome}</p>\n              )}\n            </div>\n            \n            <div className=\"mb-6\">",
+      "content_hash": "sha256:6371bf425134f28903fa047c0229059aca9b961c8ee2937b99d7e743f19ad575",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E028",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/cadastro/page.tsx",
+      "start_line": 146,
+      "end_line": 170,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/cadastro/page.tsx#L146-L170",
+      "excerpt": "                  formaErrada.email ? 'border-red-500' : 'border-[#494949] focus:border-[#494949]'\n                }`}\n              />  \n              {formaErrada.email && (\n                <p className=\"text-red-500 text-sm mt-1 \">{formaErrada.email}</p>\n              )}\n            </div>\n            \n            <div className=\"mb-6\">\n              <input \n                type=\"password\" \n                name=\"senha\"\n                placeholder=\"Senha\" \n                value={formaCerta.senha}\n                onChange={handleChange}\n                className={`text-[#494949] w-full border-2 rounded-lg px-4 py-3 focus:outline-none ${\n                  formaErrada.senha ? 'border-red-500' : 'border-[#494949] focus:border-[#494949]'\n                }`}\n              /> \n              {formaErrada.senha && (\n                <p className=\"text-red-500 text-sm mt-1\">{formaErrada.senha}</p>\n              )}\n            </div>\n          \n            {/* Configs do botão de Cadastrar */}",
+      "content_hash": "sha256:2173fc654a128fecf5e9dfdfe7bcf1084ff632f4f099943c4b5ab0c09c9962d2",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E029",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-4",
+      "path": "frontend/app/grupos/[disciplina]/StudyPlanModal.tsx",
+      "start_line": 427,
+      "end_line": 451,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/grupos/[disciplina]/StudyPlanModal.tsx#L427-L451",
+      "excerpt": "                                    <h2>Adicionar Item</h2>\n                                </button>\n\n                                {(studyplan?.study_plans_checklist || []).map(task => (\n                                    <div \n                                        key={task.id} \n                                        className={`flex flex-row ${task.completed ? 'bg-[#E3E3E3] line-through decoration-[#686464]' : ''} ${hoveredTaskId === task.id && !task.completed ? 'bg-gray-50' : ''}`}\n                                        onMouseEnter={() => setHoveredTaskId(task.id)}\n                                        onMouseLeave={() => setHoveredTaskId(null)}\n                                    >\n                                        <button \n                                            className=\"m-4 cursor-pointer flex-none\"\n                                            onClick={() => toggleTaskCompletion(task.id)}\n                                        >\n                                            <Image \n                                                src={task.completed ? '/imagens/check_box_marcada.svg' : '/imagens/check_box.svg'} \n                                                width={18} \n                                                height={18} \n                                                alt=\"checkbox\"\n                                            />\n                                        </button>\n                                        \n                                        <div className=\"flex flex-col max-h-[65%] justify-center m-1.5 flex-1\">\n                                            <h3 className=\"text-[#686464] font-semibold text-sm\">{task.title}</h3>\n                                            <p className=\"text-[#686464] text-xs\">{task.description}</p>",
+      "content_hash": "sha256:2442de8d7b07a8aaa15658a3bf3d78b4b28f12c8ce0f7d1f80ca6fcf36950e00",
+      "signals": [
+        "llm_call",
+        "multimodality"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E030",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/grupos/[disciplina]/StudyPlanModal.tsx",
+      "start_line": 579,
+      "end_line": 603,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/grupos/[disciplina]/StudyPlanModal.tsx#L579-L603",
+      "excerpt": "                                </div>\n                                \n                                <div className=\"grow p-6 space-y-4\">\n                                    <div>\n                                        <label className=\"block font-medium text-[#494949] text-base mb-2\">\n                                            Título *\n                                        </label>\n                                        <input\n                                            type=\"text\"\n                                            value={newTaskTitle}\n                                            onChange={(e) => setNewTaskTitle(e.target.value)}\n                                            className=\"text-[#494949] w-full px-3 py-2 rounded-md focus:outline-none border-2 border-[#818181] focus:border-[#494949] hover:border-gray-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed\"\n                                            placeholder=\"Digite o título da tarefa\"\n                                            autoFocus\n                                            disabled={savingTask}\n                                        />\n                                    </div>\n                                    \n                                    <div>\n                                        <label className=\"block font-medium text-[#494949] text-base mb-2\">\n                                            Descrição\n                                        </label>\n                                        <textarea\n                                            value={newTaskDescription}\n                                            onChange={(e) => setNewTaskDescription(e.target.value)}",
+      "content_hash": "sha256:b491361d2021b105d364462d994b566dc7da683063d19a0e52b1e0827f87546c",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E031",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/grupos/[disciplina]/page.tsx",
+      "start_line": 234,
+      "end_line": 258,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/grupos/[disciplina]/page.tsx#L234-L258",
+      "excerpt": "        const prevIds = prevPlanIdsRef.current ?? new Set<number>();\n        const newPlans = fetched.filter(p => !prevIds.has(p.id));\n\n        // atualiza o estado local com os planos fetched\n        setStudyPlans(fetched);\n\n        let planToOpen: StudyPlan | undefined;\n\n        if (newPlans.length > 0) {\n          // se houver planos novos identificados por id, pegue o mais recente entre eles\n          planToOpen = newPlans.sort((a,b) => b.created_at.getTime() - a.created_at.getTime())[0];\n        } else {\n          // fallback: tenta achar o plano mais recente comparando created_at com o maior que tínhamos antes\n          const prevMax = Array.from(prevIds).length === 0 ? null : Math.max(...Array.from(prevIds));\n          // se não identificamos pelo id, abrimos simplesmente o mais recente (por created_at)\n          if (fetched.length > 0) {\n            planToOpen = fetched.sort((a,b) => b.created_at.getTime() - a.created_at.getTime())[0];\n          }\n        }\n\n        if (planToOpen) {\n          setSelectedPlanId(planToOpen.id);\n          setIsViewPlanModalOpen(true);\n        }\n",
+      "content_hash": "sha256:564d4a5739cadab1ad0cc64b3bdd3639de07b3a6bb77075cbf8c93d241a6c522",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E032",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-4",
+      "path": "frontend/app/grupos/[disciplina]/page.tsx",
+      "start_line": 408,
+      "end_line": 432,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/grupos/[disciplina]/page.tsx#L408-L432",
+      "excerpt": "      setPipelineStep(3);\n      setPipelineMessage(\"Analisando e organizando informações...\");\n      \n      const embedResponse = await fetch(\"http://localhost:8080/students/llm/embed\", {\n        method: \"POST\",\n        headers: {\n          \"Content-Type\": \"application/json\",\n          Authorization: `Bearer ${token}`\n        },\n        body: JSON.stringify({ topicId: topicIdNum })\n      });\n\n      if (!embedResponse.ok) throw new Error(\"Erro na geração de embeddings\");\n\n      // Etapa 3: Gerar resumo\n      setPipelineStep(4);\n      setPipelineMessage(\"Gerando resumos com IA...\");\n      \n      const generateResponse = await fetch(\"http://localhost:8080/students/llm/generate\", {\n        method: \"POST\",\n        headers: {\n          \"Content-Type\": \"application/json\",\n          Authorization: `Bearer ${token}`\n        },\n        body: JSON.stringify({ topicId: topicIdNum })",
+      "content_hash": "sha256:cdf347a42533650b58470822f9957a6637b213df593771ea8736d15f63f0fce7",
+      "signals": [
+        "knowledge_rag",
+        "llm_call"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E033",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/homepage/page.tsx",
+      "start_line": 239,
+      "end_line": 263,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/homepage/page.tsx#L239-L263",
+      "excerpt": "                    />\n                  </button>\n                </div>\n              </div>\n\n              <div className=\"p-6\">\n                <div className=\"mb-6\">\n                  <input\n                    type=\"text\"\n                    value={novaDisciplina}\n                    onChange={(e) => setNovaDisciplina(e.target.value)}\n                    className=\"w-full p-3 border border-gray-300 rounded-lg text-black focus:outline-none focus:ring-2 focus:ring-[#098842] focus:border-transparent\"\n                    placeholder=\"Digite o nome da disciplina\"\n                    onKeyDown={(e) => {\n                      if (e.key === 'Enter' && novaDisciplina.trim()) {\n                        createSubject();\n                      }\n                    }}\n                  />\n                </div>\n\n                <button\n                  onClick={createSubject}\n                  className=\"w-full py-3 bg-[#098842] text-white rounded-lg hover:bg-[#098842]/90 font-medium\"\n                  disabled={!novaDisciplina.trim()}",
+      "content_hash": "sha256:ea19f7cc2b4e03bd0028fe25ae2814cb65deb4120ae574e46e98544244079ceb",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E034",
+      "tier": "runtime_code",
+      "kind": "counterevidence",
+      "component_id": "component-4",
+      "path": "frontend/app/page.tsx",
+      "start_line": 65,
+      "end_line": 89,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/page.tsx#L65-L89",
+      "excerpt": "          </h2>\n          \n          <form onSubmit={handleSubmit}>\n            {erro && (\n              <div className=\"bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6 text-sm\">\n                {erro}\n              </div>\n            )}\n            \n            <input \n              type=\"email\" \n              name=\"email\"\n              placeholder=\"E-mail\" \n              value={credenciais.email}\n              onChange={handleChange}\n              className=\"text-[#494949] w-full border-2 border-[#818181] rounded-lg px-4 py-3 mb-6 focus:outline-none focus:border-[#494949]\"\n              required\n            />\n            \n            <input \n              type=\"password\" \n              name=\"senha\"\n              placeholder=\"Senha\" \n              value={credenciais.senha}\n              onChange={handleChange}",
+      "content_hash": "sha256:ee16c3067fa77557c09efeb1603c01119d9b6908b92907aaba421b1c2a2258ca",
+      "signals": [
+        "counter_mock_fallback"
+      ],
+      "polarity": "counter",
+      "redacted": false
+    },
+    {
+      "id": "E035",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-4",
+      "path": "frontend/app/components/navbar.tsx",
+      "start_line": 1,
+      "end_line": 14,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/components/navbar.tsx#L1-L14",
+      "excerpt": "import Link from \"next/link\";\nimport Image from \"next/image\";\n\nexport function Navbar() {\n    return(\n        <div className=\"flex justify-between bg-white px-6 py-4 text-[#494949] drop-shadow\">\n                <Link href=\"/homepage\" className=\"flex items-center gap-3\">\n                    <Image \n                        src=\"/imagens/chapeu.svg\"\n                        width={30}\n                        height={30}\n                        alt=\"Logo\"\n                    />\n                    <div className=\"flex items-baseline gap-0\">",
+      "content_hash": "sha256:cfbeb7cb290aeb50a3ae7b5d4542a5d78250c7082d0eb621d8dd16f828d17c31",
+      "signals": [
+        "multimodality"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E036",
+      "tier": "runtime_code",
+      "kind": "code_excerpt",
+      "component_id": "component-4",
+      "path": "frontend/app/components/userStatePages/modalConfirmarAcao.tsx",
+      "start_line": 1,
+      "end_line": 14,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/frontend/app/components/userStatePages/modalConfirmarAcao.tsx#L1-L14",
+      "excerpt": "'use client';\nimport Image from \"next/image\";\nimport { useEffect } from 'react';\n\ntype ModalConfirmacaoProps = {\n  isOpen: boolean;\n  titulo: string;\n  mensagem: string;\n  onConfirmar: () => void;\n  onCancelar: () => void;\n  loading?: boolean;\n}\n\nexport default function ModalConfirmacao({",
+      "content_hash": "sha256:fa44b3fe76cc5f4e1542f9538b374ca326363d1ae10ef9b44379ad28e530b7cf",
+      "signals": [
+        "multimodality"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E037",
+      "tier": "package_metadata",
+      "kind": "dependency",
+      "component_id": "component-3",
+      "path": "backend/package.json",
+      "start_line": 15,
+      "end_line": 39,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/backend/package.json#L15-L39",
+      "excerpt": "  \"dependencies\": {\n    \"@prisma/client\": \"^6.17.1\",\n    \"@supabase/supabase-js\": \"^2.81.1\",\n    \"axios\": \"^1.13.2\",\n    \"bcrypt\": \"^6.0.0\",\n    \"cors\": \"^2.8.5\",\n    \"dotenv\": \"^17.2.3\",\n    \"express\": \"^5.1.0\",\n    \"express-jwt\": \"^8.5.1\",\n    \"jsonwebtoken\": \"^9.0.2\",\n    \"multer\": \"^2.0.2\",\n    \"pg\": \"^8.16.3\",\n    \"pgvector\": \"^0.2.1\",\n    \"prisma\": \"^6.17.1\",\n    \"zod\": \"^4.1.12\"\n  },\n  \"devDependencies\": {\n    \"@types/cors\": \"^2.8.19\",\n    \"@types/express\": \"^5.0.4\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/multer\": \"^2.0.0\",\n    \"@types/node\": \"^24.9.1\",\n    \"@types/pg\": \"^8.15.6\",\n    \"tsx\": \"^4.20.6\",\n    \"typescript\": \"^5.9.3\"",
+      "content_hash": "sha256:6cd01d704d07427a0f31cb07386ac20cb5d082237167c6c23f066ea6a546b47e",
+      "signals": [
+        "knowledge_rag"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E038",
+      "tier": "readme",
+      "kind": "doc_excerpt",
+      "component_id": "component-1",
+      "path": "README.md",
+      "start_line": 1,
+      "end_line": 16,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/README.md#L1-L16",
+      "excerpt": "# EstudaAI\n\nEste projeto foi feito para a disciplina de Extensão 3, do curso de Ciência da Computação da Universidade Estadual do Ceará.\nO EstudaAI é um sistema de planejamento e gerenciamento de estudos pessoal. ele permite a geração de resumos, lembretes e planos de estudos com ajuda de um LLM.\n\n## 📋 Pré-requisitos\n\nAntes de começar, certifique-se de ter instalado:\n\n- **Node.js** (versão 18 ou superior)\n- **npm** (geralmente vem com Node.js)\n- **Python 3.13** (para o AI-Service)\n- **Git** (para clonar o repositório)\n\n## 🚀 Instalação e Configuração\n",
+      "content_hash": "sha256:e340f42374981eaa0b68c814c0c2c7246610d3103650317f99072cc83c982267",
+      "signals": [
+        "llm_call"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E039",
+      "tier": "readme",
+      "kind": "doc_excerpt",
+      "component_id": "component-1",
+      "path": "README.md",
+      "start_line": 180,
+      "end_line": 204,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/README.md#L180-L204",
+      "excerpt": "   - Verifique se o DATABASE_URL está correto\n\n### Verificando se os Serviços Estão Rodando\n\n- Frontend: Acesse http://localhost:3000\n- Backend: Acesse http://localhost:5000/health (ou endpoint similar)\n- AI-Service: Acesse http://localhost:8000/docs (se usar FastAPI) ou endpoint de health check\n\n## 📝 Notas Adicionais\n\n- Certifique-se de que todas as URLs e chaves de API estão corretamente configuradas\n- Para desenvolvimento, você pode precisar configurar CORS nos serviços backend\n- O AI-Service requer uma chave de API válida do Gemini (Google AI)\n\n## 🤝 Contribuindo\n\n1. Faça um fork do projeto\n2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)\n3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)\n4. Push para a branch (`git push origin feature/AmazingFeature`)\n5. Abra um Pull Request\n\n## 📄 Licença\n\nEste projeto está sob licença. Veja o arquivo LICENSE para mais detalhes.",
+      "content_hash": "sha256:6e751f0d64f4cbdbca0e19bcf05a5705ba3999d01342f4a6ccc2100496e7231a",
+      "signals": [
+        "llm_provider"
+      ],
+      "polarity": "supporting",
+      "redacted": false
+    },
+    {
+      "id": "E040",
+      "tier": "package_metadata",
+      "kind": "dependency",
+      "component_id": "component-1",
+      "path": "package.json",
+      "start_line": 1,
+      "end_line": 13,
+      "permalink": "https://github.com/gesad-lab/extensao3-2025_2-team_02-EstudaAI/blob/00ceb83a973d0d2a26ed708bd562cf12b3456b51/package.json#L1-L13",
+      "excerpt": "{\n  \"name\": \"estudaai-test\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Sistema de gerenciamento de estudos pessoal\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"frontend\": \"cd frontend && npm run dev\",\n    \"backend\": \"cd backend && npm run dev\",\n    \"ai-service\": \"cd ai-service && python modelo.py\",\n    \"start\": \"concurrently \\\"npm run frontend\\\" \\\"npm run backend\\\" \\\"npm run ai-service\\\"\"\n  },\n  \"repository\": {\n    \"type\": \"git\",",
+      "content_hash": "sha256:c78f5d70eefccc4cf059ed307a22502401b6c826132b83a55c3001bb56f76714",
+      "signals": [],
+      "polarity": "supporting",
+      "redacted": false
+    }
+  ],
+  "extractor": {
+    "name": "evidence-extractor-reference-v1",
+    "version": "1.0",
+    "source": "builtin",
+    "hash": "sha256:662423d765b8d261acb70a66402eb45dfd8651ad0382ee07836e216a82236496"
+  },
+  "coverage": {
+    "files_inventoried": 73,
+    "files_selected": 26,
+    "estimated_tokens": 16817,
+    "excluded_categories": [
+      "binary_or_document_assets",
+      "generated_or_vendor",
+      "lockfiles",
+      "unsupported_file_types"
+    ],
+    "missing_areas": [
+      "tool_use",
+      "governance"
+    ]
+  }
+}
