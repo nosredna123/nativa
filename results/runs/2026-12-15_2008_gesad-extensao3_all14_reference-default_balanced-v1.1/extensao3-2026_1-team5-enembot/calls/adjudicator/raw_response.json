@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797377240-91b3d8df3147edeb38e0",
+  "created": 1797377245,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"extensao3-2026_1-team5-enembot\",\n  \"commit_sha\": \"073df639f573fc01ba05d5d449908564436eecde\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"reason\": \"gate_conflict\",\n      \"judge_a_strength\": 0,\n      \"judge_b_strength\": 2,\n      \"expanded_evidence_ids\": [\"E029\", \"E032\", \"E048\"]\n    },\n    {\n      \"question_id\": \"KNOW-02\",\n      \"reason\": \"strength_gap\",\n      \"judge_a_strength\": 2,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E001\", \"E008\", \"E009\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"GATE-07\",\n      \"status\": \"absent\",\n      \"strength\": 0,\n      \"evidence_ids\": [\"E013\", \"E014\", \"E029\", \"E032\", \"E048\"],\n      \"counterevidence_ids\": [\"E010\", \"E012\", \"E015\", \"E016\", \"E018\"],\n      \"confidence\": 0.9,\n      \"rationale\": \"Removing the LLM leaves question retrieval, essay storage, and chat CRUD, but not the core guided tutoring workflow. Both question and essay conversation endpoints depend directly on generated responses, and the frontend uses those endpoints. The surviving deterministic operations support the tutoring experience rather than preserve its core workflow.\"\n    },\n    {\n      \"question_id\": \"KNOW-02\",\n      \"status\": \"present\",\n      \"strength\": 2,\n      \"evidence_ids\": [\"E001\", \"E002\", \"E003\", \"E004\", \"E005\", \"E008\", \"E010\"],\n      \"counterevidence_ids\": [],\n      \"confidence\": 0.86,\n      \"rationale\": \"Runtime request handling fetches the selected question from the database and prepares question context and conversation history for generation; the LLM service incorporates context into its prompt. This is runtime use of retrieved records, not merely offline examples. Retrieval by ID qualifies without semantic search or a vector index, so disabled Supabase vector storage in E024 does not establish absence. Some connecting lines are omitted from the excerpts, limiting confidence.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIczqy3_wP35nDCvlazk5GpJdzZrbaZEAbry0yWO_SAkaf8MFS1zyHwHGMYr9c28RK-73BtDVOeOX2yEoZbX1jF2A-H4G3uSlepMuS39YGlJgR6dGXOTE-uph8-nKY1y0lV0wNt2SpTTD9ATaOde1aVu3vJsOnpf-xnsUqgLh5JGcEuzyPwW_ZLH-pLbVWNWFCVoRx18zxvxONaoa-JG8sHbH5D1Z6ujkVmwMVIiV2X32pTn4ULLSQ3_Nr2q0BOxNS6fjqwN6_A71q5lWuY3V2wO7Q3JZubKTWTk8VVc-dYHDLvN-w71Iq9xQRmvArtrecPeFJWlNzUCnHt5pPg0W1vjIfopfifDJEAcajXrajjrutAyZ9vrdlvK85heHModbppwSZ7T1a3bTaRsIWIRVKZq8Amvq7P4LFZ4KhzSmAQreV8Qp1iCZXdGWNdEpTjBwwhDDD_4D4L-VQ6Sijs9tYzKBsvSF4qr4KYpsScuJTtvrMBAZtsLwOcyoGE83qMSt4Y3qmYanibpEKH16Lna_jjigFIRwpbusG5drmAByxXe3n6A7nTkAydin0Ofb_3qhb5heox-mK5uY_u0BuSWtcu8L84h7HisNm2cZKR7bZwI29PEfr_npfDS_9H2NKcYJgVwp4BL_VU-6M2ufTyZX_gPCIUEPFybuJiWwMOZd1Odb4CuOkiqUgFScq12_Qlib_2BNobJoyvUIgvZqsYmB5l9o5U1dV1z0nIANVhaS1-YtNnLZGGu6Bn5-zu1LFClXEvsoxVMHG_qr8X1sBWvwNLbUIGKBisVXmY2EOEnF1eiWsC1z9HwlkJNLct98SU6WBczovJvJOvyAzoxWpHPuCFn9Y8kvHdv57yezK1RuVZ5cRc2HsGONre66htkdcLhqwINEG0B4KVpmVYGqktLy0erkbHvWMLiRUY-6UiHRPhZTQxL5I2_BwH7R30gaZRy6FU7LgPbZOyLLFaKFQrSU0Bm7Fzc44KqPrHveA9blq8xROvHRolI5thTBU65Kl5uKDjnOh6hWZLUQBUYtM_RY01Gy19_IILNMUvL7AkMZ8nCClIgK2btK08QxmqEU7pQRp4duCk0O5fdK9Fo5K7IEihBENUQKLg0KDUHlBpa_Yk_EG5_PJaGaZsV29Iyb1MFLBmPnvqao81wNYnNND8VU-EYs4pqBRHo41AZatiOpju65OQkp4BzlobpRyq4e-3C5wDwUhmOVnDOofrVypA-yRGg7oc5CVzUo8gPBQuJjGoTJdxGT5kN6j7geTRuu8e-Mp2NAHMC5hh_oCM4agZEMPKLJ2MkoITBYWKi7OYX8yZPOlEnrPds0b8e-R7TaLGQXnLN-WZgVkHRA0Z3EH4iLKuTlU5GCSNStxFqPsxM4tnWcLMim2YwUimxxJOmj4e_qhY96JNi59nN_eRWKfc6e35vU8iUzO_eOeQA-z-kYCNt75THBg-MXcKXcniuHeHhWC13ls0hKz72rtAi1GihdOtiT5482u7j9-PQz4acVIF5EaATltdU3QaDaXRF-dbHvLqTCYPLmOtxSr4FjBQmq9aalpeO58KLycTMOi_XljZZ8mFknEfeIFl4n3XHYfcPFnPUMDB4rYSj_8-6bHaNDLcQ_rtMsKD14wh9SkNIIespYyxP7PGpg5EnQSodR6krhrBoMXXJrQF8x439aJSB4d8wHQTRhBrZxwn09_TVNRHmpKczBcG8XtDi8RrGjtDRDN3nG__2HC6rcZkP81K4QqNu4A-Usef6QvA784XcMeJQmFLCJV3-rq7J5-wfp3U5GUu97h1PikmZ4S23rncyGaX6YGPUaBblmjaaP2HUqNZBggN5Mraa_pvN7qMW_tZF8Q6cjJCFGlp4mY3PeQfbY27gW-lcjRWkN6t6hpdrG3pahSaUCJ_5WVyOk8TQAWn0Ie-X9L0MrFPReyfifmjbNQcAnnO-Qz2gmeD_hE3krOM2GBytIJU3myY_RC6FY1LecGK-A8NwzPuQxzSMseMv8fCVHt8_SmJVc2v2EdIviMZCje0Up5EN79WXDIqws9bxVXVEAGvb_XMIpWeqqU0oPrU3WkJ9Ub7ItmbvYW8Euan9IKWNsL5hHUafJxVbmPfbUaTbwqLI70pzTfN3Nr4U5u4hqI5Bih14f5j-mhjMqsnkf3jbFl4TO2OHhBxAoyOYFcBowioJ80VV3ei8o1SvvAY_nzmQB97lHE7jbYcwndjoYbW-d1yrauYfwsRih3NOfv8m2iunTKueKOR_2hPdWz8UJIcrZDrpy4PPrMNFAotOLsxtOukqPsXSEPNMqh-9_oAHgMpSah80L0y4zRhhxPO5z5qMszf_PpHS4iP350UqDf-nf_EzBXbUsN-fXzlMF0Kf7Quf2G_Kl6xk068yiUnFBrDO2XjLywA8G2dNLzVbzU-dodMH49WRR0_zpLnnqBGiqVHVhHyVWhquSU6HoDCJEF_Gp-U1w0LHCOmTLmWN4aZN5EEIMtLyqNJok8EvEOTbzHwPigmrzWDgk4EM6_uNnk62Sv6G0U24XppLWQmui5XgtYrZtAKhAZ3F5NP1CqQrTk5b4aLVruibJa2ZTm14-vb2SA3xu4obu2SdVSGZwfjpJmF51lslsPzRqzu0uXFRShbOsYKvr9Nmc-On5Obf4icv1ouzoRF9zA_EknGztWP2Ja06yCIPzsIKj-RbdKyMWm6iBeyN8iEK-PitKjNdWsOqlCwJHp7Pyq71Dvzu0Sq8w1sSme0vCcMG-u70-E20y8xten6orabGxmZrRQcUd45saRexE3PfWc1C8lHV2ZxUU3P0IgVitfXCWfh92Z4BTI7nqK4kFtaGhhoaoH6M3uCbDPyOa1MhC4-ktDnQUvQsYsjT_g-h1pfEDL21SuLh7lMd8nkN8TFM9H1ymH6HSKe9ElBsew3Cm2oVKdwVX8evYg2N34B-RDc8ydsL_AAWr_NZOwlfNydpHVdZ6fY6sZ28XQFTC4RKu1oqsq3CHQtLDjVHPDRsTGOq8VGn7yBXEDlMXq9J2BKiNHLKak6bduwUVUsgX_1Bp542bUefjuV1NBBk7LL_Ysd04UHjR01ux3uisCiAeAshRZ1cvZ9NG4YmhI_6YB-TmtvjcLzGYA3uO96mMm6TPoGMc1bNwXJXUjqfMkeRJKEHutQOUK-qgc4p6uMcNlLBDloXlRvtj4GXDfXBVj82UkmzfTso0lFaS5xHaWGqWyei_nP3Wsdqe-IVZznc7KzJVwO6vHPdLwhhnE-8yUVNA4vThuJhepet7xS41U_ye9gxGVsI_MXk4pU2toUYflGkcjT9x7mPa2Z1FAxESlv5V4WfgIPLuf3XI_vQfFbpdnAaBrU1r3Cb6SgVYSy5b5VQ5XUf0-WG_xaW3G-715Cj4Y0uioAZvnbOzv1R3jA4gAvJV3bVmoTUeoklMMdW1GiwkEPO64F7DJ4DvDGKLI8keq5T_Lk8j9SZjZxEd7ey3Nn3CJgk3nhkHhQ_qtF_mxqqpRrNwSSIHCjEV30JBqPwDjLYRIMPSvv9GpbqEKtqY1jZGBTZpvEb7GGh95bNLYaqtv9gYKaNdPbI1AR-hNpFg4sjHAG-Ch4jrqufHvn1vunnLNpZV2DJixtG3dUIvAtTjfzEWj0lGvqnoVrbTJwi50s67T9W8Vm5at42mTm6BD7zcPnhtlyKOFZLv56OmRRIxsE-vOMyyPx1QBRu2P3BGjjB83nryTj3yAEhdpqllR9hjbCs5zfJKDsalk4TOCZnszWdDjRzqlKS_qCT9wogW6pz9P2plcz58KufvZUEr44aceA7tGwB2yzva6q9aunYzJh6wdvp-3F6Vtj7qr5hrygvn9GjzXZn7zDrTz-xc8G1yrKR0DymV_3WQsGitmkDz7AC7-Zv8TjaS9qtNrI4cUqcch8Fkh6aPzohbEv_gF2zW7hsVTEoairl2_gZEY8YRT4DVm8wQb3GOz3gelaoT6HJIqPDKITzL33_FgBAZ-i-aTKRUJEz1289wLo6vrlSJvCPj4v6WnJ0w5ysx_CYV1lMcb3FF5dLg",
+            "id": "rs_0f28c7ffb96ec728016b21ccdf143887d183ebf23d22dacf94",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 22690,
+    "completion_tokens": 662,
+    "total_tokens": 23352,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 102,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}

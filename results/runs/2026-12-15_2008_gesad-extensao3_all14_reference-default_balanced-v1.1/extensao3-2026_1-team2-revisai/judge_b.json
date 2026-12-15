@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2026_1-team2-revisai",
+  "commit_sha": "b42f60eb3762e56bdc842b700f2c0837081c9de7",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "aiProvider.js implements runtime LLM provider calls (Bedrock/OpenAI) for flashcard generation; frontend calls generateFlashcards."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E002",
+        "E021",
+        "E017"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Core product output is LLM-generated flashcards."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "Frontend reads router_decision, hinting at routing, but backend logic is not shown."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evidence of planning or decomposition."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No retrieval or memory integration seen."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tool calling evidence; the tool_use signal in Team.jsx is a false positive."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E012"
+      ],
+      "confidence": 0.5,
+      "rationale": "Without the LLM the generation core is gone, though the review UI remains; the remaining app is not the core workflow."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "LLM is the central generator, not an optional add-on."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Single-shot generation, no loop shown."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No multi-agent roles evidenced."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "router_decision suggests routing but the implementation is unseen."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool schemas or function calling."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tools."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool controls."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No ingestion or indexing pipeline."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No retrieval in the reasoning path."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No grounding or citations."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E011"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "Chat-like UI exists but session context management is not shown."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E012",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "Firestore stores artifacts and localStorage holds history, but this is not LLM memory."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No memory policies."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E002",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "Structured JSON output prompt and file type validation exist; these are minimal controls."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No approval or permission boundaries."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Not a central concern."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tracing seen, though observability was not covered."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "No replay or provenance."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "No evaluation or monitoring; the tests are mocked unit tests only."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "The UI has thumbs up/down, but its effect on behavior is unclear."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E014",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "Provider selection is by configuration; router_decision is unclear."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Backend accepts PDF and images, and the frontend sends file_base64 in the runtime path."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Outputs are text, HTML, and flashcards."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "File input is likely preprocessing, not central cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No agentic architecture."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No retrieval."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tools."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Not a governance emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No memory emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No durable workflow engine."
+    }
+  ]
+}
