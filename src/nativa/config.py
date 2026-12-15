@@ -22,6 +22,7 @@ class Config:
     prompt_template: str = "prompt-judge-v2"
     evidence_extractor: str = "evidence-extractor-reference-v1"
     adjudication_policy: str = "material-disputes-v1"
+    aggregation_policy: str = "material-dispute-conservative-merge-v1"
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -52,6 +53,7 @@ def load_config(path: Path | None = None) -> Config:
         prompt_template=str(classification.get("prompt_template", Config.prompt_template)),
         evidence_extractor=str(analysis.get("evidence_extractor", Config.evidence_extractor)),
         adjudication_policy=str(classification.get("adjudication_policy", Config.adjudication_policy)),
+        aggregation_policy=str(classification.get("aggregation_policy", Config.aggregation_policy)),
     )
 
 

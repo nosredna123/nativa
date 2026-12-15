@@ -135,6 +135,28 @@ class AdjudicationPolicy:
 
 
 @dataclass(frozen=True)
+class AggregationPolicy:
+    """How judge answers become the merged answer set before rule scoring."""
+
+    name: str = "material-dispute-conservative-merge-v1"
+    version: str = "1.0"
+    source: str = "builtin"
+    merge_strategy: str = "conservative"  # conservative|optimistic|average|weighted|judge_a|judge_b
+    judge_a_weight: float = 0.5
+    judge_b_weight: float = 0.5
+    unknown_handling: str = "prefer_known"  # prefer_known|unknown_wins
+    adjudicator_scope: str = "material_disputes"  # material_disputes|none
+    confidence_strategy: str = "minimum"  # minimum|average|weighted
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @property
+    def hash(self) -> str:
+        return _hash(self.to_dict())
+
+
+@dataclass(frozen=True)
 class JudgePanel:
     name: str = "judge-panel-openrouter-batch-v1"
     version: str = "1.0"
@@ -230,3 +252,20 @@ def load_evidence_extractor(value: str | Path | None = None) -> EvidenceExtracto
     data, source = _load_mapping(value, "evidence_extractor")
     data.setdefault("source", source)
     return EvidenceExtractor(**data)
+
+
+def load_aggregation_policy(value: str | Path | None = None) -> AggregationPolicy:
+    if value is None or str(value) in {"reference", "material-dispute-conservative-merge-v1"}:
+        return AggregationPolicy()
+    data, source = _load_mapping(value, "aggregation_policy")
+    data.setdefault("source", source)
+    policy = AggregationPolicy(**data)
+    if policy.merge_strategy not in {"conservative", "optimistic", "average", "weighted", "judge_a", "judge_b"}:
+        raise ValueError(f"unknown aggregation merge_strategy: {policy.merge_strategy}")
+    if policy.unknown_handling not in {"prefer_known", "unknown_wins"}:
+        raise ValueError(f"unknown aggregation unknown_handling: {policy.unknown_handling}")
+    if policy.adjudicator_scope not in {"material_disputes", "none"}:
+        raise ValueError(f"unknown aggregation adjudicator_scope: {policy.adjudicator_scope}")
+    if policy.confidence_strategy not in {"minimum", "average", "weighted"}:
+        raise ValueError(f"unknown aggregation confidence_strategy: {policy.confidence_strategy}")
+    return policy

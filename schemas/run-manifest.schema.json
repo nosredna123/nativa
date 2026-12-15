@@ -301,7 +301,11 @@
         "adjudication_policy_version",
         "adjudication_policy_source",
         "adjudication_policy_hash",
-        "evidence_pack_hash"
+        "evidence_pack_hash",
+        "aggregation_policy",
+        "aggregation_policy_version",
+        "aggregation_policy_source",
+        "aggregation_policy_hash"
       ],
       "properties": {
         "reference_configuration": {
@@ -383,6 +387,18 @@
           "type": "string"
         },
         "evidence_pack_hash": {
+          "type": "string"
+        },
+        "aggregation_policy": {
+          "type": "string"
+        },
+        "aggregation_policy_version": {
+          "type": "string"
+        },
+        "aggregation_policy_source": {
+          "type": "string"
+        },
+        "aggregation_policy_hash": {
           "type": "string"
         }
       }
