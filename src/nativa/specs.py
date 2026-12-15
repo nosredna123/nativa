@@ -149,6 +149,7 @@ class JudgePanel:
     provider_max_price_prompt: float = 2.5
     provider_max_price_completion: float = 12.5
     allow_provider_fallbacks: bool = False
+    provider_overrides: dict[str, str] = field(default_factory=lambda: {"moonshotai:batch": "morph"})
     adjudication_policy: str = "material-disputes-v1"
 
     def to_dict(self) -> dict[str, Any]:

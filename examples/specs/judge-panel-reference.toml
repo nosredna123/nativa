@@ -12,3 +12,6 @@ provider_max_price_prompt = 2.5
 provider_max_price_completion = 12.5
 allow_provider_fallbacks = false
 adjudication_policy = "material-disputes-v1"
+
+[judge_panel.provider_overrides]
+"moonshotai:batch" = "morph"
