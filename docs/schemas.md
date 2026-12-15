@@ -13,6 +13,7 @@ Draft v1, JSON Schema 2020-12. These schemas define the deterministic contracts 
 | `schemas/summary.schema.json` | Batch runner | User, benchmark |
 | `schemas/metrics.schema.json` | Metrics builder | Analysis, benchmark |
 | `schemas/error.schema.json` | Any stage | Batch runner, user |
+| `schemas/rule-set.schema.json` | User / builtin preset | Deterministic scoring, rescore, compare-rules |
 
 ## Semantic validation beyond JSON Schema
 
@@ -26,7 +27,7 @@ JSON Schema cannot express every NATIVA rule. Deterministic code must also verif
 6. Verdict family labels are official only for `llm_native`; otherwise families are traits/none.
 7. Benchmark labels never appear in input, evidence, prompts, or judge outputs.
 8. Manifest total cost equals the sum of completed LLM call costs within rounding tolerance.
-9. Cache key includes repository URL, commit SHA, subject path, rubric/prompt/scoring versions, model IDs, execution mode, and relevant config hash.
+9. Cache key includes repository URL, commit SHA, subject path, rubric/prompt/scoring versions, model IDs, execution mode, rule-set hash, judge-panel identity, prompt-template hash, and relevant config hash.
 
 ## Versioning
 

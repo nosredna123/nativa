@@ -16,6 +16,8 @@ class Config:
     max_batch_cost_usd: float = 15.0
     target_evidence_tokens: int = 40_000
     max_evidence_tokens: int = 60_000
+    rule_set: str = "balanced"
+    judge_panel: str = "judge-panel-openrouter-batch-v1"
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -24,6 +26,7 @@ def load_config(path: Path | None = None) -> Config:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     llm = data.get("llm", {})
     analysis = data.get("analysis", {})
+    classification = data.get("classification", {})
     judges = llm.get("judge_models", [])
     return Config(
         judge_a_model=judges[0] if len(judges) > 0 else Config.judge_a_model,
@@ -39,4 +42,6 @@ def load_config(path: Path | None = None) -> Config:
             analysis.get("target_evidence_tokens", Config.target_evidence_tokens)
         ),
         max_evidence_tokens=int(analysis.get("max_evidence_tokens", Config.max_evidence_tokens)),
+        rule_set=str(classification.get("rule_set", analysis.get("rule_set", Config.rule_set))),
+        judge_panel=str(llm.get("judge_panel", Config.judge_panel)),
     )

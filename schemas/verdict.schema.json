@@ -405,6 +405,58 @@
     "rationale": {
       "type": "string",
       "minLength": 1
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_configuration",
+        "gate_set",
+        "rule_set_name",
+        "rule_set_version",
+        "rule_set_source",
+        "rule_set_hash",
+        "rubric_version",
+        "prompt_version",
+        "prompt_template_hash",
+        "judge_panel",
+        "evidence_pack_hash"
+      ],
+      "properties": {
+        "reference_configuration": {
+          "type": "string"
+        },
+        "gate_set": {
+          "type": "string"
+        },
+        "rule_set_name": {
+          "type": "string"
+        },
+        "rule_set_version": {
+          "type": "string"
+        },
+        "rule_set_source": {
+          "type": "string"
+        },
+        "rule_set_hash": {
+          "type": "string"
+        },
+        "rubric_version": {
+          "type": "string"
+        },
+        "prompt_version": {
+          "type": "string"
+        },
+        "prompt_template_hash": {
+          "type": "string"
+        },
+        "judge_panel": {
+          "type": "string"
+        },
+        "evidence_pack_hash": {
+          "type": "string"
+        }
+      }
     }
   },
   "required": [

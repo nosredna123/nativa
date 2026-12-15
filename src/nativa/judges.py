@@ -17,8 +17,9 @@ from nativa.config import Config
 from nativa.metrics import build_metrics, canonical_hash
 from nativa.models import RubricAnswer
 from nativa.openrouter import Completion, OpenRouterClient, request_body
-from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages, judge_messages
+from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages, judge_messages, prompt_template_hash
 from nativa.rubric import QUESTION_IDS
+from nativa.rules import PRESETS, RuleSet, load_rule_set
 from nativa.scoring import dimension_scores, family_scores, paradigm
 
 WEAK_TIERS = {"readme", "package_metadata", "commit_metadata", "github_metadata", "tests"}
@@ -164,11 +165,14 @@ def build_verdict(
     judge_b: dict,
     adjudication: dict | None,
     disputes: list[dict],
+    rules: RuleSet | None = None,
+    judge_panel: str = "judge-panel-openrouter-batch-v1",
 ) -> dict:
+    rules = rules or PRESETS["balanced"]
     answers = merge_answers(judge_a, judge_b, adjudication)
-    paradigm_value = paradigm(answers)
-    dimensions = dimension_scores(answers)
-    families = family_scores(answers)
+    paradigm_value = paradigm(answers, rules)
+    dimensions = dimension_scores(answers, rules)
+    families = family_scores(answers, rules)
     dominance = {
         "agentic": answers["FAM-AGENTIC"].strength or 0,
         "rag_centric": answers["FAM-RAG"].strength or 0,
@@ -182,12 +186,12 @@ def build_verdict(
     primary_assigned = False
     for family, score in ranked:
         label = "none"
-        if paradigm_value == "llm_native" and dominance[family] >= 2:
+        if paradigm_value == "llm_native" and dominance[family] >= rules.family_min_dominance:
             margin = score - ranked[1][1] if len(ranked) > 1 else score
-            if not primary_assigned and (score >= 0.67 or (score >= 0.60 and margin >= 0.20)):
+            if not primary_assigned and (score >= rules.family_primary_min_score or (score >= rules.family_primary_alt_min_score and margin >= rules.family_primary_alt_min_margin)):
                 label = "primary"
                 primary_assigned = True
-            elif score >= 0.55 or (ranked and ranked[0][1] - score <= 0.12):
+            elif score >= rules.family_secondary_min_score or (ranked and ranked[0][1] - score <= rules.family_secondary_max_gap):
                 label = "secondary"
         family_entries.append(
             {"family": family, "score": round(score, 4), "dominance_strength": dominance[family], "label": label}
@@ -195,9 +199,13 @@ def build_verdict(
     known = [answer for answer in answers.values() if answer.strength is not None]
     coverage = len(known) / len(answers)
     agreement = 1 - (len(disputes) / len(QUESTION_IDS))
-    confidence = round(max(0.0, min(1.0, 0.55 * coverage + 0.30 * agreement + 0.15 * (
-        sum(answer.confidence for answer in known) / len(known) if known else 0
-    ))), 4)
+    confidence = round(max(0.0, min(1.0,
+        rules.confidence_coverage_weight * coverage
+        + rules.confidence_agreement_weight * agreement
+        + rules.confidence_answer_weight * (
+            sum(answer.confidence for answer in known) / len(known) if known else 0
+        )
+    )), 4)
     key_evidence = sorted({eid for answer in answers.values() for eid in answer.evidence_ids})[:20]
     counter = sorted({eid for answer in answers.values() for eid in answer.counterevidence_ids})[:20]
     return {
@@ -214,13 +222,21 @@ def build_verdict(
                 ("multimodality", "multimodality"),
                 ("self_adaptation", "adaptivity"),
             )
-            if (dimensions[dimension]["score"] or 0) >= 0.55
+            if (dimensions[dimension]["score"] or 0) >= rules.trait_min_score
         ],
         "key_evidence_ids": key_evidence,
         "counterevidence_ids": counter,
         "unknown_question_ids": [qid for qid, answer in answers.items() if answer.strength is None],
         "judge_agreement": round(agreement, 4),
         "adjudicated_question_ids": [dispute["question_id"] for dispute in disputes] if adjudication else [],
+        "configuration": {
+            **rules.provenance(),
+            "rubric_version": RUBRIC_VERSION,
+            "prompt_version": PROMPT_VERSION,
+            "prompt_template_hash": prompt_template_hash(),
+            "judge_panel": judge_panel,
+            "evidence_pack_hash": canonical_hash(evidence_pack),
+        },
         "rationale": f"Deterministic rubric v{RUBRIC_VERSION} scoring from two judges"
         + (" plus adjudication." if adjudication else "."),
     }
@@ -235,6 +251,9 @@ def cache_key(evidence_pack: dict, config: Config, mode: str) -> str:
         "models": [config.judge_a_model, config.judge_b_model, config.adjudicator_model],
         "mode": mode,
         "temperature": config.temperature,
+        "rule_set_hash": load_rule_set(config.rule_set).hash,
+        "judge_panel": config.judge_panel,
+        "prompt_template_hash": prompt_template_hash(),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
@@ -351,6 +370,14 @@ def _manifest(
         },
         "config": config_dict,
         "config_hash": canonical_hash(config_dict),
+        "configuration": {
+            **load_rule_set(config.rule_set).provenance(),
+            "rubric_version": RUBRIC_VERSION,
+            "prompt_version": PROMPT_VERSION,
+            "prompt_template_hash": prompt_template_hash(),
+            "judge_panel": config.judge_panel,
+            "evidence_pack_hash": canonical_hash(pack),
+        },
         "cache_key": key,
         "cache_hit": cache_hit,
         "execution_mode": mode,
@@ -612,6 +639,8 @@ def classify_evidence(
         completions["judge_b"].document,
         adjudication,
         disputes,
+        rules=load_rule_set(config.rule_set),
+        judge_panel=config.judge_panel,
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)

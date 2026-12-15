@@ -16,9 +16,10 @@ from nativa import __version__
 from nativa.acquisition import AcquisitionError, acquire
 from nativa.config import load_config
 from nativa.evidence import build_evidence_pack
-from nativa.judges import JudgeValidationError, classify_evidence
+from nativa.judges import JudgeValidationError, build_verdict, classify_evidence
 from nativa.metrics import canonical_hash
 from nativa.openrouter import OpenRouterError
+from nativa.rules import load_rule_set
 from nativa.validation import ValidationError, load_input
 
 ESTIMATED_COST_PER_REPOSITORY_USD = 0.16
@@ -51,6 +52,11 @@ def _summary_row(repository: dict, result: dict, output_dir: Path) -> dict:
         "evidence_count": metrics.get("evidence", {}).get("evidence_count", 0),
         "evidence_estimated_tokens": metrics.get("evidence", {}).get("coverage", {}).get("estimated_tokens"),
         "cache_hit": bool(result.get("cache_hit")),
+        "rule_set_name": (verdict.get("configuration") or {}).get("rule_set_name"),
+        "rule_set_version": (verdict.get("configuration") or {}).get("rule_set_version"),
+        "rule_set_hash": (verdict.get("configuration") or {}).get("rule_set_hash"),
+        "reference_configuration": (verdict.get("configuration") or {}).get("reference_configuration"),
+        "gate_set": (verdict.get("configuration") or {}).get("gate_set"),
         "verdict_path": str(output_dir / "verdict.json"),
         "metrics_path": str(metrics_path),
         "manifest_path": str(manifest_path),
@@ -82,6 +88,8 @@ def _write_summary(out: Path, document: dict, rows: list[dict], mode: str) -> No
         "cost_usd", "input_tokens", "output_tokens", "reasoning_tokens",
         "latency_ms", "evidence_count", "evidence_estimated_tokens", "cache_hit",
         "verdict_path", "metrics_path", "manifest_path", "error_path",
+        "rule_set_name", "rule_set_version", "rule_set_hash",
+        "reference_configuration", "gate_set",
     ]
     with (out / "summary.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
@@ -90,6 +98,27 @@ def _write_summary(out: Path, document: dict, rows: list[dict], mode: str) -> No
             csv_row = dict(row)
             csv_row["secondary_families"] = ";".join(row.get("secondary_families", []))
             writer.writerow(csv_row)
+
+
+
+def _saved_repository_dirs(root: Path) -> list[Path]:
+    if (root / "evidence.json").exists():
+        return [root]
+    return sorted(path for path in root.iterdir() if path.is_dir() and (path / "evidence.json").exists())
+
+
+def _rescore_repository(directory: Path, rules) -> dict:
+    evidence = json.loads((directory / "evidence.json").read_text())
+    judge_a = json.loads((directory / "judge_a.json").read_text())
+    judge_b = json.loads((directory / "judge_b.json").read_text())
+    adjudication = None
+    disputes = []
+    if (directory / "adjudicator.json").exists():
+        adjudication = json.loads((directory / "adjudicator.json").read_text())
+        disputes = adjudication.get("disputes", [])
+    elif (directory / "run_manifest.json").exists():
+        disputes = json.loads((directory / "run_manifest.json").read_text()).get("disputes", [])
+    return build_verdict(evidence, judge_a, judge_b, adjudication, disputes, rules=rules)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -108,6 +137,17 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--config", type=Path)
     classify.add_argument("--mode", choices=["sync", "batch"])
     classify.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
+    classify.add_argument("--rules", help="builtin rule set (strict|balanced|lenient) or TOML/JSON file")
+
+    rescore = subparsers.add_parser("rescore", help="rescore saved judge answers under a rule set")
+    rescore.add_argument("verdicts", type=Path)
+    rescore.add_argument("--rules", required=True)
+    rescore.add_argument("--out", type=Path, required=True)
+
+    compare = subparsers.add_parser("compare-rules", help="compare saved answers under multiple rule sets")
+    compare.add_argument("verdicts", type=Path)
+    compare.add_argument("--rules", required=True, help="comma-separated presets or files")
+    compare.add_argument("--out", type=Path)
 
     evidence = subparsers.add_parser("evidence", help="build evidence packs without LLM calls")
     evidence.add_argument("input", type=Path)
@@ -135,6 +175,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"dry-run: {count} repositories, estimated USD {estimate:.2f}")
                 return 0
             config = load_config(args.config)
+            if args.rules:
+                from dataclasses import replace
+                config = replace(config, rule_set=args.rules)
+            load_rule_set(config.rule_set)
             mode = args.mode or config.execution_mode
             rows: list[dict] = []
             total_cost = 0.0
@@ -187,6 +231,32 @@ def main(argv: list[str] | None = None) -> int:
                 output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 print(f"evidence: {repository['id']} {snapshot.commit_sha[:7]} -> {output}")
+            return 0
+        if args.command == "rescore":
+            rules = load_rule_set(args.rules)
+            rows = []
+            for directory in _saved_repository_dirs(args.verdicts):
+                verdict = _rescore_repository(directory, rules)
+                output = args.out / directory.name
+                output.mkdir(parents=True, exist_ok=True)
+                (output / "verdict.json").write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n")
+                (output / "rule_set.json").write_text(json.dumps({**rules.to_dict(), "hash": rules.hash}, indent=2) + "\n")
+                rows.append({"repository_id": verdict["repository_id"], "paradigm": verdict["paradigm"], "confidence": verdict["confidence"], "rule_set": rules.name, "rule_set_hash": rules.hash})
+                print(f"rescore: {verdict['repository_id']} {verdict['paradigm']} rules={rules.name}")
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / "rescore-summary.json").write_text(json.dumps({"rule_set": rules.to_dict(), "rule_set_hash": rules.hash, "repositories": rows}, indent=2) + "\n")
+            return 0
+        if args.command == "compare-rules":
+            comparisons = []
+            for value in [item.strip() for item in args.rules.split(",") if item.strip()]:
+                rules = load_rule_set(value)
+                for directory in _saved_repository_dirs(args.verdicts):
+                    verdict = _rescore_repository(directory, rules)
+                    comparisons.append({"repository_id": verdict["repository_id"], "rule_set": rules.name, "rule_set_hash": rules.hash, "paradigm": verdict["paradigm"], "confidence": verdict["confidence"], "families": verdict["families"]})
+                    print(f"compare: {verdict['repository_id']} rules={rules.name} {verdict['paradigm']}")
+            if args.out:
+                args.out.parent.mkdir(parents=True, exist_ok=True)
+                args.out.write_text(json.dumps({"comparisons": comparisons}, indent=2) + "\n")
             return 0
         if args.command == "benchmark":
             print("benchmark pipeline is not implemented yet", file=sys.stderr)
