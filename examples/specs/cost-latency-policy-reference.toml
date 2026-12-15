@@ -1,0 +1,8 @@
+[cost_latency_policy]
+name = "batch-cost-optimized-v1"
+version = "1.0"
+execution_preference = "batch"
+max_cost_per_repository_usd = 1.0
+max_batch_cost_usd = 15.0
+max_latency_hours = 24.0
+escalate_on_dispute = false

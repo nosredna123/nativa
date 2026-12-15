@@ -1,0 +1,6 @@
+[abstention_policy]
+name = "no-abstention-reference-v1"
+version = "1.0"
+min_confidence = 0.0
+min_coverage = 0.0
+action = "borderline"

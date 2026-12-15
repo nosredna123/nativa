@@ -23,6 +23,16 @@ class Config:
     evidence_extractor: str = "evidence-extractor-reference-v1"
     adjudication_policy: str = "material-disputes-v1"
     aggregation_policy: str = "material-dispute-conservative-merge-v1"
+    reproducibility_policy: str = "pinned-provenance-v1"
+    benchmark_policy: str = "reference-benchmark-v1"
+    report_policy: str = "markdown-evidence-report-v1"
+    cost_latency_policy: str = "batch-cost-optimized-v1"
+    abstention_policy: str = "no-abstention-reference-v1"
+    metadata_policy: str = "all-evidence-tiers-v1"
+    confidence_policy: str = "inherit-rule-weights-v1"
+    evidence_expansion_policy: str = "no-expansion-reference-v1"
+    taxonomy_policy: str = "maia-llm-native-taxonomy-v1"
+    subject_policy: str = "whole-repository-v1"
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -54,6 +64,16 @@ def load_config(path: Path | None = None) -> Config:
         evidence_extractor=str(analysis.get("evidence_extractor", Config.evidence_extractor)),
         adjudication_policy=str(classification.get("adjudication_policy", Config.adjudication_policy)),
         aggregation_policy=str(classification.get("aggregation_policy", Config.aggregation_policy)),
+        reproducibility_policy=str(classification.get("reproducibility_policy", Config.reproducibility_policy)),
+        benchmark_policy=str(classification.get("benchmark_policy", Config.benchmark_policy)),
+        report_policy=str(classification.get("report_policy", Config.report_policy)),
+        cost_latency_policy=str(classification.get("cost_latency_policy", Config.cost_latency_policy)),
+        abstention_policy=str(classification.get("abstention_policy", Config.abstention_policy)),
+        metadata_policy=str(classification.get("metadata_policy", Config.metadata_policy)),
+        confidence_policy=str(classification.get("confidence_policy", Config.confidence_policy)),
+        evidence_expansion_policy=str(classification.get("evidence_expansion_policy", Config.evidence_expansion_policy)),
+        taxonomy_policy=str(classification.get("taxonomy_policy", Config.taxonomy_policy)),
+        subject_policy=str(classification.get("subject_policy", Config.subject_policy)),
     )
 
 

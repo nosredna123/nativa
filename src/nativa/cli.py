@@ -145,6 +145,16 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--evidence-extractor", help="builtin evidence extractor or TOML/JSON file")
     classify.add_argument("--adjudication-policy", help="builtin adjudication policy or TOML/JSON file")
     classify.add_argument("--aggregation-policy", help="builtin aggregation policy or TOML/JSON file")
+    classify.add_argument("--reproducibility-policy", help="builtin reproducibility-policy or TOML/JSON file")
+    classify.add_argument("--benchmark-policy", help="builtin benchmark-policy or TOML/JSON file")
+    classify.add_argument("--report-policy", help="builtin report-policy or TOML/JSON file")
+    classify.add_argument("--cost-latency-policy", help="builtin cost-latency-policy or TOML/JSON file")
+    classify.add_argument("--abstention-policy", help="builtin abstention-policy or TOML/JSON file")
+    classify.add_argument("--metadata-policy", help="builtin metadata-policy or TOML/JSON file")
+    classify.add_argument("--confidence-policy", help="builtin confidence-policy or TOML/JSON file")
+    classify.add_argument("--evidence-expansion-policy", help="builtin evidence-expansion-policy or TOML/JSON file")
+    classify.add_argument("--taxonomy-policy", help="builtin taxonomy-policy or TOML/JSON file")
+    classify.add_argument("--subject-policy", help="builtin subject-policy or TOML/JSON file")
 
     rescore = subparsers.add_parser("rescore", help="rescore saved judge answers under a rule set")
     rescore.add_argument("verdicts", type=Path)
@@ -192,6 +202,16 @@ def main(argv: list[str] | None = None) -> int:
             if args.evidence_extractor: overrides["evidence_extractor"] = args.evidence_extractor
             if args.adjudication_policy: overrides["adjudication_policy"] = args.adjudication_policy
             if args.aggregation_policy: overrides["aggregation_policy"] = args.aggregation_policy
+            if args.reproducibility_policy: overrides["reproducibility_policy"] = args.reproducibility_policy
+            if args.benchmark_policy: overrides["benchmark_policy"] = args.benchmark_policy
+            if args.report_policy: overrides["report_policy"] = args.report_policy
+            if args.cost_latency_policy: overrides["cost_latency_policy"] = args.cost_latency_policy
+            if args.abstention_policy: overrides["abstention_policy"] = args.abstention_policy
+            if args.metadata_policy: overrides["metadata_policy"] = args.metadata_policy
+            if args.confidence_policy: overrides["confidence_policy"] = args.confidence_policy
+            if args.evidence_expansion_policy: overrides["evidence_expansion_policy"] = args.evidence_expansion_policy
+            if args.taxonomy_policy: overrides["taxonomy_policy"] = args.taxonomy_policy
+            if args.subject_policy: overrides["subject_policy"] = args.subject_policy
             if overrides:
                 config = replace(config, **overrides)
             load_rule_set(config.rule_set)

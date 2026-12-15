@@ -21,7 +21,11 @@ from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages,
 from nativa.rubric import QUESTION_IDS
 from nativa.rules import PRESETS, RuleSet, load_rule_set
 from nativa.specs import (
-    load_adjudication_policy, load_aggregation_policy, load_evidence_extractor, load_judge_panel,
+    load_abstention_policy, load_adjudication_policy, load_aggregation_policy,
+    load_benchmark_policy, load_confidence_policy, load_cost_latency_policy,
+    load_evidence_expansion_policy, load_evidence_extractor, load_judge_panel,
+    load_metadata_policy, load_report_policy, load_reproducibility_policy,
+    load_subject_policy, load_taxonomy_policy,
     load_prompt_template, load_rubric_spec,
 )
 from nativa.scoring import dimension_scores, family_scores, paradigm
@@ -39,6 +43,67 @@ def _validate_schema(document: dict, schema_name: str) -> None:
     errors = sorted(Draft202012Validator(schema).iter_errors(document), key=str)
     if errors:
         raise JudgeValidationError("; ".join(error.message for error in errors))
+
+
+POLICY_LOADERS = {
+    "subject_policy": load_subject_policy,
+    "taxonomy_policy": load_taxonomy_policy,
+    "evidence_expansion_policy": load_evidence_expansion_policy,
+    "confidence_policy": load_confidence_policy,
+    "metadata_policy": load_metadata_policy,
+    "abstention_policy": load_abstention_policy,
+    "cost_latency_policy": load_cost_latency_policy,
+    "report_policy": load_report_policy,
+    "benchmark_policy": load_benchmark_policy,
+    "reproducibility_policy": load_reproducibility_policy,
+}
+
+def extension_policies(config=None, **overrides):
+    policies = {}
+    for field, loader in POLICY_LOADERS.items():
+        value = overrides.get(field)
+        if value is None and config is not None:
+            value = getattr(config, field)
+        policies[field] = value if hasattr(value, "hash") else loader(value)
+    return policies
+
+def policy_provenance(policies):
+    provenance = {}
+    for field, policy in policies.items():
+        provenance[field] = policy.name
+        provenance[f"{field}_version"] = policy.version
+        provenance[f"{field}_source"] = policy.source
+        provenance[f"{field}_hash"] = policy.hash
+    return provenance
+
+def apply_subject_metadata_policies(pack, policies):
+    subject = policies["subject_policy"]; metadata = policies["metadata_policy"]
+    if not subject.include_prefixes and not subject.exclude_prefixes and len(metadata.allowed_tiers) >= 9:
+        return pack
+    filtered = dict(pack)
+    filtered["evidence"] = [
+        item for item in pack["evidence"]
+        if item["tier"] in metadata.allowed_tiers
+        and (not subject.include_prefixes or item["path"].startswith(subject.include_prefixes))
+        and not item["path"].startswith(subject.exclude_prefixes)
+    ]
+    return filtered
+
+def render_report(verdict, evidence_pack, policies):
+    report = policies["report_policy"]
+    lines = [f"# NATIVA verdict: {verdict['repository_id']}", "",
+             f"- Commit: `{verdict['commit_sha']}`",
+             f"- Paradigm: **{verdict['paradigm']}**",
+             f"- Confidence: {verdict['confidence']}",
+             f"- Judge agreement: {verdict['judge_agreement']}", "", "## Families"]
+    lines += [f"- {f['family']}: {f['score']} ({f['label']}, dominance {f['dominance_strength']})" for f in verdict["families"]]
+    if report.include_evidence:
+        lines += ["", "## Key evidence", ", ".join(verdict["key_evidence_ids"]) or "None",
+                  "", "## Counterevidence", ", ".join(verdict["counterevidence_ids"]) or "None"]
+    if report.include_configuration:
+        lines += ["", "## Configuration"]
+        lines += [f"- {k}: {v}" for k, v in verdict["configuration"].items()]
+    return "\n".join(lines) + "\n"
 
 
 def _answer_schema(rubric, adjudication=False):
@@ -228,6 +293,7 @@ def build_verdict(
     extractor=None,
     policy=None,
     aggregation=None,
+    policies=None,
 ) -> dict:
     rules = rules or PRESETS["balanced"]
     rubric = rubric or load_rubric_spec()
@@ -236,6 +302,7 @@ def build_verdict(
     extractor = extractor or load_evidence_extractor()
     policy = policy or load_adjudication_policy(panel.adjudication_policy)
     aggregation = aggregation or load_aggregation_policy()
+    policies = policies or extension_policies()
     answers = merge_answers(judge_a, judge_b, adjudication, rubric, aggregation)
     paradigm_value = paradigm(answers, rules, rubric)
     dimensions = dimension_scores(answers, rules, rubric)
@@ -259,13 +326,22 @@ def build_verdict(
     known = [answer for answer in answers.values() if answer.strength is not None]
     coverage = len(known) / len(answers)
     agreement = 1 - (len(disputes) / len(rubric.question_ids))
+    confidence_policy = policies["confidence_policy"]
+    if confidence_policy.mode == "custom":
+        cw, aw, answ = confidence_policy.coverage_weight, confidence_policy.agreement_weight, confidence_policy.answer_weight
+    else:
+        cw, aw, answ = rules.confidence_coverage_weight, rules.confidence_agreement_weight, rules.confidence_answer_weight
     confidence = round(max(0.0, min(1.0,
-        rules.confidence_coverage_weight * coverage
-        + rules.confidence_agreement_weight * agreement
-        + rules.confidence_answer_weight * (
-            sum(answer.confidence for answer in known) / len(known) if known else 0
-        )
+        cw * coverage + aw * agreement
+        + answ * (sum(answer.confidence for answer in known) / len(known) if known else 0)
+        - confidence_policy.counterevidence_penalty * min(1.0, len([a for a in answers.values() if a.counterevidence_ids]) / max(1, len(answers)))
+        - confidence_policy.unknown_penalty * (1 - coverage)
     )), 4)
+    abstention = policies["abstention_policy"]
+    if paradigm_value not in {"borderline", "insufficient_evidence"} and (
+        confidence < abstention.min_confidence or coverage < abstention.min_coverage
+    ):
+        paradigm_value = abstention.action
     key_evidence = sorted({eid for answer in answers.values() for eid in answer.evidence_ids})[:20]
     counter = sorted({eid for answer in answers.values() for eid in answer.counterevidence_ids})[:20]
     return {
@@ -316,6 +392,7 @@ def build_verdict(
             "aggregation_policy_version": aggregation.version,
             "aggregation_policy_source": aggregation.source,
             "aggregation_policy_hash": aggregation.hash,
+            **policy_provenance(policies),
             "evidence_pack_hash": canonical_hash(evidence_pack),
         },
         "rationale": f"Deterministic rubric v{RUBRIC_VERSION} scoring from two judges"
@@ -339,6 +416,7 @@ def cache_key(evidence_pack: dict, config: Config, mode: str) -> str:
         "evidence_extractor_hash": load_evidence_extractor(config.evidence_extractor).hash,
         "adjudication_policy_hash": load_adjudication_policy(config.adjudication_policy).hash,
         "aggregation_policy_hash": load_aggregation_policy(config.aggregation_policy).hash,
+        **{f"{field}_hash": policy.hash for field, policy in extension_policies(config).items()},
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
@@ -482,6 +560,7 @@ def _manifest(
             "aggregation_policy_version": load_aggregation_policy(config.aggregation_policy).version,
             "aggregation_policy_source": load_aggregation_policy(config.aggregation_policy).source,
             "aggregation_policy_hash": load_aggregation_policy(config.aggregation_policy).hash,
+            **policy_provenance(extension_policies(config)),
             "evidence_pack_hash": canonical_hash(pack),
         },
         "cache_key": key,
@@ -663,6 +742,8 @@ def classify_evidence(
     extractor = load_evidence_extractor(config.evidence_extractor)
     policy = load_adjudication_policy(config.adjudication_policy)
     aggregation = load_aggregation_policy(config.aggregation_policy)
+    policies = extension_policies(config)
+    evidence_pack = apply_subject_metadata_policies(evidence_pack, policies)
     mode = mode or config.execution_mode
     client = client or OpenRouterClient()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -769,9 +850,11 @@ def classify_evidence(
         extractor=extractor,
         policy=policy,
         aggregation=aggregation,
+        policies=policies,
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)
+    (output_dir / "report.md").write_text(render_report(verdict, evidence_pack, policies), encoding="utf-8")
     _write_json(output_dir / "normalization.json", {"repairs": normalization_repairs, "repair_count": len(normalization_repairs)})
     total_cost = round(sum(float(call.get("cost_usd") or 0) for call in calls), 8)
     _write_manifest_and_metrics(

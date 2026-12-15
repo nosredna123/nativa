@@ -1,0 +1,9 @@
+[confidence_policy]
+name = "inherit-rule-weights-v1"
+version = "1.0"
+mode = "inherit_rules"
+coverage_weight = 0.35
+agreement_weight = 0.35
+answer_weight = 0.3
+counterevidence_penalty = 0.0
+unknown_penalty = 0.0

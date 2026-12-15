@@ -1,0 +1,6 @@
+[taxonomy_policy]
+name = "maia-llm-native-taxonomy-v1"
+version = "1.0"
+paradigms = ["traditional", "llm_augmented", "llm_based", "llm_native", "borderline", "insufficient_evidence"]
+dimensions = ["orchestration", "tool_use", "knowledge_integration", "context_memory", "governance", "observability_provenance", "adaptivity", "multimodality"]
+families = ["agentic", "rag_centric", "tool_heavy", "governance_critical", "memory_intensive", "workflow_centric"]

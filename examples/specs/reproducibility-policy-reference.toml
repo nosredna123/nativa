@@ -1,0 +1,8 @@
+[reproducibility_policy]
+name = "pinned-provenance-v1"
+version = "1.0"
+require_exact_commit = true
+require_provider_pinning = true
+require_spec_hashes = true
+seed = 0
+allow_provider_fallbacks = false

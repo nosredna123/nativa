@@ -1,0 +1,8 @@
+[evidence_expansion_policy]
+name = "no-expansion-reference-v1"
+version = "1.0"
+enabled = false
+triggers = ["material_dispute", "unknown_gate"]
+max_rounds = 0
+max_additional_tokens = 0
+adjudicator_evidence_scope = "full_pack"
