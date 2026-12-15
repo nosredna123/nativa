@@ -198,11 +198,21 @@ class OpenRouterClient:
     def submit_batch(self, model: str, custom_id: str, body: dict) -> str:
         if not model.endswith(":batch"):
             raise OpenRouterError("batch execution requires a :batch model variant")
+        body = dict(body)
+        body["provider"] = {
+            key: value for key, value in body.get("provider", {}).items()
+            if key in {"only", "order", "allow_fallbacks"}
+        }
         # Field order matters: endpoint/model/provider precede requests.
         payload: dict[str, Any] = {
             "endpoint": "/v1/chat/completions",
             "model": model,
-            "provider": body.get("provider", {}),
+            # Batch provider object accepts routing selection, not sync-only
+            # require_parameters/max_price guards.
+            "provider": {
+                key: value for key, value in body.get("provider", {}).items()
+                if key in {"only", "order", "allow_fallbacks"}
+            },
             "requests": [{"custom_id": custom_id[:64], "body": body}],
         }
         response = self.transport("POST", "/batches", payload)
