@@ -1,0 +1,498 @@
+{
+  "answers": [
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E020",
+        "E021"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Runtime Flask/LangChain chains invoke the LLM for chat, summaries, reminders, and study plans, and backend controllers call these endpoints.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E021",
+        "E032"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "Core generated artifacts—chat answers, summaries, reminders, and study plans—are direct LLM inference outputs that are returned or persisted.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [
+        "E003",
+        "E021",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-03",
+      "rationale": "LLM outputs are parsed, returned, or persisted, while the embedding/generation sequence is fixed in code; no output-directed branch, action, or workflow choice is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-04",
+      "rationale": "The generated study roadmap is user-facing content, not decomposition or replanning of the system's own execution; no iterative problem-solving loop is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E020",
+        "E023",
+        "E024"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "Runtime vector retrieval supplies material context to chat, and prior messages are also inserted into the LLM prompt.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E020",
+        "E021",
+        "E023",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-06",
+      "rationale": "HTTP, embedding, and database operations are selected and sequenced deterministically by application code, not by the LLM.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E025",
+        "E027",
+        "E029",
+        "E030",
+        "E033",
+        "E034"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "Authentication, subject management, manual reminders, and manual study-plan checklist editing provide a substantial deterministic application independent of generation.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E021",
+        "E025",
+        "E030",
+        "E032",
+        "E033"
+      ],
+      "question_id": "GATE-08",
+      "rationale": "AI generation is invoked on demand within a broader deterministic study-management workflow that also supports manual creation and editing.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E003",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "ORCH-01",
+      "rationale": "The evidence shows single chain invocations and a fixed frontend pipeline, not a loop whose next step is selected from prior model output or observations.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "ORCH-02",
+      "rationale": "No planner, executor, critic, agent, or role delegation is implemented; the study-plan prompt merely generates a document.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "ORCH-03",
+      "rationale": "The pipeline follows fixed steps and throws on failures, with no dynamic routing, changed-strategy retry, replanning, or repair.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "TOOL-01",
+      "rationale": "PydanticOutputParser defines structured LLM output, not a callable tool interface; no function calling, MCP, or typed tool exposure is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E020",
+        "E021",
+        "E023"
+      ],
+      "evidence_ids": [],
+      "question_id": "TOOL-02",
+      "rationale": "External HTTP and database access occurs through ordinary deterministic services rather than LLM-mediated tool execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E021",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "TOOL-03",
+      "rationale": "No tool runtime or associated sandboxing, tool validation, timeout, retry, or recovery mechanism is evidenced; authentication and output parsing do not establish tool controls.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E014",
+        "E015",
+        "E019",
+        "E023",
+        "E024"
+      ],
+      "question_id": "KNOW-01",
+      "rationale": "Material chunks and 384-dimensional embeddings are generated and stored in pgvector, with runtime nearest-neighbor retrieval over topic transcripts.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E020",
+        "E024"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "Retrieved chunk text becomes the chat context sent to the AI service, whose prompt explicitly uses that material to formulate answers.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E024"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Topic-scoped retrieval and instructions to prioritize the material and avoid invention provide runtime grounding, although citations, freshness, and index versioning are not shown.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E020"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "The controller loads, formats, and saves topic messages, and the chat prompt explicitly includes previous turns alongside the current input.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E020"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "Messages are saved and later loaded by topic through studentService, indicating persisted chat history across requests rather than a single-prompt buffer.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E020"
+      ],
+      "question_id": "MEM-03",
+      "rationale": "Only basic prior-message retrieval and last-turn/relevance instructions are visible; the six-message slice is not assigned, and no summarization, decay, or versioning policy is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002",
+        "E003"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "Pydantic output parsers enforce structured summary and plan responses, while prompts constrain grounding, language, and output content.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.85,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E021",
+        "E032"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "Bearer authentication and req.auth protect generation and persistence paths, but no action-specific approval or finer permission boundary is evidenced.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E001",
+        "E021"
+      ],
+      "evidence_ids": [],
+      "question_id": "GOV-03",
+      "rationale": "Grounding instructions and ordinary authentication do not make auditability, compliance, explainability, or domain-risk control a central architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [
+        "E021",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "OBS-01",
+      "rationale": "Console logging and UI pipeline-step messages are not tracing with run or step identifiers; no runtime model-call, latency, cost, or error trace is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E014",
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "OBS-02",
+      "rationale": "Stored chunks and chat messages do not provide execution checkpoints, decision provenance, or logs sufficient to reconstruct or replay a run.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [
+        "E002",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "OBS-03",
+      "rationale": "Structured-output parsing is format validation, not an evaluation or monitoring system; no drift detection, feedback analysis, or quality-gate pipeline is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "ADAPT-01",
+      "rationale": "Chat history supplies continuity, but no explicit feedback, outcome, correction, or evaluation signal is used to adapt subsequent system behavior.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E002",
+        "E003",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "ADAPT-02",
+      "rationale": "Chains, endpoints, and pipeline steps are fixed, with no context- or failure-based routing among models, prompts, tools, or strategies.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "evidence_ids": [],
+      "question_id": "ADAPT-03",
+      "rationale": "Study plans are generated as static outputs; no reflection, self-repair, plan revision, or learning changes later execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ],
+      "question_id": "MULTI-01",
+      "rationale": "The material collector includes audio/video handling and document conversion with OCR/ASR configuration before embedding, establishing non-text ingestion in runtime code.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E003",
+        "E029"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-02",
+      "rationale": "Generated application outputs are text/JSON summaries, reminders, plans, and checklist items; interface SVG images are not generated non-text outputs.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [
+        "E003",
+        "E007",
+        "E021"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-03",
+      "rationale": "Non-text materials are converted or transcribed before text-based LLM calls; no central cross-modal reasoning over multiple modalities is shown.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E003",
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "The architecture uses direct generation and a fixed pipeline, without autonomous planning, delegation, or multi-step agent execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.78,
+      "counterevidence_ids": [
+        "E021"
+      ],
+      "evidence_ids": [
+        "E014",
+        "E015",
+        "E020",
+        "E023",
+        "E024",
+        "E032"
+      ],
+      "question_id": "FAM-RAG",
+      "rationale": "Chunk/embedding storage, pgvector retrieval, and retrieved-context chat form a central material-knowledge architecture, although direct transcript summarization also exists.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E020",
+        "E021",
+        "E023"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-TOOL",
+      "rationale": "External actions are ordinary backend service calls, and no LLM-mediated tool execution architecture is present.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [
+        "E001",
+        "E021"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Output constraints and authentication are limited supporting measures, not a dominant governance, audit, risk-control, or oversight architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Persisted chat history supports conversation continuity but is not the dominant architectural emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E032"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "The visible pipeline is fixed UI-driven sequencing without durable state machines, checkpoints, replay, changed-strategy retries, or plan repair.",
+      "status": "absent",
+      "strength": 0
+    }
+  ],
+  "commit_sha": "00ceb83a973d0d2a26ed708bd562cf12b3456b51",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "extensao3-2025_2-team_02-EstudaAI",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}
