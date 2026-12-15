@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nosredna123/nativa/schemas/adjudication.schema.json",
+  "title": "adjudication",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repository_id": {
+      "type": "string"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "rubric_version": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "reason",
+          "judge_a_strength",
+          "judge_b_strength"
+        ],
+        "properties": {
+          "question_id": {
+            "enum": [
+              "GATE-01",
+              "GATE-02",
+              "GATE-03",
+              "GATE-04",
+              "GATE-05",
+              "GATE-06",
+              "GATE-07",
+              "GATE-08",
+              "ORCH-01",
+              "ORCH-02",
+              "ORCH-03",
+              "TOOL-01",
+              "TOOL-02",
+              "TOOL-03",
+              "KNOW-01",
+              "KNOW-02",
+              "KNOW-03",
+              "MEM-01",
+              "MEM-02",
+              "MEM-03",
+              "GOV-01",
+              "GOV-02",
+              "GOV-03",
+              "OBS-01",
+              "OBS-02",
+              "OBS-03",
+              "ADAPT-01",
+              "ADAPT-02",
+              "ADAPT-03",
+              "MULTI-01",
+              "MULTI-02",
+              "MULTI-03",
+              "FAM-AGENTIC",
+              "FAM-RAG",
+              "FAM-TOOL",
+              "FAM-GOVERNANCE",
+              "FAM-MEMORY",
+              "FAM-WORKFLOW"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "gate_conflict",
+              "strength_gap",
+              "low_confidence",
+              "unknown_key",
+              "citation_invalid",
+              "tier_cap"
+            ]
+          },
+          "judge_a_strength": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3
+          },
+          "judge_b_strength": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3
+          },
+          "expanded_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{3,}$"
+            }
+          }
+        }
+      }
+    },
+    "final_answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "status",
+          "strength",
+          "evidence_ids",
+          "counterevidence_ids",
+          "confidence",
+          "rationale"
+        ],
+        "properties": {
+          "question_id": {
+            "enum": [
+              "GATE-01",
+              "GATE-02",
+              "GATE-03",
+              "GATE-04",
+              "GATE-05",
+              "GATE-06",
+              "GATE-07",
+              "GATE-08",
+              "ORCH-01",
+              "ORCH-02",
+              "ORCH-03",
+              "TOOL-01",
+              "TOOL-02",
+              "TOOL-03",
+              "KNOW-01",
+              "KNOW-02",
+              "KNOW-03",
+              "MEM-01",
+              "MEM-02",
+              "MEM-03",
+              "GOV-01",
+              "GOV-02",
+              "GOV-03",
+              "OBS-01",
+              "OBS-02",
+              "OBS-03",
+              "ADAPT-01",
+              "ADAPT-02",
+              "ADAPT-03",
+              "MULTI-01",
+              "MULTI-02",
+              "MULTI-03",
+              "FAM-AGENTIC",
+              "FAM-RAG",
+              "FAM-TOOL",
+              "FAM-GOVERNANCE",
+              "FAM-MEMORY",
+              "FAM-WORKFLOW"
+            ]
+          },
+          "status": {
+            "enum": [
+              "present",
+              "absent",
+              "unknown"
+            ]
+          },
+          "strength": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 3
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{3,}$"
+            },
+            "uniqueItems": true
+          },
+          "counterevidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{3,}$"
+            },
+            "uniqueItems": true
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "unknown"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "strength": {
+                  "const": null
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "absent"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "strength": {
+                  "const": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "strength": {
+                  "minimum": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository_id",
+    "commit_sha",
+    "rubric_version",
+    "model_id",
+    "disputes",
+    "final_answers"
+  ]
+}

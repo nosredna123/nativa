@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nosredna123/nativa/schemas/error.schema.json",
+  "title": "error",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repository_id": {
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "input",
+        "acquisition",
+        "inventory",
+        "evidence",
+        "judge_a",
+        "judge_b",
+        "adjudication",
+        "scoring",
+        "report"
+      ]
+    },
+    "code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "repository_id",
+    "stage",
+    "code",
+    "message",
+    "retryable",
+    "occurred_at"
+  ]
+}
