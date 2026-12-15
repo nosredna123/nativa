@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_03-career-path-ai",
+  "commit_sha": "65340a69d2dbcd113fe3929e6ae28f1aa312dd19",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E009",
+        "E007",
+        "E017"
+      ]
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E002",
+        "E004",
+        "E005"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E009",
+        "E007",
+        "E017"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Runtime services extract resume content and supply it, together with job requirements, directly to Gemini for grounded analysis and personalized recommendations. This makes contextual knowledge central to generation rather than incidental metadata. Retrieval and persistent memory are not demonstrated, but the question permits contextual knowledge as an alternative; their absence does not establish absence of this gate."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E003",
+        "E010",
+        "E020",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "The executed generation path builds a context-dependent prompt: it calculates the user's timeframe, obtains a corresponding phase structure, and supplies duration-specific instructions selecting immediate essentials, foundational specialization, or deeper multiphase development. This supports limited prompt/strategy adaptation, even though selection is deterministic. No model/tool routing or implemented failure fallback is established; the README fallback claim is insufficient to support those stronger interpretations."
+    }
+  ]
+}
