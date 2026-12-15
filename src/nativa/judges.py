@@ -21,7 +21,7 @@ from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages,
 from nativa.rubric import QUESTION_IDS
 from nativa.rules import PRESETS, RuleSet, load_rule_set
 from nativa.specs import (
-    load_adjudication_policy, load_evidence_extractor, load_judge_panel,
+    load_adjudication_policy, load_aggregation_policy, load_evidence_extractor, load_judge_panel,
     load_prompt_template, load_rubric_spec,
 )
 from nativa.scoring import dimension_scores, family_scores, paradigm
@@ -159,33 +159,57 @@ def compare_judges(judge_a: dict, judge_b: dict, rubric=None, policy=None) -> li
     return disputes
 
 
-def merge_answers(judge_a: dict, judge_b: dict, adjudication: dict | None, rubric=None) -> dict[str, RubricAnswer]:
+def merge_answers(judge_a: dict, judge_b: dict, adjudication: dict | None, rubric=None, aggregation=None) -> dict[str, RubricAnswer]:
     rubric = rubric or load_rubric_spec()
+    aggregation = aggregation or load_aggregation_policy()
     a_by_id = {answer["question_id"]: answer for answer in judge_a["answers"]}
     b_by_id = {answer["question_id"]: answer for answer in judge_b["answers"]}
     final = {}
-    if adjudication:
-        final = {answer["question_id"]: answer for answer in adjudication["final_answers"]}
+    if adjudication and aggregation.adjudicator_scope != "none":
+        final = {answer["question_id"]: answer for answer in adjudication["answers"]}
     merged: dict[str, RubricAnswer] = {}
     for question_id in rubric.question_ids:
         if question_id in final:
             chosen = final[question_id]
+            merged[question_id] = RubricAnswer(
+                question_id, chosen["strength"], chosen["confidence"],
+                tuple(chosen["evidence_ids"]), tuple(chosen["counterevidence_ids"]),
+            )
+            continue
+        a, b = a_by_id[question_id], b_by_id[question_id]
+        strengths = [a["strength"], b["strength"]]
+        if aggregation.unknown_handling == "unknown_wins" and None in strengths:
+            strength = None
+        elif None in strengths:
+            strength = next((value for value in strengths if value is not None), None)
+        elif aggregation.merge_strategy == "conservative":
+            strength = min(strengths)
+        elif aggregation.merge_strategy == "optimistic":
+            strength = max(strengths)
+        elif aggregation.merge_strategy == "average":
+            strength = round(sum(strengths) / 2)
+        elif aggregation.merge_strategy == "weighted":
+            total = aggregation.judge_a_weight + aggregation.judge_b_weight
+            strength = round((a["strength"] * aggregation.judge_a_weight + b["strength"] * aggregation.judge_b_weight) / total) if total else min(strengths)
+        elif aggregation.merge_strategy == "judge_a":
+            strength = a["strength"]
+        elif aggregation.merge_strategy == "judge_b":
+            strength = b["strength"]
         else:
-            a, b = a_by_id[question_id], b_by_id[question_id]
-            if a["strength"] is None:
-                chosen = b
-            elif b["strength"] is None:
-                chosen = a
-            else:
-                # Conservative deterministic merge for non-disputed one-level gaps.
-                chosen = a if a["strength"] <= b["strength"] else b
+            strength = min(strengths)
+        if aggregation.confidence_strategy == "average":
+            confidence = (a["confidence"] + b["confidence"]) / 2
+        elif aggregation.confidence_strategy == "weighted":
+            total = aggregation.judge_a_weight + aggregation.judge_b_weight
+            confidence = (a["confidence"] * aggregation.judge_a_weight + b["confidence"] * aggregation.judge_b_weight) / total if total else min(a["confidence"], b["confidence"])
+        else:
+            confidence = min(a["confidence"], b["confidence"])
         merged[question_id] = RubricAnswer(
-            question_id=question_id,
-            strength=chosen["strength"],
-            confidence=float(chosen["confidence"]),
-            evidence_ids=tuple(chosen["evidence_ids"]),
-            counterevidence_ids=tuple(chosen["counterevidence_ids"]),
-            rationale=chosen["rationale"],
+            question_id,
+            strength,
+            confidence,
+            tuple(dict.fromkeys(a["evidence_ids"] + b["evidence_ids"])),
+            tuple(dict.fromkeys(a["counterevidence_ids"] + b["counterevidence_ids"])),
         )
     return merged
 
@@ -203,6 +227,7 @@ def build_verdict(
     panel=None,
     extractor=None,
     policy=None,
+    aggregation=None,
 ) -> dict:
     rules = rules or PRESETS["balanced"]
     rubric = rubric or load_rubric_spec()
@@ -210,7 +235,8 @@ def build_verdict(
     panel = panel or load_judge_panel(judge_panel)
     extractor = extractor or load_evidence_extractor()
     policy = policy or load_adjudication_policy(panel.adjudication_policy)
-    answers = merge_answers(judge_a, judge_b, adjudication, rubric)
+    aggregation = aggregation or load_aggregation_policy()
+    answers = merge_answers(judge_a, judge_b, adjudication, rubric, aggregation)
     paradigm_value = paradigm(answers, rules, rubric)
     dimensions = dimension_scores(answers, rules, rubric)
     families = family_scores(answers, rules, rubric)
@@ -286,6 +312,10 @@ def build_verdict(
             "adjudication_policy_version": policy.version,
             "adjudication_policy_source": policy.source,
             "adjudication_policy_hash": policy.hash,
+            "aggregation_policy": aggregation.name,
+            "aggregation_policy_version": aggregation.version,
+            "aggregation_policy_source": aggregation.source,
+            "aggregation_policy_hash": aggregation.hash,
             "evidence_pack_hash": canonical_hash(evidence_pack),
         },
         "rationale": f"Deterministic rubric v{RUBRIC_VERSION} scoring from two judges"
@@ -308,6 +338,7 @@ def cache_key(evidence_pack: dict, config: Config, mode: str) -> str:
         "prompt_template_hash": prompt_template_hash(load_rubric_spec(config.gate_set), load_prompt_template(config.prompt_template)),
         "evidence_extractor_hash": load_evidence_extractor(config.evidence_extractor).hash,
         "adjudication_policy_hash": load_adjudication_policy(config.adjudication_policy).hash,
+        "aggregation_policy_hash": load_aggregation_policy(config.aggregation_policy).hash,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
@@ -447,6 +478,10 @@ def _manifest(
             "adjudication_policy_version": load_adjudication_policy(config.adjudication_policy).version,
             "adjudication_policy_source": load_adjudication_policy(config.adjudication_policy).source,
             "adjudication_policy_hash": load_adjudication_policy(config.adjudication_policy).hash,
+            "aggregation_policy": load_aggregation_policy(config.aggregation_policy).name,
+            "aggregation_policy_version": load_aggregation_policy(config.aggregation_policy).version,
+            "aggregation_policy_source": load_aggregation_policy(config.aggregation_policy).source,
+            "aggregation_policy_hash": load_aggregation_policy(config.aggregation_policy).hash,
             "evidence_pack_hash": canonical_hash(pack),
         },
         "cache_key": key,
@@ -627,6 +662,7 @@ def classify_evidence(
     panel = load_judge_panel(config.judge_panel)
     extractor = load_evidence_extractor(config.evidence_extractor)
     policy = load_adjudication_policy(config.adjudication_policy)
+    aggregation = load_aggregation_policy(config.aggregation_policy)
     mode = mode or config.execution_mode
     client = client or OpenRouterClient()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -680,7 +716,7 @@ def classify_evidence(
 
     disputes = compare_judges(completions["judge_a"].document, completions["judge_b"].document, rubric, policy)
     adjudication = None
-    if disputes:
+    if disputes and aggregation.adjudicator_scope != "none":
         executed = _execute_role(
             client=client,
             mode=mode,
@@ -732,6 +768,7 @@ def classify_evidence(
         panel=panel,
         extractor=extractor,
         policy=policy,
+        aggregation=aggregation,
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)

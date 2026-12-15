@@ -1,0 +1,9 @@
+[aggregation_policy]
+name = "material-dispute-conservative-merge-v1"
+version = "1.0"
+merge_strategy = "conservative"
+judge_a_weight = 0.5
+judge_b_weight = 0.5
+unknown_handling = "prefer_known"
+adjudicator_scope = "material_disputes"
+confidence_strategy = "minimum"

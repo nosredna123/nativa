@@ -294,10 +294,13 @@ The repository now implements declarative, hashed specification objects for:
 - evidence extractors, including token budgets, caps, radii, bonuses, and
   penalties;
 - adjudication policies, including dispute thresholds and unknown-family
-  handling.
+  handling;
+- aggregation policies, including merge strategy, judge weights, unknown
+  handling, adjudicator scope, and confidence strategy.
 
 CLI flags expose each layer: `--rules`, `--gate-set`, `--prompt-template`,
-`--judge-panel`, `--evidence-extractor`, and `--adjudication-policy`.
+`--judge-panel`, `--evidence-extractor`, `--adjudication-policy`, and
+`--aggregation-policy`.
 Verdicts and manifests record the name, version, source, and hash of every
 layer. Rule-only changes can use `rescore`/`compare-rules`; gate, prompt,
 panel, extractor, or adjudication changes create new answer/configuration

@@ -5,10 +5,23 @@
   "type": "object",
   "description": "Declarative NATIVA specification file: rubric/gate-set, prompt template, judge panel, evidence extractor, or adjudication policy.",
   "properties": {
-    "rubric": {"type": "object"},
-    "prompt_template": {"type": "object"},
-    "judge_panel": {"type": "object"},
-    "evidence_extractor": {"type": "object"},
-    "adjudication_policy": {"type": "object"}
+    "rubric": {
+      "type": "object"
+    },
+    "prompt_template": {
+      "type": "object"
+    },
+    "judge_panel": {
+      "type": "object"
+    },
+    "evidence_extractor": {
+      "type": "object"
+    },
+    "adjudication_policy": {
+      "type": "object"
+    },
+    "aggregation_policy": {
+      "type": "object"
+    }
   }
 }

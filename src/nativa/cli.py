@@ -144,6 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--judge-panel", help="builtin judge panel or TOML/JSON file")
     classify.add_argument("--evidence-extractor", help="builtin evidence extractor or TOML/JSON file")
     classify.add_argument("--adjudication-policy", help="builtin adjudication policy or TOML/JSON file")
+    classify.add_argument("--aggregation-policy", help="builtin aggregation policy or TOML/JSON file")
 
     rescore = subparsers.add_parser("rescore", help="rescore saved judge answers under a rule set")
     rescore.add_argument("verdicts", type=Path)
@@ -190,6 +191,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.judge_panel: overrides["judge_panel"] = args.judge_panel
             if args.evidence_extractor: overrides["evidence_extractor"] = args.evidence_extractor
             if args.adjudication_policy: overrides["adjudication_policy"] = args.adjudication_policy
+            if args.aggregation_policy: overrides["aggregation_policy"] = args.aggregation_policy
             if overrides:
                 config = replace(config, **overrides)
             load_rule_set(config.rule_set)
