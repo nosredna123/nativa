@@ -59,3 +59,18 @@ def test_inventory_excludes_planning_dirs(tmp_path: Path) -> None:
     (tmp_path / "backend" / "app.py").write_text("agent.invoke()")
     result = inventory(tmp_path)
     assert [path.as_posix() for path in result.files] == ["backend/app.py"]
+
+
+def test_boundary_excerpt_and_overlap_suppression(tmp_path: Path) -> None:
+    (tmp_path / "agent.py").write_text(
+        "from langchain.agents import create_agent\n"
+        + "\n".join(f"value_{i} = {i}" for i in range(60))
+        + "\nagent = create_agent(model=model, tools=[search_tool])\n",
+        encoding="utf-8",
+    )
+    pack = build_evidence_pack(
+        Snapshot("repo", "https://github.com/example/repo", "a" * 40, tmp_path)
+    )
+    assert any("create_agent(model=" in item["excerpt"] for item in pack["evidence"])
+    ranges = [(item["path"], item["start_line"], item["end_line"]) for item in pack["evidence"]]
+    assert len(ranges) == len(set(ranges))
