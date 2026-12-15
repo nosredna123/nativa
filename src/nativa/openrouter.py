@@ -82,6 +82,10 @@ def provider_safe_schema(value):
             result["enum"] = [item]
         else:
             result[key] = provider_safe_schema(item)
+    if result.get("type") == "object" and isinstance(result.get("properties"), dict):
+        # OpenAI strict structured outputs require every property to be listed.
+        result["required"] = list(result["properties"])
+        result["additionalProperties"] = False
     return result
 
 
