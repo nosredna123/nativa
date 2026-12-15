@@ -1,0 +1,22 @@
+[rule_set]
+name = "balanced"
+version = "1.0"
+runtime_min_strength = 2
+main_dependence_min_strength = 2
+dynamic_min_strength = 2
+dynamic_mode = "any"
+integration_min_strength = 2
+integration_mode = "any"
+integration_dimension_min_score = 0.67
+unknown_policy = "balanced"
+counterevidence_min_strength = 2
+counterevidence_policy = "both_block"
+family_profile_weight = 0.70
+family_dominance_weight = 0.30
+family_primary_min_score = 0.67
+family_primary_alt_min_score = 0.60
+family_primary_alt_min_margin = 0.20
+family_secondary_min_score = 0.55
+family_secondary_max_gap = 0.12
+family_min_dominance = 2
+trait_min_score = 0.55

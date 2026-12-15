@@ -1,0 +1,14 @@
+[rule_set]
+name = "strict"
+version = "1.0"
+dynamic_min_strength = 3
+integration_min_strength = 3
+integration_dimension_min_score = 0.80
+unknown_policy = "strict"
+counterevidence_policy = "either_block"
+family_primary_min_score = 0.75
+family_primary_alt_min_score = 0.70
+family_primary_alt_min_margin = 0.25
+family_secondary_min_score = 0.65
+family_secondary_max_gap = 0.08
+trait_min_score = 0.67

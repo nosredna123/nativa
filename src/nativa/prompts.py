@@ -1,5 +1,6 @@
 """Versioned judge and adjudicator prompts."""
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -75,3 +76,15 @@ Apply the same strength and evidence-tier rules as the judges. Prefer unknown to
         {"role": "system", "content": system},
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
     ]
+
+
+def prompt_template_hash() -> str:
+    """Hash rubric questions and fixed prompt instructions, excluding evidence."""
+    payload = {
+        "prompt_version": PROMPT_VERSION,
+        "rubric_version": RUBRIC_VERSION,
+        "questions": rubric_questions(),
+    }
+    return "sha256:" + hashlib.sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()

@@ -1,0 +1,14 @@
+[rule_set]
+name = "lenient"
+version = "1.0"
+dynamic_min_strength = 1
+integration_min_strength = 1
+integration_dimension_min_score = 0.55
+unknown_policy = "lenient"
+counterevidence_policy = "ignore"
+family_primary_min_score = 0.55
+family_primary_alt_min_score = 0.50
+family_primary_alt_min_margin = 0.10
+family_secondary_min_score = 0.45
+family_secondary_max_gap = 0.18
+trait_min_score = 0.45

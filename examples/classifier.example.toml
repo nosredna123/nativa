@@ -21,3 +21,6 @@ analysis_timeout_seconds = 900
 keep_evidence_excerpts = true
 write_markdown = true
 write_csv_summary = true
+
+[classification]
+rule_set = "balanced"

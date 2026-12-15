@@ -25,6 +25,9 @@ nativa validate repos.json
 nativa classify repos.json --out verdicts/
 nativa classify repos.json --out verdicts/ --resume
 nativa benchmark verdicts/ --labels labels.json
+nativa classify repos.json --rules strict --out verdicts-strict/
+nativa rescore verdicts/ --rules lenient --out verdicts-lenient/
+nativa compare-rules verdicts/ --rules strict,balanced,lenient
 ```
 
 Default execution is all-batch through OpenRouter:
@@ -47,5 +50,5 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 
 ## Next steps
 
-1. Pilot on SmartFlow, Bulicoso, and RevisAI.
+1. Rerun the pilot under the parameterized reference configuration.
 2. Run the 14-repository target corpus and calibrate against human labels and external controls.

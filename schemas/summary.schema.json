@@ -107,6 +107,36 @@
           },
           "cache_hit": {
             "type": "boolean"
+          },
+          "rule_set_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rule_set_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rule_set_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reference_configuration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gate_set": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }
