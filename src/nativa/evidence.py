@@ -11,6 +11,10 @@ from nativa.signals import signals_for
 SECRET_PATTERN = re.compile(
     r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b\s*[:=]\s*['\"][^'\"]+['\"]"
 )
+BOUNDARY_PATTERN = re.compile(
+    r"create_agent\(|AgentExecutor\(|create_react_agent\(|tools\s*=|\.invoke\(|\.ainvoke\(|"
+    r"tool_calls|function_call|bind_tools|StateGraph|add_node|add_edge"
+)
 TIER_BY_PATH = (
     (("test", "tests", "spec"), "tests", "test"),
     (("docker", "deploy", ".github/workflows"), "deployment", "config_excerpt"),
@@ -62,13 +66,14 @@ def build_evidence_pack(
         if not file_signals and tier not in {"readme", "package_metadata"}:
             continue
         lines = text.splitlines() or [""]
-        centers = [
-            index
-            for index, line in enumerate(lines)
-            if signals_for(line)
-        ][:8] or [0]
+        signal_centers = [index for index, line in enumerate(lines) if signals_for(line)]
+        boundary_centers = [
+            index for index, line in enumerate(lines) if BOUNDARY_PATTERN.search(line)
+        ]
+        centers = list(dict.fromkeys(boundary_centers + signal_centers))[:10] or [0]
         for center in centers:
-            start, end, excerpt, redacted = _excerpt(lines, center)
+            radius = 20 if BOUNDARY_PATTERN.search(lines[center]) else 12
+            start, end, excerpt, redacted = _excerpt(lines, center, radius=radius)
             excerpt_signals = signals_for(excerpt) or file_signals
             polarity = (
                 "counter"
@@ -91,6 +96,10 @@ def build_evidence_pack(
             if any(token in lowered_path for token in ("backend", "back-end", "server", "api", "ai-service")):
                 score += 15
             score += 10 if polarity == "counter" else 0
+            if BOUNDARY_PATTERN.search(excerpt):
+                score += 80
+            if any(token in lowered_path for token in ("/batches/", "/dataset/", "/datasets/", "/corpus/")):
+                score -= 70
             candidates.append(
                 {
                     "_score": score,
@@ -119,11 +128,26 @@ def build_evidence_pack(
     selected: list[dict] = []
     estimated_tokens = 0
     per_file: dict[str, int] = {}
+    per_directory: dict[str, int] = {}
     tier_counts: dict[str, int] = {}
     frontend_count = 0
     tier_caps = {"tests": 8, "architecture_doc": 6, "readme": 4, "package_metadata": 6}
     for item in ordered:
         if per_file.get(item["path"], 0) >= 3:
+            continue
+        if any(
+            existing["path"] == item["path"]
+            and max(existing["start_line"], item["start_line"])
+            <= min(existing["end_line"], item["end_line"])
+            for existing in selected
+        ):
+            continue
+        directory = str(Path(item["path"]).parent)
+        directory_cap = 4 if any(
+            token in f"/{item['path'].lower()}/"
+            for token in ("/batches/", "/dataset/", "/datasets/", "/corpus/")
+        ) else 16
+        if per_directory.get(directory, 0) >= directory_cap:
             continue
         if tier_counts.get(item["tier"], 0) >= tier_caps.get(item["tier"], 10_000):
             continue
@@ -133,11 +157,13 @@ def build_evidence_pack(
         )
         if is_frontend and frontend_count >= 12:
             continue
-        item_tokens = max(1, len(item["excerpt"]) // 4)
+        # Pilot calibration: Portuguese/code prompts averaged about 2.1 chars/token.
+        item_tokens = max(1, len(item["excerpt"]) // 2)
         if selected and estimated_tokens + item_tokens > max_tokens:
             continue
         selected.append(item)
         per_file[item["path"]] = per_file.get(item["path"], 0) + 1
+        per_directory[directory] = per_directory.get(directory, 0) + 1
         tier_counts[item["tier"]] = tier_counts.get(item["tier"], 0) + 1
         if is_frontend:
             frontend_count += 1

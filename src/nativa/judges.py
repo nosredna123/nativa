@@ -101,14 +101,20 @@ def compare_judges(judge_a: dict, judge_b: dict) -> list[dict]:
     for question_id in QUESTION_IDS:
         a, b = a_by_id[question_id], b_by_id[question_id]
         reason = None
-        if question_id.startswith("GATE-") and a["strength"] != b["strength"]:
+        strengths = (a["strength"], b["strength"])
+        if question_id.startswith("GATE-") and (
+            (None in strengths and max(strength or 0 for strength in strengths) >= 1)
+            or (None not in strengths and abs(a["strength"] - b["strength"]) > 1)
+            or set(strengths) == {0, 2}
+            or set(strengths) == {0, 3}
+        ):
             reason = "gate_conflict"
-        elif a["strength"] is None or b["strength"] is None:
+        elif (a["strength"] is None or b["strength"] is None) and question_id.startswith("FAM-"):
             if a["strength"] != b["strength"]:
                 reason = "unknown_key"
-        elif abs(a["strength"] - b["strength"]) > 1:
+        elif None not in strengths and abs(a["strength"] - b["strength"]) > 1:
             reason = "strength_gap"
-        elif min(a["confidence"], b["confidence"]) < 0.45 and a["strength"] != b["strength"]:
+        elif None not in strengths and min(a["confidence"], b["confidence"]) < 0.45 and a["strength"] != b["strength"]:
             reason = "low_confidence"
         if reason:
             disputes.append(
@@ -177,7 +183,8 @@ def build_verdict(
     for family, score in ranked:
         label = "none"
         if paradigm_value == "llm_native" and dominance[family] >= 2:
-            if not primary_assigned and score >= 0.67:
+            margin = score - ranked[1][1] if len(ranked) > 1 else score
+            if not primary_assigned and (score >= 0.67 or (score >= 0.60 and margin >= 0.20)):
                 label = "primary"
                 primary_assigned = True
             elif score >= 0.55 or (ranked and ranked[0][1] - score <= 0.12):
@@ -300,7 +307,7 @@ def _call_record(
             "message_count": len(messages),
             "message_roles": [message.get("role") for message in messages],
             "prompt_chars": len(prompt_text),
-            "prompt_estimated_tokens": max(1, len(prompt_text) // 4),
+            "prompt_estimated_tokens": max(1, len(prompt_text) // 2),
             "messages_hash": canonical_hash(messages),
         },
         "response_document_hash": canonical_hash(completion.document),
