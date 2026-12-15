@@ -64,3 +64,19 @@ def test_rule_set_hash_and_provenance() -> None:
     assert rules.hash.startswith("sha256:")
     assert rules.provenance()["rule_set_name"] == "balanced"
     assert rules.provenance()["gate_set"] == "gate-set-maia-v1"
+
+
+def test_parameterized_specs_load_and_hash() -> None:
+    from nativa.specs import (
+        load_adjudication_policy, load_evidence_extractor, load_judge_panel,
+        load_prompt_template, load_rubric_spec,
+    )
+
+    rubric = load_rubric_spec()
+    assert len(rubric.question_ids) == 38
+    assert rubric.gate_roles["dynamic"] == "GATE-03"
+    for loader in (
+        load_prompt_template, load_judge_panel,
+        load_evidence_extractor, load_adjudication_policy,
+    ):
+        assert loader().hash.startswith("sha256:")

@@ -20,6 +20,7 @@ from nativa.judges import JudgeValidationError, build_verdict, classify_evidence
 from nativa.metrics import canonical_hash
 from nativa.openrouter import OpenRouterError
 from nativa.rules import load_rule_set
+from nativa.specs import load_evidence_extractor
 from nativa.validation import ValidationError, load_input
 
 ESTIMATED_COST_PER_REPOSITORY_USD = 0.16
@@ -138,6 +139,11 @@ def build_parser() -> argparse.ArgumentParser:
     classify.add_argument("--mode", choices=["sync", "batch"])
     classify.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
     classify.add_argument("--rules", help="builtin rule set (strict|balanced|lenient) or TOML/JSON file")
+    classify.add_argument("--gate-set", help="builtin gate set or TOML/JSON rubric/gate-set file")
+    classify.add_argument("--prompt-template", help="builtin prompt template or TOML/JSON file")
+    classify.add_argument("--judge-panel", help="builtin judge panel or TOML/JSON file")
+    classify.add_argument("--evidence-extractor", help="builtin evidence extractor or TOML/JSON file")
+    classify.add_argument("--adjudication-policy", help="builtin adjudication policy or TOML/JSON file")
 
     rescore = subparsers.add_parser("rescore", help="rescore saved judge answers under a rule set")
     rescore.add_argument("verdicts", type=Path)
@@ -153,6 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
     evidence.add_argument("input", type=Path)
     evidence.add_argument("--out", type=Path, default=Path("verdicts"))
     evidence.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
+    evidence.add_argument("--evidence-extractor", help="builtin evidence extractor or TOML/JSON file")
 
     benchmark = subparsers.add_parser("benchmark", help="benchmark verdicts against labels")
     benchmark.add_argument("verdicts", type=Path)
@@ -175,9 +182,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"dry-run: {count} repositories, estimated USD {estimate:.2f}")
                 return 0
             config = load_config(args.config)
-            if args.rules:
-                from dataclasses import replace
-                config = replace(config, rule_set=args.rules)
+            from dataclasses import replace
+            overrides = {}
+            if args.rules: overrides["rule_set"] = args.rules
+            if args.gate_set: overrides["gate_set"] = args.gate_set
+            if args.prompt_template: overrides["prompt_template"] = args.prompt_template
+            if args.judge_panel: overrides["judge_panel"] = args.judge_panel
+            if args.evidence_extractor: overrides["evidence_extractor"] = args.evidence_extractor
+            if args.adjudication_policy: overrides["adjudication_policy"] = args.adjudication_policy
+            if overrides:
+                config = replace(config, **overrides)
             load_rule_set(config.rule_set)
             mode = args.mode or config.execution_mode
             rows: list[dict] = []
@@ -194,11 +208,14 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 try:
                     snapshot = acquire(repository, args.workdir)
+                    extractor = load_evidence_extractor(config.evidence_extractor)
+                    if extractor.source == "builtin":
+                        from dataclasses import replace as _replace
+                        extractor = _replace(extractor, target_tokens=config.target_evidence_tokens, max_tokens=config.max_evidence_tokens)
                     pack = build_evidence_pack(
                         snapshot,
                         subject_path=repository.get("path"),
-                        target_tokens=config.target_evidence_tokens,
-                        max_tokens=config.max_evidence_tokens,
+                        extractor=extractor,
                     )
                     result = classify_evidence(
                         pack, config, output_dir, mode=mode, resume=args.resume,
@@ -226,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
             document = load_input(args.input)
             for repository in document["repositories"]:
                 snapshot = acquire(repository, args.workdir)
-                pack = build_evidence_pack(snapshot, subject_path=repository.get("path"))
+                pack = build_evidence_pack(snapshot, subject_path=repository.get("path"), extractor=load_evidence_extractor(args.evidence_extractor))
                 output = args.out / repository["id"] / "evidence.json"
                 output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -20,6 +20,10 @@ from nativa.openrouter import Completion, OpenRouterClient, request_body
 from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages, judge_messages, prompt_template_hash
 from nativa.rubric import QUESTION_IDS
 from nativa.rules import PRESETS, RuleSet, load_rule_set
+from nativa.specs import (
+    load_adjudication_policy, load_evidence_extractor, load_judge_panel,
+    load_prompt_template, load_rubric_spec,
+)
 from nativa.scoring import dimension_scores, family_scores, paradigm
 
 WEAK_TIERS = {"readme", "package_metadata", "commit_metadata", "github_metadata", "tests"}
@@ -33,6 +37,27 @@ def _validate_schema(document: dict, schema_name: str) -> None:
     path = Path(__file__).resolve().parents[2] / "schemas" / schema_name
     schema = json.loads(path.read_text(encoding="utf-8"))
     errors = sorted(Draft202012Validator(schema).iter_errors(document), key=str)
+    if errors:
+        raise JudgeValidationError("; ".join(error.message for error in errors))
+
+
+def _answer_schema(rubric, adjudication=False):
+    path = Path(__file__).resolve().parents[2] / "schemas" / ("adjudication.schema.json" if adjudication else "judge-answers.schema.json")
+    schema = json.loads(path.read_text(encoding="utf-8"))
+    # Dynamic rubric: question IDs are data, not a fixed enum.
+    def relax(value):
+        if isinstance(value, dict):
+            if value.get("enum") and set(value["enum"]) <= set(QUESTION_IDS):
+                return {"type": "string"}
+            return {k: relax(v) for k, v in value.items() if k not in {"minItems", "maxItems"}}
+        if isinstance(value, list):
+            return [relax(v) for v in value]
+        return value
+    return relax(schema)
+
+
+def _validate_answers_schema(document, rubric, adjudication=False):
+    errors = sorted(Draft202012Validator(_answer_schema(rubric, adjudication)).iter_errors(document), key=str)
     if errors:
         raise JudgeValidationError("; ".join(error.message for error in errors))
 
@@ -68,13 +93,14 @@ def normalize_answers(document: dict, *, adjudication: bool = False) -> list[dic
     return repairs
 
 
-def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool = False) -> list[dict]:
+def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool = False, rubric=None) -> list[dict]:
+    rubric = rubric or load_rubric_spec()
     repairs = normalize_answers(document, adjudication=adjudication)
-    _validate_schema(document, "adjudication.schema.json" if adjudication else "judge-answers.schema.json")
+    _validate_answers_schema(document, rubric, adjudication)
     answers = document["final_answers"] if adjudication else document["answers"]
     ids = [answer["question_id"] for answer in answers]
-    if not adjudication and Counter(ids) != Counter(QUESTION_IDS):
-        raise JudgeValidationError("judge must answer each of the 38 questions exactly once")
+    if not adjudication and Counter(ids) != Counter(rubric.question_ids):
+        raise JudgeValidationError("judge must answer each rubric question exactly once")
     if len(ids) != len(set(ids)):
         raise JudgeValidationError("duplicate question answers")
     evidence_by_id = {item["id"]: item for item in evidence_pack["evidence"]}
@@ -85,7 +111,7 @@ def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool 
             raise JudgeValidationError(f"unknown evidence ids: {', '.join(missing)}")
         strength = answer["strength"]
         if strength is not None and strength >= 2 and (
-            answer["question_id"].startswith("GATE-") or answer["question_id"].startswith("FAM-")
+            answer["question_id"] in set(rubric.gate_roles.values()) or answer["question_id"] in set(rubric.family_questions.values())
         ):
             tiers = {evidence_by_id[evidence_id]["tier"] for evidence_id in answer["evidence_ids"]}
             if tiers and tiers <= WEAK_TIERS:
@@ -95,27 +121,31 @@ def validate_answers(document: dict, evidence_pack: dict, *, adjudication: bool 
     return repairs
 
 
-def compare_judges(judge_a: dict, judge_b: dict) -> list[dict]:
+def compare_judges(judge_a: dict, judge_b: dict, rubric=None, policy=None) -> list[dict]:
+    rubric = rubric or load_rubric_spec()
+    policy = policy or load_adjudication_policy()
     a_by_id = {answer["question_id"]: answer for answer in judge_a["answers"]}
     b_by_id = {answer["question_id"]: answer for answer in judge_b["answers"]}
     disputes = []
-    for question_id in QUESTION_IDS:
+    for question_id in rubric.question_ids:
         a, b = a_by_id[question_id], b_by_id[question_id]
         reason = None
         strengths = (a["strength"], b["strength"])
-        if question_id.startswith("GATE-") and (
-            (None in strengths and max(strength or 0 for strength in strengths) >= 1)
-            or (None not in strengths and abs(a["strength"] - b["strength"]) > 1)
+        if policy.adjudicate_all_disagreements and a["strength"] != b["strength"]:
+            reason = "gate_conflict" if question_id in set(rubric.gate_roles.values()) else "strength_gap"
+        elif question_id in set(rubric.gate_roles.values()) and (
+            (None in strengths and max(strength or 0 for strength in strengths) >= policy.gate_unknown_min_strength)
+            or (None not in strengths and abs(a["strength"] - b["strength"]) > policy.strength_gap)
             or set(strengths) == {0, 2}
             or set(strengths) == {0, 3}
         ):
             reason = "gate_conflict"
-        elif (a["strength"] is None or b["strength"] is None) and question_id.startswith("FAM-"):
+        elif policy.adjudicate_unknown_family and (a["strength"] is None or b["strength"] is None) and question_id in set(rubric.family_questions.values()):
             if a["strength"] != b["strength"]:
                 reason = "unknown_key"
-        elif None not in strengths and abs(a["strength"] - b["strength"]) > 1:
+        elif None not in strengths and abs(a["strength"] - b["strength"]) > policy.strength_gap:
             reason = "strength_gap"
-        elif None not in strengths and min(a["confidence"], b["confidence"]) < 0.45 and a["strength"] != b["strength"]:
+        elif None not in strengths and min(a["confidence"], b["confidence"]) < policy.low_confidence_threshold and a["strength"] != b["strength"]:
             reason = "low_confidence"
         if reason:
             disputes.append(
@@ -129,14 +159,15 @@ def compare_judges(judge_a: dict, judge_b: dict) -> list[dict]:
     return disputes
 
 
-def merge_answers(judge_a: dict, judge_b: dict, adjudication: dict | None) -> dict[str, RubricAnswer]:
+def merge_answers(judge_a: dict, judge_b: dict, adjudication: dict | None, rubric=None) -> dict[str, RubricAnswer]:
+    rubric = rubric or load_rubric_spec()
     a_by_id = {answer["question_id"]: answer for answer in judge_a["answers"]}
     b_by_id = {answer["question_id"]: answer for answer in judge_b["answers"]}
     final = {}
     if adjudication:
         final = {answer["question_id"]: answer for answer in adjudication["final_answers"]}
     merged: dict[str, RubricAnswer] = {}
-    for question_id in QUESTION_IDS:
+    for question_id in rubric.question_ids:
         if question_id in final:
             chosen = final[question_id]
         else:
@@ -167,20 +198,23 @@ def build_verdict(
     disputes: list[dict],
     rules: RuleSet | None = None,
     judge_panel: str = "judge-panel-openrouter-batch-v1",
+    rubric=None,
+    template=None,
+    panel=None,
+    extractor=None,
+    policy=None,
 ) -> dict:
     rules = rules or PRESETS["balanced"]
-    answers = merge_answers(judge_a, judge_b, adjudication)
-    paradigm_value = paradigm(answers, rules)
-    dimensions = dimension_scores(answers, rules)
-    families = family_scores(answers, rules)
-    dominance = {
-        "agentic": answers["FAM-AGENTIC"].strength or 0,
-        "rag_centric": answers["FAM-RAG"].strength or 0,
-        "tool_heavy": answers["FAM-TOOL"].strength or 0,
-        "governance_critical": answers["FAM-GOVERNANCE"].strength or 0,
-        "memory_intensive": answers["FAM-MEMORY"].strength or 0,
-        "workflow_centric": answers["FAM-WORKFLOW"].strength or 0,
-    }
+    rubric = rubric or load_rubric_spec()
+    template = template or load_prompt_template()
+    panel = panel or load_judge_panel(judge_panel)
+    extractor = extractor or load_evidence_extractor()
+    policy = policy or load_adjudication_policy(panel.adjudication_policy)
+    answers = merge_answers(judge_a, judge_b, adjudication, rubric)
+    paradigm_value = paradigm(answers, rules, rubric)
+    dimensions = dimension_scores(answers, rules, rubric)
+    families = family_scores(answers, rules, rubric)
+    dominance = {family: answers[qid].strength or 0 for family, qid in rubric.family_questions.items()}
     ranked = sorted(families.items(), key=lambda item: item[1], reverse=True)
     family_entries = []
     primary_assigned = False
@@ -198,7 +232,7 @@ def build_verdict(
         )
     known = [answer for answer in answers.values() if answer.strength is not None]
     coverage = len(known) / len(answers)
-    agreement = 1 - (len(disputes) / len(QUESTION_IDS))
+    agreement = 1 - (len(disputes) / len(rubric.question_ids))
     confidence = round(max(0.0, min(1.0,
         rules.confidence_coverage_weight * coverage
         + rules.confidence_agreement_weight * agreement
@@ -231,10 +265,27 @@ def build_verdict(
         "adjudicated_question_ids": [dispute["question_id"] for dispute in disputes] if adjudication else [],
         "configuration": {
             **rules.provenance(),
-            "rubric_version": RUBRIC_VERSION,
-            "prompt_version": PROMPT_VERSION,
-            "prompt_template_hash": prompt_template_hash(),
-            "judge_panel": judge_panel,
+            "gate_set": rubric.name,
+            "gate_set_version": rubric.version,
+            "gate_set_source": rubric.source,
+            "gate_set_hash": rubric.hash,
+            "rubric_version": rubric.version,
+            "prompt_version": template.version,
+            "prompt_template": template.name,
+            "prompt_template_source": template.source,
+            "prompt_template_hash": prompt_template_hash(rubric, template),
+            "judge_panel": panel.name,
+            "judge_panel_version": panel.version,
+            "judge_panel_source": panel.source,
+            "judge_panel_hash": panel.hash,
+            "evidence_extractor": extractor.name,
+            "evidence_extractor_version": extractor.version,
+            "evidence_extractor_source": extractor.source,
+            "evidence_extractor_hash": extractor.hash,
+            "adjudication_policy": policy.name,
+            "adjudication_policy_version": policy.version,
+            "adjudication_policy_source": policy.source,
+            "adjudication_policy_hash": policy.hash,
             "evidence_pack_hash": canonical_hash(evidence_pack),
         },
         "rationale": f"Deterministic rubric v{RUBRIC_VERSION} scoring from two judges"
@@ -252,8 +303,11 @@ def cache_key(evidence_pack: dict, config: Config, mode: str) -> str:
         "mode": mode,
         "temperature": config.temperature,
         "rule_set_hash": load_rule_set(config.rule_set).hash,
-        "judge_panel": config.judge_panel,
-        "prompt_template_hash": prompt_template_hash(),
+        "gate_set_hash": load_rubric_spec(config.gate_set).hash,
+        "judge_panel_hash": load_judge_panel(config.judge_panel).hash,
+        "prompt_template_hash": prompt_template_hash(load_rubric_spec(config.gate_set), load_prompt_template(config.prompt_template)),
+        "evidence_extractor_hash": load_evidence_extractor(config.evidence_extractor).hash,
+        "adjudication_policy_hash": load_adjudication_policy(config.adjudication_policy).hash,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
@@ -372,10 +426,27 @@ def _manifest(
         "config_hash": canonical_hash(config_dict),
         "configuration": {
             **load_rule_set(config.rule_set).provenance(),
-            "rubric_version": RUBRIC_VERSION,
-            "prompt_version": PROMPT_VERSION,
-            "prompt_template_hash": prompt_template_hash(),
-            "judge_panel": config.judge_panel,
+            "gate_set": load_rubric_spec(config.gate_set).name,
+            "gate_set_version": load_rubric_spec(config.gate_set).version,
+            "gate_set_source": load_rubric_spec(config.gate_set).source,
+            "gate_set_hash": load_rubric_spec(config.gate_set).hash,
+            "rubric_version": load_rubric_spec(config.gate_set).version,
+            "prompt_version": load_prompt_template(config.prompt_template).version,
+            "prompt_template": load_prompt_template(config.prompt_template).name,
+            "prompt_template_source": load_prompt_template(config.prompt_template).source,
+            "prompt_template_hash": prompt_template_hash(load_rubric_spec(config.gate_set), load_prompt_template(config.prompt_template)),
+            "judge_panel": load_judge_panel(config.judge_panel).name,
+            "judge_panel_version": load_judge_panel(config.judge_panel).version,
+            "judge_panel_source": load_judge_panel(config.judge_panel).source,
+            "judge_panel_hash": load_judge_panel(config.judge_panel).hash,
+            "evidence_extractor": load_evidence_extractor(config.evidence_extractor).name,
+            "evidence_extractor_version": load_evidence_extractor(config.evidence_extractor).version,
+            "evidence_extractor_source": load_evidence_extractor(config.evidence_extractor).source,
+            "evidence_extractor_hash": load_evidence_extractor(config.evidence_extractor).hash,
+            "adjudication_policy": load_adjudication_policy(config.adjudication_policy).name,
+            "adjudication_policy_version": load_adjudication_policy(config.adjudication_policy).version,
+            "adjudication_policy_source": load_adjudication_policy(config.adjudication_policy).source,
+            "adjudication_policy_hash": load_adjudication_policy(config.adjudication_policy).hash,
             "evidence_pack_hash": canonical_hash(pack),
         },
         "cache_key": key,
@@ -468,6 +539,8 @@ def _execute_role(
     temperature: float,
     output_dir: Path,
     resume: bool,
+    panel=None,
+    rubric=None,
 ) -> tuple[Completion, dict] | None:
     result_path = output_dir / f"{role}.json"
     state_path = output_dir / f"{role}.batch-state.json"
@@ -484,7 +557,7 @@ def _execute_role(
              "provider": raw.get("provider"), "usage": usage, "resumed_from_file": True},
             None, raw or None,
         )
-        resumed_body = request_body(model, messages, schema_name, temperature)
+        resumed_body = request_body(model, messages, schema_name, temperature, panel=panel, schema=_answer_schema(rubric, schema_name.startswith("adjudication")) if rubric else None)
         if mode == "sync":
             resumed_body["model"] = model.removesuffix(":batch")
         _write_call_artifacts(output_dir, role, resumed_body, messages, completion=completion)
@@ -495,7 +568,7 @@ def _execute_role(
             latency_ms=0.0, custom_id=f"{output_dir.name}-{role}"[:64],
             resumed_from_file=True,
         )
-    body = request_body(model, messages, schema_name, temperature)
+    body = request_body(model, messages, schema_name, temperature, panel=panel, schema=_answer_schema(rubric, schema_name.startswith("adjudication")) if rubric else None)
     custom_id = f"{output_dir.name}-{role}"[:64]
     _write_call_artifacts(output_dir, role, body, messages)
     if mode == "sync":
@@ -547,6 +620,13 @@ def classify_evidence(
     client: OpenRouterClient | None = None,
 ) -> dict:
     """Run judges/adjudicator or return pending batch state. Caller authorizes spend."""
+    from nativa.config import apply_judge_panel
+    config = apply_judge_panel(config)
+    rubric = load_rubric_spec(config.gate_set)
+    template = load_prompt_template(config.prompt_template)
+    panel = load_judge_panel(config.judge_panel)
+    extractor = load_evidence_extractor(config.evidence_extractor)
+    policy = load_adjudication_policy(config.adjudication_policy)
     mode = mode or config.execution_mode
     client = client or OpenRouterClient()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -574,11 +654,13 @@ def classify_evidence(
             mode=mode,
             role=role,
             model=model,
-            messages=judge_messages(evidence_pack, role, model),
+            messages=judge_messages(evidence_pack, role, model, rubric, template),
             schema_name="judge-answers.schema.json",
             temperature=config.temperature,
             output_dir=output_dir,
             resume=resume,
+            panel=panel,
+            rubric=rubric,
         )
         if executed is None:
             _write_manifest_and_metrics(
@@ -590,13 +672,13 @@ def classify_evidence(
             )
             return {"status": "pending_batch", "pending_role": role, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
         completion, call = executed
-        repairs = validate_answers(completion.document, evidence_pack)
+        repairs = validate_answers(completion.document, evidence_pack, rubric=rubric)
         normalization_repairs.extend({"role": role, **repair} for repair in repairs)
         _write_json(output_dir / f"{role}.json", completion.document)
         completions[role] = completion
         calls.append(call)
 
-    disputes = compare_judges(completions["judge_a"].document, completions["judge_b"].document)
+    disputes = compare_judges(completions["judge_a"].document, completions["judge_b"].document, rubric, policy)
     adjudication = None
     if disputes:
         executed = _execute_role(
@@ -610,11 +692,15 @@ def classify_evidence(
                 completions["judge_a"].document,
                 completions["judge_b"].document,
                 config.adjudicator_model,
+                rubric,
+                template,
             ),
             schema_name="adjudication.schema.json",
             temperature=config.temperature,
             output_dir=output_dir,
             resume=resume,
+            panel=panel,
+            rubric=rubric,
         )
         if executed is None:
             _write_manifest_and_metrics(
@@ -627,7 +713,7 @@ def classify_evidence(
             return {"status": "pending_batch", "pending_role": "adjudicator", "disputes": disputes, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
         completion, call = executed
         completion.document["disputes"] = disputes
-        repairs = validate_answers(completion.document, evidence_pack, adjudication=True)
+        repairs = validate_answers(completion.document, evidence_pack, adjudication=True, rubric=rubric)
         normalization_repairs.extend({"role": "adjudicator", **repair} for repair in repairs)
         _write_json(output_dir / "adjudicator.json", completion.document)
         adjudication = completion.document
@@ -641,6 +727,11 @@ def classify_evidence(
         disputes,
         rules=load_rule_set(config.rule_set),
         judge_panel=config.judge_panel,
+        rubric=rubric,
+        template=template,
+        panel=panel,
+        extractor=extractor,
+        policy=policy,
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)

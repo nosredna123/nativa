@@ -1,6 +1,6 @@
 # NATIVA Reference Configuration and Extension Points
 
-Status: design proposal, 2026-12-15. This document defines how NATIVA can
+Status: design and initial complete parameterized implementation, 2026-12-15. This document defines how NATIVA can
 serve both as a reproducible reference implementation for LLM-native
 architecture classification and as an extensible toolkit that other
 scientists can adapt in future work.
@@ -279,3 +279,26 @@ Recommended order:
 The first implementation step should preserve current behavior exactly.
 Parameterization is successful only if the reference configuration
 reproduces the calibrated pilot verdicts before any new option is used.
+
+
+## 11. Implemented parameterization
+
+The repository now implements declarative, hashed specification objects for:
+
+- rule sets (`strict`, `balanced`, `lenient`, or TOML/JSON files);
+- rubric/gate sets, including custom question text, additional questions,
+  and semantic gate-role mapping;
+- prompt templates for judges and adjudicator;
+- judge panels, including models, mode, temperature, reasoning effort,
+  token cap, provider price guard/fallback policy, and adjudication policy;
+- evidence extractors, including token budgets, caps, radii, bonuses, and
+  penalties;
+- adjudication policies, including dispute thresholds and unknown-family
+  handling.
+
+CLI flags expose each layer: `--rules`, `--gate-set`, `--prompt-template`,
+`--judge-panel`, `--evidence-extractor`, and `--adjudication-policy`.
+Verdicts and manifests record the name, version, source, and hash of every
+layer. Rule-only changes can use `rescore`/`compare-rules`; gate, prompt,
+panel, extractor, or adjudication changes create new answer/configuration
+identities.

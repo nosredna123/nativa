@@ -1,0 +1,8 @@
+[adjudication_policy]
+name = "material-disputes-v1"
+version = "1.0"
+gate_unknown_min_strength = 1
+strength_gap = 1
+low_confidence_threshold = 0.45
+adjudicate_unknown_family = true
+adjudicate_all_disagreements = false

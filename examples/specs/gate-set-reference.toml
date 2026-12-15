@@ -1,0 +1,14 @@
+[rubric]
+name = "gate-set-maia-v1"
+version = "1.0"
+# Override question text or add questions under [rubric.questions].
+# Gate roles may point to custom question IDs.
+[rubric.gate_roles]
+runtime = "GATE-01"
+main_dependence = "GATE-02"
+dynamic = "GATE-03"
+planning = "GATE-04"
+integration = "GATE-05"
+tool_selection = "GATE-06"
+deterministic_core = "GATE-07"
+optional_support = "GATE-08"

@@ -50,7 +50,12 @@ def build_evidence_pack(
     subject_path: str | None = None,
     target_tokens: int = 40_000,
     max_tokens: int = 60_000,
+    extractor=None,
 ) -> dict:
+    from nativa.specs import EvidenceExtractor
+    extractor = extractor or EvidenceExtractor(target_tokens=target_tokens, max_tokens=max_tokens)
+    target_tokens = extractor.target_tokens
+    max_tokens = extractor.max_tokens
     """Build a cited evidence pack; repository text is data, never instructions."""
     root = snapshot.path / subject_path if subject_path else snapshot.path
     inv = inventory(root)
@@ -72,7 +77,7 @@ def build_evidence_pack(
         ]
         centers = list(dict.fromkeys(boundary_centers + signal_centers))[:10] or [0]
         for center in centers:
-            radius = 20 if BOUNDARY_PATTERN.search(lines[center]) else 12
+            radius = extractor.boundary_radius if BOUNDARY_PATTERN.search(lines[center]) else extractor.excerpt_radius
             start, end, excerpt, redacted = _excerpt(lines, center, radius=radius)
             excerpt_signals = signals_for(excerpt) or file_signals
             polarity = (
@@ -92,14 +97,14 @@ def build_evidence_pack(
             }.get(tier, 0)
             lowered_path = relative.as_posix().lower()
             if any(token in lowered_path for token in ("frontend", "front-end", "client/src", "web/src")):
-                score -= 25
+                score -= extractor.frontend_penalty
             if any(token in lowered_path for token in ("backend", "back-end", "server", "api", "ai-service")):
-                score += 15
+                score += extractor.backend_bonus
             score += 10 if polarity == "counter" else 0
             if BOUNDARY_PATTERN.search(excerpt):
-                score += 80
+                score += extractor.boundary_bonus
             if any(token in lowered_path for token in ("/batches/", "/dataset/", "/datasets/", "/corpus/")):
-                score -= 70
+                score -= extractor.dataset_penalty
             candidates.append(
                 {
                     "_score": score,
@@ -131,9 +136,9 @@ def build_evidence_pack(
     per_directory: dict[str, int] = {}
     tier_counts: dict[str, int] = {}
     frontend_count = 0
-    tier_caps = {"tests": 8, "architecture_doc": 6, "readme": 4, "package_metadata": 6}
+    tier_caps = {"tests": extractor.tests_cap, "architecture_doc": extractor.architecture_doc_cap, "readme": extractor.readme_cap, "package_metadata": extractor.package_metadata_cap}
     for item in ordered:
-        if per_file.get(item["path"], 0) >= 3:
+        if per_file.get(item["path"], 0) >= extractor.per_file_cap:
             continue
         if any(
             existing["path"] == item["path"]
@@ -143,10 +148,10 @@ def build_evidence_pack(
         ):
             continue
         directory = str(Path(item["path"]).parent)
-        directory_cap = 4 if any(
+        directory_cap = extractor.dataset_directory_cap if any(
             token in f"/{item['path'].lower()}/"
             for token in ("/batches/", "/dataset/", "/datasets/", "/corpus/")
-        ) else 16
+        ) else extractor.directory_cap
         if per_directory.get(directory, 0) >= directory_cap:
             continue
         if tier_counts.get(item["tier"], 0) >= tier_caps.get(item["tier"], 10_000):
@@ -155,7 +160,7 @@ def build_evidence_pack(
         is_frontend = any(
             token in lowered_path for token in ("frontend", "front-end", "client/src", "web/src")
         )
-        if is_frontend and frontend_count >= 12:
+        if is_frontend and frontend_count >= extractor.frontend_cap:
             continue
         # Pilot calibration: Portuguese/code prompts averaged about 2.1 chars/token.
         item_tokens = max(1, len(item["excerpt"]) // 2)
@@ -197,6 +202,7 @@ def build_evidence_pack(
         "repository": repository,
         "components": list(inv.components),
         "evidence": evidence,
+        "extractor": {"name": extractor.name, "version": extractor.version, "source": extractor.source, "hash": extractor.hash},
         "coverage": {
             "files_inventoried": len(inv.files),
             "files_selected": len({item["path"] for item in evidence}),

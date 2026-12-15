@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nosredna123/nativa/schemas/specification.schema.json",
+  "title": "parameterized-specification",
+  "type": "object",
+  "description": "Declarative NATIVA specification file: rubric/gate-set, prompt template, judge panel, evidence extractor, or adjudication policy.",
+  "properties": {
+    "rubric": {"type": "object"},
+    "prompt_template": {"type": "object"},
+    "judge_panel": {"type": "object"},
+    "evidence_extractor": {"type": "object"},
+    "adjudication_policy": {"type": "object"}
+  }
+}

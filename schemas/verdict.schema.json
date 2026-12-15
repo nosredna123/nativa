@@ -412,14 +412,30 @@
       "required": [
         "reference_configuration",
         "gate_set",
+        "gate_set_version",
+        "gate_set_source",
+        "gate_set_hash",
         "rule_set_name",
         "rule_set_version",
         "rule_set_source",
         "rule_set_hash",
         "rubric_version",
         "prompt_version",
+        "prompt_template",
+        "prompt_template_source",
         "prompt_template_hash",
         "judge_panel",
+        "judge_panel_version",
+        "judge_panel_source",
+        "judge_panel_hash",
+        "evidence_extractor",
+        "evidence_extractor_version",
+        "evidence_extractor_source",
+        "evidence_extractor_hash",
+        "adjudication_policy",
+        "adjudication_policy_version",
+        "adjudication_policy_source",
+        "adjudication_policy_hash",
         "evidence_pack_hash"
       ],
       "properties": {
@@ -427,6 +443,15 @@
           "type": "string"
         },
         "gate_set": {
+          "type": "string"
+        },
+        "gate_set_version": {
+          "type": "string"
+        },
+        "gate_set_source": {
+          "type": "string"
+        },
+        "gate_set_hash": {
           "type": "string"
         },
         "rule_set_name": {
@@ -447,10 +472,49 @@
         "prompt_version": {
           "type": "string"
         },
+        "prompt_template": {
+          "type": "string"
+        },
+        "prompt_template_source": {
+          "type": "string"
+        },
         "prompt_template_hash": {
           "type": "string"
         },
         "judge_panel": {
+          "type": "string"
+        },
+        "judge_panel_version": {
+          "type": "string"
+        },
+        "judge_panel_source": {
+          "type": "string"
+        },
+        "judge_panel_hash": {
+          "type": "string"
+        },
+        "evidence_extractor": {
+          "type": "string"
+        },
+        "evidence_extractor_version": {
+          "type": "string"
+        },
+        "evidence_extractor_source": {
+          "type": "string"
+        },
+        "evidence_extractor_hash": {
+          "type": "string"
+        },
+        "adjudication_policy": {
+          "type": "string"
+        },
+        "adjudication_policy_version": {
+          "type": "string"
+        },
+        "adjudication_policy_source": {
+          "type": "string"
+        },
+        "adjudication_policy_hash": {
           "type": "string"
         },
         "evidence_pack_hash": {
