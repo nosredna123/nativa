@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "extensao3-2025_2-team_08-ExamForge",
+  "commit_sha": "34c7c0eddec10e6a9a0e5d39a7110b3248d6de24",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Backend router defines get_gemini_response with Gemini in a FastAPI runtime route; call body is truncated but the runtime LLM path is evident."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E005",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "The product generates MCQ exams via Gemini RAG; questions.json shows LLM-style output with explanations and resolutions."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evidence of LLM output driving control flow."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No planning or decomposition evident in the selected files."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Retrieved Chroma docs are formatted with sources for the Gemini prompt in the runtime router."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No tool selection or function calling evidence."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Without the LLM, the app would not generate exams; the deterministic remainder is only upload and ingestion."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "The LLM is core to question generation, not an optional add-on."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No iterative loop evidenced."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No multi-agent roles evidenced."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.45,
+      "rationale": "No routing or retry/replan evidence."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tool schemas evident."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No tool controls evident."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E010"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Upload, loaders, chunking, Gemini embeddings, and a Chroma persistent index form the ingestion pipeline."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "The runtime router loads the Chroma DB and formats retrieved docs for prompting."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E001"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Sources are included in formatted context; no index versioning or freshness controls."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No conversation context management."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "The vector store is knowledge, not memory across sessions."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No memory policies."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.3,
+      "rationale": "The rest of the router, including output validation, is not visible."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No approval or access control evident."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Governance is not a central concern."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Only print statements; no tracing."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No replay or provenance logs."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No evaluation or monitoring."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No feedback-based adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No dynamic routing evident."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No self-repair or reflection."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "PDF and Word documents are ingested, but only as text extraction for indexing."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Outputs are text/JSON only."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No agentic planning."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Retrieval-grounded generation over a Chroma index is the dominant architecture."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Governance is not the emphasis."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No memory emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No durable workflow."
+    }
+  ]
+}
