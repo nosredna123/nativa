@@ -131,5 +131,7 @@ For each pilot repository:
 - `adjudicator.json`, if disputes occurred
 - `verdict.json`
 - `run_manifest.json`
+- `metrics.json`
+- `calls/<role>/request.json`, `prompt.md`, `response.json`, and `raw_response.json` for every judge/adjudicator call
 
 Pilot artifacts are research evidence. Do not commit API keys, raw provider credentials, or unredacted secrets. Decide separately whether pilot verdict artifacts belong in Git or only in local/research storage.

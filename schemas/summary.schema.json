@@ -29,7 +29,8 @@
             "enum": [
               "completed",
               "failed",
-              "skipped_cache"
+              "skipped_cache",
+              "pending_batch"
             ]
           },
           "paradigm": {
@@ -52,6 +53,60 @@
           },
           "error_path": {
             "type": "string"
+          },
+          "commit_sha": {
+            "type": "string"
+          },
+          "secondary_families": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "judge_agreement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "dispute_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "input_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "output_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reasoning_tokens": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latency_ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "evidence_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence_estimated_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "metrics_path": {
+            "type": "string"
+          },
+          "manifest_path": {
+            "type": "string"
+          },
+          "cache_hit": {
+            "type": "boolean"
           }
         }
       }
@@ -59,6 +114,36 @@
     "total_cost_usd": {
       "type": "number",
       "minimum": 0
+    },
+    "input_hash": {
+      "type": "string"
+    },
+    "execution_mode": {
+      "type": "string"
+    },
+    "repository_count": {
+      "type": "integer"
+    },
+    "completed_count": {
+      "type": "integer"
+    },
+    "failed_count": {
+      "type": "integer"
+    },
+    "pending_count": {
+      "type": "integer"
+    },
+    "total_input_tokens": {
+      "type": "integer"
+    },
+    "total_output_tokens": {
+      "type": "integer"
+    },
+    "total_reasoning_tokens": {
+      "type": "integer"
+    },
+    "total_latency_ms": {
+      "type": "number"
     }
   },
   "required": [

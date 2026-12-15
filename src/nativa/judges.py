@@ -2,12 +2,19 @@
 
 import hashlib
 import json
+import platform
+import sys
+import time
+from dataclasses import asdict
+from datetime import UTC, datetime
 from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from nativa import __version__
 from nativa.config import Config
+from nativa.metrics import build_metrics, canonical_hash
 from nativa.models import RubricAnswer
 from nativa.openrouter import Completion, OpenRouterClient, request_body
 from nativa.prompts import PROMPT_VERSION, RUBRIC_VERSION, adjudicator_messages, judge_messages
@@ -201,6 +208,176 @@ def _load_json(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _now() -> str:
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+
+
+def _usage_int(usage: dict, *names: str) -> int | None:
+    for name in names:
+        value = usage.get(name)
+        if isinstance(value, (int, float)):
+            return int(value)
+    details = usage.get("completion_tokens_details") or {}
+    if "reasoning_tokens" in names and isinstance(details.get("reasoning_tokens"), (int, float)):
+        return int(details["reasoning_tokens"])
+    return None
+
+
+def _call_record(
+    *, role: str, model: str, mode: str, messages: list[dict], schema_name: str,
+    temperature: float, completion: Completion, started_at: str, finished_at: str,
+    latency_ms: float | None, custom_id: str, batch_id: str | None = None,
+    resumed_from_file: bool = False,
+) -> dict:
+    usage = completion.usage or {}
+    prompt_text = "\n".join(str(message.get("content", "")) for message in messages)
+    record = {
+        "role": role,
+        "model_id": model.removesuffix(":batch") if mode == "sync" else model,
+        "requested_model_id": model,
+        "provider": completion.provider,
+        "execution_mode": mode,
+        "status": "completed",
+        "custom_id": custom_id,
+        "generation_id": completion.generation_id,
+        "input_tokens": _usage_int(usage, "prompt_tokens", "input_tokens"),
+        "output_tokens": _usage_int(usage, "completion_tokens", "output_tokens"),
+        "reasoning_tokens": _usage_int(usage, "reasoning_tokens"),
+        "total_tokens": _usage_int(usage, "total_tokens"),
+        "cost_usd": completion.cost_usd,
+        "usage": usage,
+        "response_metadata": completion.metadata or {},
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "latency_ms": latency_ms if latency_ms is not None else completion.latency_ms,
+        "request": {
+            "schema_name": schema_name,
+            "temperature": temperature,
+            "max_tokens": 12000,
+            "reasoning_effort": "medium",
+            "reasoning_excluded": True,
+            "provider_require_parameters": True,
+            "provider_quantizations": ["fp8", "bf16", "fp16"],
+            "message_count": len(messages),
+            "message_roles": [message.get("role") for message in messages],
+            "prompt_chars": len(prompt_text),
+            "prompt_estimated_tokens": max(1, len(prompt_text) // 4),
+            "messages_hash": canonical_hash(messages),
+        },
+        "response_document_hash": canonical_hash(completion.document),
+        "artifacts": {
+            "request": f"calls/{role}/request.json",
+            "prompt": f"calls/{role}/prompt.md",
+            "response": f"calls/{role}/response.json",
+            "raw_response": f"calls/{role}/raw_response.json",
+            "answers_with_rationale": f"{role}.json",
+        },
+        "resumed_from_file": resumed_from_file,
+    }
+    if batch_id:
+        record["batch_id"] = batch_id
+    return record
+
+
+def _manifest(
+    *, pack: dict, config: Config, mode: str, key: str, started_at: str,
+    status: str, calls: list[dict], cache_hit: bool = False,
+    disputes: list[dict] | None = None, pending_role: str | None = None,
+    verdict: dict | None = None,
+) -> dict:
+    config_dict = asdict(config)
+    manifest = {
+        "schema_version": "1.0",
+        "run_id": key[:16],
+        "repository_id": pack["repository"]["id"],
+        "repository_url": pack["repository"]["url"],
+        "commit_sha": pack["repository"]["commit_sha"],
+        "started_at": started_at,
+        "finished_at": _now(),
+        "versions": {
+            "nativa": __version__,
+            "rubric": RUBRIC_VERSION,
+            "prompt": PROMPT_VERSION,
+            "scoring": "1.0",
+            "metrics": "1.0",
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+        },
+        "config": config_dict,
+        "config_hash": canonical_hash(config_dict),
+        "cache_key": key,
+        "cache_hit": cache_hit,
+        "execution_mode": mode,
+        "evidence_pack_hash": canonical_hash(pack),
+        "evidence_count": len(pack.get("evidence", [])),
+        "evidence_estimated_tokens": pack.get("coverage", {}).get("estimated_tokens"),
+        "llm_calls": calls,
+        "total_cost_usd": round(sum(float(call.get("cost_usd") or 0) for call in calls), 8),
+        "cost_known": all(call.get("cost_usd") is not None for call in calls),
+        "disputes": disputes or [],
+        "pending_role": pending_role,
+        "verdict_paradigm": verdict.get("paradigm") if verdict else None,
+        "verdict_confidence": verdict.get("confidence") if verdict else None,
+        "status": status,
+    }
+    return manifest
+
+
+def _write_manifest_and_metrics(
+    *, output_dir: Path, pack: dict, config: Config, mode: str, key: str,
+    started_at: str, status: str, calls: list[dict], judge_a=None, judge_b=None,
+    adjudication=None, disputes=None, verdict=None, pending_role=None,
+) -> dict:
+    manifest = _manifest(
+        pack=pack, config=config, mode=mode, key=key, started_at=started_at,
+        status=status, calls=calls, disputes=disputes, pending_role=pending_role,
+        verdict=verdict,
+    )
+    _validate_schema(manifest, "run-manifest.schema.json")
+    _write_json(output_dir / "run_manifest.json", manifest)
+    metrics = build_metrics(
+        pack=pack, calls=calls, judge_a=judge_a, judge_b=judge_b,
+        adjudication=adjudication, disputes=disputes, verdict=verdict,
+        generated_at=_now(),
+    )
+    _validate_schema(metrics, "metrics.schema.json")
+    _write_json(output_dir / "metrics.json", metrics)
+    return manifest
+
+
+
+def _write_call_artifacts(
+    output_dir: Path, role: str, body: dict, messages: list[dict],
+    completion: Completion | None = None, batch_payload: dict | None = None,
+) -> None:
+    call_dir = output_dir / "calls" / role
+    call_dir.mkdir(parents=True, exist_ok=True)
+    request = {
+        "role": role,
+        "endpoint": "/v1/chat/completions",
+        "request_body": body,
+        "batch_payload": batch_payload,
+        "messages_hash": canonical_hash(messages),
+        "request_body_hash": canonical_hash(body),
+    }
+    _write_json(call_dir / "request.json", request)
+    prompt_parts = []
+    for index, message in enumerate(messages, start=1):
+        prompt_parts.append(
+            f"# Message {index}: {message.get('role', 'unknown')}\n\n{message.get('content', '')}\n"
+        )
+    (call_dir / "prompt.md").write_text("\n".join(prompt_parts), encoding="utf-8")
+    if completion is not None:
+        _write_json(call_dir / "response.json", completion.document)
+        _write_json(call_dir / "raw_response.json", completion.raw_response or {
+            "document": completion.document,
+            "provider": completion.provider,
+            "usage": completion.usage,
+            "generation_id": completion.generation_id,
+            "metadata": completion.metadata or {},
+            "resumed_from_file": True,
+        })
+
 def _execute_role(
     *,
     client: OpenRouterClient,
@@ -212,18 +389,33 @@ def _execute_role(
     temperature: float,
     output_dir: Path,
     resume: bool,
-) -> Completion | None:
+) -> tuple[Completion, dict] | None:
     result_path = output_dir / f"{role}.json"
     state_path = output_dir / f"{role}.batch-state.json"
+    started_at = _now()
+    started = time.perf_counter()
     if resume and result_path.exists():
         document = _load_json(result_path)
         assert document is not None
-        return Completion(document, None, {}, None, None)
+        completion = Completion(document, None, {}, None, None)
+        resumed_body = request_body(model, messages, schema_name, temperature)
+        if mode == "sync":
+            resumed_body["model"] = model.removesuffix(":batch")
+        _write_call_artifacts(output_dir, role, resumed_body, messages, completion=completion)
+        return completion, _call_record(
+            role=role, model=model, mode=mode, messages=messages,
+            schema_name=schema_name, temperature=temperature,
+            completion=completion, started_at=started_at, finished_at=_now(),
+            latency_ms=0.0, custom_id=f"{output_dir.name}-{role}"[:64],
+            resumed_from_file=True,
+        )
     body = request_body(model, messages, schema_name, temperature)
     custom_id = f"{output_dir.name}-{role}"[:64]
+    _write_call_artifacts(output_dir, role, body, messages)
     if mode == "sync":
         sync_model = model.removesuffix(":batch")
         body["model"] = sync_model
+        _write_call_artifacts(output_dir, role, body, messages)
         completion = client.sync(body)
     elif mode == "batch":
         state = _load_json(state_path) if resume else None
@@ -232,13 +424,31 @@ def _execute_role(
             if completion is None:
                 return None
         else:
+            batch_payload = {
+                "endpoint": "/v1/chat/completions", "model": model,
+                "provider": body.get("provider", {}),
+                "requests": [{"custom_id": custom_id, "body": body}],
+            }
+            _write_call_artifacts(output_dir, role, body, messages, batch_payload=batch_payload)
             batch_id = client.submit_batch(model, custom_id, body)
             _write_json(state_path, {"batch_id": batch_id, "custom_id": custom_id, "model": model})
             return None
     else:
         raise ValueError("execution mode must be sync or batch")
     _write_json(result_path, completion.document)
-    return completion
+    _write_call_artifacts(output_dir, role, body, messages, completion=completion)
+    batch_id = None
+    if mode == "batch":
+        state = _load_json(state_path)
+        batch_id = state.get("batch_id") if state else None
+    return completion, _call_record(
+        role=role, model=model, mode=mode, messages=messages,
+        schema_name=schema_name, temperature=temperature,
+        completion=completion, started_at=started_at, finished_at=_now(),
+        latency_ms=completion.latency_ms or round((time.perf_counter() - started) * 1000, 3),
+        custom_id=custom_id, batch_id=batch_id,
+    )
+
 
 
 def classify_evidence(
@@ -257,16 +467,22 @@ def classify_evidence(
     _write_json(output_dir / "evidence.json", evidence_pack)
     manifest_path = output_dir / "run_manifest.json"
     key = cache_key(evidence_pack, config, mode)
+    started_at = _now()
     if resume:
         manifest = _load_json(manifest_path)
         verdict = _load_json(output_dir / "verdict.json")
         if manifest and verdict and manifest.get("cache_key") == key and manifest.get("status") == "completed":
-            return {"status": "completed", "cache_hit": True, "verdict": verdict}
+            return {
+                "status": "completed", "cache_hit": True, "verdict": verdict,
+                "total_cost_usd": manifest.get("total_cost_usd", 0),
+                "metrics_path": str(output_dir / "metrics.json"),
+                "manifest_path": str(manifest_path),
+            }
 
     calls: list[dict] = []
     completions: dict[str, Completion] = {}
     for role, model in (("judge_a", config.judge_a_model), ("judge_b", config.judge_b_model)):
-        completion = _execute_role(
+        executed = _execute_role(
             client=client,
             mode=mode,
             role=role,
@@ -277,17 +493,24 @@ def classify_evidence(
             output_dir=output_dir,
             resume=resume,
         )
-        if completion is None:
-            _write_json(manifest_path, {"cache_key": key, "status": "pending_batch", "mode": mode})
-            return {"status": "pending_batch", "pending_role": role}
+        if executed is None:
+            _write_manifest_and_metrics(
+                output_dir=output_dir, pack=evidence_pack, config=config, mode=mode,
+                key=key, started_at=started_at, status="partial", calls=calls,
+                judge_a=completions.get("judge_a").document if "judge_a" in completions else None,
+                judge_b=completions.get("judge_b").document if "judge_b" in completions else None,
+                pending_role=role,
+            )
+            return {"status": "pending_batch", "pending_role": role, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
+        completion, call = executed
         validate_answers(completion.document, evidence_pack)
         completions[role] = completion
-        calls.append({"role": role, "model_id": model, "cost_usd": completion.cost_usd, "usage": completion.usage})
+        calls.append(call)
 
     disputes = compare_judges(completions["judge_a"].document, completions["judge_b"].document)
     adjudication = None
     if disputes:
-        completion = _execute_role(
+        executed = _execute_role(
             client=client,
             mode=mode,
             role="adjudicator",
@@ -304,17 +527,21 @@ def classify_evidence(
             output_dir=output_dir,
             resume=resume,
         )
-        if completion is None:
-            _write_json(manifest_path, {"cache_key": key, "status": "pending_batch", "mode": mode, "disputes": disputes})
-            return {"status": "pending_batch", "pending_role": "adjudicator", "disputes": disputes}
-        # Adjudicator must return disputes exactly as supplied.
+        if executed is None:
+            _write_manifest_and_metrics(
+                output_dir=output_dir, pack=evidence_pack, config=config, mode=mode,
+                key=key, started_at=started_at, status="partial", calls=calls,
+                judge_a=completions["judge_a"].document,
+                judge_b=completions["judge_b"].document,
+                disputes=disputes, pending_role="adjudicator",
+            )
+            return {"status": "pending_batch", "pending_role": "adjudicator", "disputes": disputes, "total_cost_usd": sum(float(c.get("cost_usd") or 0) for c in calls)}
+        completion, call = executed
         completion.document["disputes"] = disputes
         validate_answers(completion.document, evidence_pack, adjudication=True)
         _write_json(output_dir / "adjudicator.json", completion.document)
         adjudication = completion.document
-        calls.append(
-            {"role": "adjudicator", "model_id": config.adjudicator_model, "cost_usd": completion.cost_usd, "usage": completion.usage}
-        )
+        calls.append(call)
 
     verdict = build_verdict(
         evidence_pack,
@@ -325,22 +552,21 @@ def classify_evidence(
     )
     _validate_schema(verdict, "verdict.schema.json")
     _write_json(output_dir / "verdict.json", verdict)
-    total_cost = sum(call["cost_usd"] or 0 for call in calls)
+    total_cost = round(sum(float(call.get("cost_usd") or 0) for call in calls), 8)
+    _write_manifest_and_metrics(
+        output_dir=output_dir, pack=evidence_pack, config=config, mode=mode,
+        key=key, started_at=started_at, status="completed", calls=calls,
+        judge_a=completions["judge_a"].document,
+        judge_b=completions["judge_b"].document,
+        adjudication=adjudication, disputes=disputes, verdict=verdict,
+    )
     if total_cost > config.max_cost_per_repository_usd:
         raise JudgeValidationError(
             f"repository cost USD {total_cost:.4f} exceeded cap USD {config.max_cost_per_repository_usd:.2f}"
         )
-    _write_json(
-        manifest_path,
-        {
-            "cache_key": key,
-            "status": "completed",
-            "mode": mode,
-            "rubric_version": RUBRIC_VERSION,
-            "prompt_version": PROMPT_VERSION,
-            "calls": calls,
-            "total_cost_usd": total_cost,
-            "disputes": disputes,
-        },
-    )
-    return {"status": "completed", "cache_hit": False, "verdict": verdict, "total_cost_usd": total_cost}
+    return {
+        "status": "completed", "cache_hit": False, "verdict": verdict,
+        "total_cost_usd": total_cost, "disputes": disputes,
+        "metrics_path": str(output_dir / "metrics.json"),
+        "manifest_path": str(manifest_path),
+    }

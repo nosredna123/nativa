@@ -7,6 +7,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,6 +28,9 @@ class Completion:
     usage: dict
     cost_usd: float | None
     generation_id: str | None
+    metadata: dict | None = None
+    latency_ms: float | None = None
+    raw_response: dict | None = None
 
 
 def _http_transport(api_key: str) -> Transport:
@@ -91,12 +95,29 @@ def parse_completion(response: dict) -> Completion:
     except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
         raise OpenRouterError("model response did not contain valid JSON content") from exc
     usage = response.get("usage") or {}
+    choice = (response.get("choices") or [{}])[0]
+    message = choice.get("message") or {}
+    metadata = {
+        "response_id": response.get("id"),
+        "response_model": response.get("model"),
+        "provider": response.get("provider"),
+        "created": response.get("created"),
+        "object": response.get("object"),
+        "finish_reason": choice.get("finish_reason"),
+        "native_finish_reason": choice.get("native_finish_reason"),
+        "message_role": message.get("role"),
+        "content_chars": len(message.get("content") or ""),
+        "usage": usage,
+        "error": response.get("error"),
+    }
     return Completion(
         document=document,
         provider=response.get("provider"),
         usage=usage,
         cost_usd=usage.get("cost"),
         generation_id=response.get("id"),
+        metadata=metadata,
+        raw_response=response,
     )
 
 
@@ -110,7 +131,13 @@ class OpenRouterClient:
         self.transport = transport
 
     def sync(self, body: dict) -> Completion:
-        return parse_completion(self.transport("POST", "/chat/completions", body))
+        started = time.perf_counter()
+        completion = parse_completion(self.transport("POST", "/chat/completions", body))
+        return Completion(
+            completion.document, completion.provider, completion.usage,
+            completion.cost_usd, completion.generation_id, completion.metadata,
+            round((time.perf_counter() - started) * 1000, 3), completion.raw_response,
+        )
 
     def submit_batch(self, model: str, custom_id: str, body: dict) -> str:
         if not model.endswith(":batch"):
@@ -129,6 +156,7 @@ class OpenRouterClient:
         return str(batch_id)
 
     def poll_batch(self, batch_id: str, custom_id: str) -> Completion | None:
+        started = time.perf_counter()
         response = self.transport("GET", f"/batches/{batch_id}", None)
         status = response.get("status")
         if status in {"pending", "in_progress", "processing", "validating", "finalizing"}:
@@ -143,5 +171,17 @@ class OpenRouterClient:
             body = (result.get("response") or {}).get("body") or result.get("response")
             if not body:
                 raise OpenRouterError("batch result had no response body")
-            return parse_completion(body)
+            completion = parse_completion(body)
+            metadata = dict(completion.metadata or {})
+            metadata.update({
+                "batch_id": batch_id,
+                "batch_status": status,
+                "batch_custom_id": result.get("custom_id"),
+                "batch_result_error": result.get("error"),
+            })
+            return Completion(
+                completion.document, completion.provider, completion.usage,
+                completion.cost_usd, completion.generation_id, metadata,
+                round((time.perf_counter() - started) * 1000, 3), completion.raw_response,
+            )
         raise OpenRouterError("batch result custom_id not found")

@@ -51,6 +51,15 @@
         },
         "scoring": {
           "type": "string"
+        },
+        "metrics": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
         }
       }
     },
@@ -87,7 +96,10 @@
             "type": "string"
           },
           "provider": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "execution_mode": {
             "enum": [
@@ -111,19 +123,31 @@
             ]
           },
           "input_tokens": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 0
           },
           "output_tokens": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 0
           },
           "reasoning_tokens": {
-            "type": "integer",
+            "type": [
+              "integer",
+              "null"
+            ],
             "minimum": 0
           },
           "cost_usd": {
-            "type": "number",
+            "type": [
+              "number",
+              "null"
+            ],
             "minimum": 0
           },
           "started_at": {
@@ -133,6 +157,50 @@
           "finished_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "requested_model_id": {
+            "type": "string"
+          },
+          "generation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "usage": {
+            "type": "object"
+          },
+          "response_metadata": {
+            "type": "object"
+          },
+          "latency_ms": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "request": {
+            "type": "object"
+          },
+          "response_document_hash": {
+            "type": "string"
+          },
+          "resumed_from_file": {
+            "type": "boolean"
+          },
+          "artifacts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       }
@@ -146,6 +214,55 @@
         "completed",
         "failed",
         "partial"
+      ]
+    },
+    "config": {
+      "type": "object"
+    },
+    "execution_mode": {
+      "enum": [
+        "sync",
+        "batch"
+      ]
+    },
+    "evidence_pack_hash": {
+      "type": "string"
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence_estimated_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cost_known": {
+      "type": "boolean"
+    },
+    "disputes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pending_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verdict_paradigm": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verdict_confidence": {
+      "type": [
+        "number",
+        "null"
       ]
     }
   },

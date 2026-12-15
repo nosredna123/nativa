@@ -11,6 +11,7 @@ Draft v1, JSON Schema 2020-12. These schemas define the deterministic contracts 
 | `schemas/verdict.schema.json` | Deterministic scoring | Report, summary, benchmark |
 | `schemas/run-manifest.schema.json` | CLI runtime | Cache/resume, audit, cost accounting |
 | `schemas/summary.schema.json` | Batch runner | User, benchmark |
+| `schemas/metrics.schema.json` | Metrics builder | Analysis, benchmark |
 | `schemas/error.schema.json` | Any stage | Batch runner, user |
 
 ## Semantic validation beyond JSON Schema

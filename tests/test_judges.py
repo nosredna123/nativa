@@ -90,6 +90,20 @@ def test_sync_classify_with_fake_transport(tmp_path: Path) -> None:
     assert result["verdict"]["paradigm"] == "llm_native"
     assert len(calls) == 2
     assert (tmp_path / "demo" / "verdict.json").exists()
+    assert (tmp_path / "demo" / "metrics.json").exists()
+    assert (tmp_path / "demo" / "run_manifest.json").exists()
+    for role in ("judge_a", "judge_b"):
+        call_dir = tmp_path / "demo" / "calls" / role
+        assert (call_dir / "request.json").exists()
+        assert (call_dir / "prompt.md").exists()
+        response = json.loads((call_dir / "response.json").read_text())
+        assert response["answers"][0]["rationale"]
+        assert (call_dir / "raw_response.json").exists()
+    metrics = json.loads((tmp_path / "demo" / "metrics.json").read_text())
+    assert metrics["comparison"]["exact_match_rate"] == 1.0
+    assert metrics["call_totals"]["call_count"] == 2
+    manifest = json.loads((tmp_path / "demo" / "run_manifest.json").read_text())
+    assert manifest["llm_calls"][0]["artifacts"]["prompt"] == "calls/judge_a/prompt.md"
 
 
 def test_batch_submit_then_resume_poll(tmp_path: Path) -> None:
