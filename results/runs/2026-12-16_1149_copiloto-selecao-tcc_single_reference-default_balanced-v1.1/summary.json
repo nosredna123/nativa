@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-12-16_1149_copiloto-selecao-tcc_single_reference-default_balanced-v1.1",
+  "target": "https://github.com/Luccasoli/copiloto-selecao-tcc",
+  "target_tag": "v1.0-defesa",
+  "target_commit": "fb295a5fc566628347140159a63f47704b1c0bac",
+  "status": "completed",
+  "paradigm": "llm_based",
+  "primary_family": null,
+  "family_status": "not_applicable",
+  "top_family_score": {
+    "family": "governance_critical",
+    "score": 0.6103
+  },
+  "confidence": 0.9213,
+  "judge_agreement": 0.9474,
+  "dispute_count": 2,
+  "disputed_question_ids": [
+    "KNOW-02",
+    "FAM-TOOL"
+  ],
+  "evidence_items": 87,
+  "evidence_files_selected": 58,
+  "evidence_estimated_tokens": 40114,
+  "tier_counts": {
+    "runtime_code": 85,
+    "tests": 2
+  },
+  "input_tokens": 144721,
+  "output_tokens": 13759,
+  "reasoning_tokens": 6469,
+  "cost_usd": 0.193116925,
+  "cost_cap_usd": 0.5,
+  "openrouter_usage_before_usd": 8.851852846,
+  "openrouter_usage_after_usd": 9.044969771
+}

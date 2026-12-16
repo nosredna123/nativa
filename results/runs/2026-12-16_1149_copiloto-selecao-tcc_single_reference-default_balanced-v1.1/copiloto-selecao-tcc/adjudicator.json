@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "copiloto-selecao-tcc",
+  "commit_sha": "fb295a5fc566628347140159a63f47704b1c0bac",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "KNOW-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [
+        "E005",
+        "E008",
+        "E021",
+        "E054",
+        "E061"
+      ],
+      "counterevidence_ids": [
+        "E009"
+      ],
+      "confidence": 0.76,
+      "rationale": "Runtime LLM calls demonstrably consume application and queue context, and MCP readers exist for ATS data. However, the excerpts do not trace a production retrieval result into those calls; the explicit retrieval shown is a debug probe. Direct context injection does not rule out retrieved knowledge, but neither does it establish its provenance. The missing retrieval-to-reasoning linkage warrants unknown rather than either judge's categorical conclusion."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E005",
+        "E008",
+        "E018",
+        "E019",
+        "E020",
+        "E056"
+      ],
+      "counterevidence_ids": [
+        "E006",
+        "E039",
+        "E040",
+        "E054"
+      ],
+      "confidence": 0.9,
+      "rationale": "MCP tools are a real integration dependency, but their existence does not establish architectural dominance. The shown reasoning path runs a predefined evaluation graph over supplied candidate materials, routing uses fixed patterns with a closed-list model fallback, and ATS writes occur outside LangGraph through confirmation. Tool access supports this workflow; the evidence does not support tool-mediated execution as its dominant emphasis."
+    }
+  ]
+}

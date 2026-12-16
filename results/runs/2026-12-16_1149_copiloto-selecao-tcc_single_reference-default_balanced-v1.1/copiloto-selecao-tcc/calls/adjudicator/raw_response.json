@@ -1,0 +1,47 @@
+{
+  "model": "openai/gpt-6.1-sol:batch",
+  "id": "gen-batch-1797433561-c401b552688d4bf6da50",
+  "created": 1797433572,
+  "system_fingerprint": null,
+  "object": "chat.completion",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"schema_version\": \"1.0\",\n  \"repository_id\": \"copiloto-selecao-tcc\",\n  \"commit_sha\": \"fb295a5fc566628347140159a63f47704b1c0bac\",\n  \"rubric_version\": \"1.0\",\n  \"model_id\": \"openai/gpt-6.1-sol:batch\",\n  \"disputes\": [\n    {\n      \"question_id\": \"KNOW-02\",\n      \"reason\": \"strength_gap\",\n      \"judge_a_strength\": 2,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E008\", \"E054\", \"E055\"]\n    },\n    {\n      \"question_id\": \"FAM-TOOL\",\n      \"reason\": \"strength_gap\",\n      \"judge_a_strength\": 2,\n      \"judge_b_strength\": 0,\n      \"expanded_evidence_ids\": [\"E018\", \"E019\", \"E020\", \"E056\"]\n    }\n  ],\n  \"final_answers\": [\n    {\n      \"question_id\": \"KNOW-02\",\n      \"status\": \"unknown\",\n      \"strength\": null,\n      \"evidence_ids\": [\"E005\", \"E008\", \"E021\", \"E054\", \"E061\"],\n      \"counterevidence_ids\": [\"E009\"],\n      \"confidence\": 0.76,\n      \"rationale\": \"Runtime LLM calls demonstrably consume application and queue context, and MCP readers exist for ATS data. However, the excerpts do not trace a production retrieval result into those calls; the explicit retrieval shown is a debug probe. Direct context injection does not rule out retrieved knowledge, but neither does it establish its provenance. The missing retrieval-to-reasoning linkage warrants unknown rather than either judge's categorical conclusion.\"\n    },\n    {\n      \"question_id\": \"FAM-TOOL\",\n      \"status\": \"absent\",\n      \"strength\": 0,\n      \"evidence_ids\": [\"E005\", \"E008\", \"E018\", \"E019\", \"E020\", \"E056\"],\n      \"counterevidence_ids\": [\"E006\", \"E039\", \"E040\", \"E054\"],\n      \"confidence\": 0.9,\n      \"rationale\": \"MCP tools are a real integration dependency, but their existence does not establish architectural dominance. The shown reasoning path runs a predefined evaluation graph over supplied candidate materials, routing uses fixed patterns with a closed-list model fallback, and ATS writes occur outside LangGraph through confirmation. Tool access supports this workflow; the evidence does not support tool-mediated execution as its dominant emphasis.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "reasoning_details": [
+          {
+            "type": "reasoning.encrypted",
+            "data": "gAAAAABrIqj2hOwvY7oFn5Ico0qTx2h6yjDxsnJWM9MWwky0eoxGHtKWhjOyKZv0eKSZaMisYGWi2J0KBKhtTVVP0i8zGUh845ejHvyJt1xZ7tTVuzvnl6loXLClAA8JpFcyTRbKPydVP5t1453vgxlQX4XP4cPLEDyQ7P4M-6mqIZq96d2R_7lSfChjd2JCGNZrgB1Qf8Dz29XOO_9zv5QxRPpY0Vf8_0F9NWMqzWbf0_EXTY7nWbfzojtRxs6vAA29vdM59fpr3kHOdjgQUZWqY2lr3sBwyuZpPK0AI8yVhRsfnGUgTv7cv7yDTWHjR2r1kcGmiP7LJLoAahxP0MQH_PrhGB52P2bKwUGTuWogKDU94zbN8XziDLV4r6a7882_1Y3mMm5gwlyuA4G_1SF2pza2-HA48PWLxTpoNYj3jGGKrXt2vcZNuRAe61e8qqyn6Tc9EGmxLsLYVtcbPFgz4xPb4xcxFN685RjAvf8U6qh0ft6Z7xoRMgTB8CnhsGueDHOWAyunoursF2AzUpjPp06KBR-6jucx9xhDD_LbLxODfBS0xJqkMeSGWEebkL1IxYsIDwGFW8bZww2mvWbIPZ1fQ2CsODNPLzzgKAL1dL9Wh-yB8nSsXTq-uJXPgmKu7qaNE_azYt9HuATn9nM3ZqwKft_HdV-1YHXcdXpM9dwfa1QyYYLGqlljcnGvjTbJul1j1W4tRbVu5eLTMcU0XW0JlS1gypk6KkvFowcqEwpq_y799iDexrRB4PmijJzKoltaFtoHOBw17qQY0jtOAaSKR8oKHcofcBwR-gWT4kOuQsbeR9wVRF_2HGn4hdGVdaZBeJE4A55qNVGg9N2mf5Ky6GoiG9GW0YjrWhpsFfO__NLhQ9LheXKnpZbTs0m2GhGTkOUKYQwgwUDsLFBvBDecFPN7hpUkbD3pwZv4MWAj5NZqusKdWil8p4LYxYyOcA-jlwguAqONQhqf3vk2DDXeIeYx5K8BCp190yLbg651ttP_aCl8ZbD0t0HDO6gEFvLeLqffQ5DxBDV3b5c5TD3BZhOKaKbeAPKu2TZngYyzGXc0_EMMkuWUBIpzd0y5t9sU6R0OnZgE9WYWjIbrrS0LYFpKhWSwbA6H3D1Ayp805G9Nu6iCH1GLaoNsW4KY9e9GAdJ_Uac4nVxwcYyiRqOMCtuNibwxpgUS0NEZRY4Uabo3TuetRrLzCnR43ONbonhL9UfWxeoOJYfzwLaqccRpmSrgcz02Nl0wTsTYsWYlf85izRYu6kKQCvl3-J55nrLlIEfvlopAZivtjfpInHh95kOXmuxpt84AwcsG9v-fmOWu6RtvVEHza3p8hkgyYV96FESvrA8HthiTSaQVEf7hOVFDycQ8F5mCMxURtLbl9csA0GEQZrK8Vxc3pfY_h14zrRd66lijAC81qFbyqKZnsOxd1X-1yiCCGsDqJF8SmHjsIIrCcB1mXlUxGdebzBxaUfaAxbj7ByZ7SiI__dxTSPJDW2IemCUC1MZ6wKf-4gvkX92zVhRatFYxjoKK24ErM-G29muXAcC0RcI4DJiq_PhG_B3M5QtCBBjax0e3W3MkeRUhJmIPu8HKRaaYn9NV7S0TrfecYeil0USC4rWTbNBRjPB83wpoGjRUHyOCeR3j1x1p7qyij3nN214plnG7byanu5pACxc1qZnFzABw7MpKXLiMv8QhHYvoRDDuWQ86pAgGGiB181Q5CMfLBlN1grWvxwh5OZ30OB3fJcCMf5T04mZgWIjBkj0VE_TCpQbBI0Sm9eLNAF91RT1YSlTomtlYcwneBMa1grGnfswpZE1dpRZGQq8UfRIcFo3swJ_mNpKCAceBhFxPhy77XABBQRDkZTzvjvU6B5xpSODKiz1GY0tdpxceAc_XAhPOa3rLFa1Q54smaruyPBLuaOr6oiTDfGhBcesZEmXqpw5Qce5cFoFBr3vc_vWVavI029gD7DgRGmaGeQJ7ZgH7RPIbwdx7feNfQ9x5QOf5cdMdDw0zyJ4rkcz6iN_PYGCogYSffl3U6qKzXmoeJCxsurtwXFxc6zwvGRsWkeYZ5fNLR4sA7dy-6jq2EwMQPZtsgnaNBocDQ-M9kd61fOXwViz5h2BHZX-Q_6-IQNieWaKkYKLuX7t7JiJPTEGX-iOKcKyMUlJCC7j18NdOGz4BFJWIrlq1rG2CsH4DbdqmL9wMNvj2nyOpt8hXXptAlzHFm01v7kkOMwnMQakm9aBWQy8E6iVVVaTAvmbt19bCJGRZ5sirXyCFYRZXonNV0wq3AeHK5otp56cjyU5ktOhynXO4ovoYq7gxXYA0WWdOgFhgdlnMOSC4GLgXVhnOOB0HzprZsG_-_uEdHD92wp-NrGSuK1-wqoX6-C0ltGYrEAg8wjvljD6urEH_ZT3N_rcvvAUueMYUBJjJTZQ5msF6TQ8j0nwe7xRSlowVsCUOhfjhlRY_jk0IK1ivzy2tD7NSJaZBua0WS2zXuVEwxbuoFLUaH8WE1OfRpxFn4zVNuVGXhMw3P_YoJ6P9N6IhllbQDD0ZfYrkA3IOEZ2K7MgYRhWxRt4cl4n1eemuuL1G3g4O2wKDgkjbS_d_ocjLitpycUZmvOmo179UPBdwI3rIOrnuQAhH72HmhZVPKQsW-Mdu1VGoL2q-xBD7cIFWrgEvmG7I1R4ytS3PtqWb1NsQ6_VW_Y-13WZrWnpIDYT5_FbJPs8B1loXAXLGR2mJkFdHLHq71Gi5p170lAWHgrdeSnMfBd3Yv99V4K1kd6I_uYWRwVQ6En5ydxHOI7umo7XpgUce2oy03FFB7lj_8aKoZryOJMZUM4kqvKhM3l-1dBaJcG3GiFhv-EG3qPuV4lnSX7tPRfwZON2rNarUWfEEJo9cSPnbow1osya5ooO9TAushaka9yIu2VF1uUL-GYKXDEvirQBh-cQ5-4nDZPCm55Wd68IgjijrXcSK1z7In_PSBdROVCucB7_q74yphIn2ZTw5kx4G6N7xulgIBIQuEEjIRL0SgLDs5obITXChq-Wnm9m8ipbIzMf4UPfVejIZrzfH0y6BPA_owrew9O5g17jq5cH4928sMupJuSuD0f3kX_It_GWHidfSp7eYCVDMvU05VxYdbgihtdIM-H1rI0F3AHddHjP-0QUO3UH8oJkTDTUTwHCNvNMZKkF5YY5FVtchdFVJ1OTnDFV4bNjnNHkSW0FT52vqRu6fkw2ohbDbzWuUhl6frbvzHoslsgi2cLiGAOnR5caunQvB3t4Alfz_zMdbmQ-guOID3q2rA74NK-Gi2V658ZGkmiQ5UmjVDOZQ3G70vg6IHobEoTwBwATfVeAdHQWZ-F6k5z6AK5lroFoOS3dzEg_PqkpMlM97rbhTfIdMseLNun58DIe1rKQc1OcDOxpSQ06q_qxpaNjkBGl71owSxzQMWMhWOAR77Keqh8z3AvpZFYkqSkTIIACUfA4DxdUjS_9YMJpBLqIRnxFFMiNPenPkhj8Jzd4ruiVTyRz0EwXv3AW3t7h3jfQroJWjDrnYuu1dQgoiFuC7SS9Jts44Z6fyooekxbYdh0i0ztBcH3cXmdeqY9XwdKxDj8qyeQtY3C8iFToGz07P7wa_qkRH-Kw61m2UjOkzr2lsjqLAMIH-jHX8h--sxwHosYz4Vznwuhh-qhC8cQg29XCuzbaB-ID69yNcs_7Q_1LlZW-dLdX_NzQiZzjP1mVG4go5ZBvwTgv-Nh_cdR1RvzdcCVVCA8nwwa6VufNFjlFEP3659H_YU-1kesgI7nl8z_WZFovA1aXfHBJOzdSSFtVIgg6f8oonhPqe3ksSgN5tMnf4Bbb8Xg9WXorHEmluAsYwS31zP6_b3Ey8hP3TWZv2ee1vf94NR0Facs7XXKBKRPtT0gIB1qBU9FG6IzZbKuFzQ4Uij1LpidieMkumEjr2RVQaynkvRV-j9PNk0OIn3RVPCZ0XQXv993yj2DNx_xyxVQJf6XcCUJYZsOkouIHktsw2AICzSFc68HyZXjfuL7LfC5z7yG2SRUxwsVJiO_3-aZRFGqkLxUfIHbF0csDjQR-LbaVEYnnk5XcwhIHsPOTJi0aXp1W-Tef8kQK0lXCW3yO-enQm2ZscGfLi9jaUWbeNLAeP1kVuW4yi-ZOEVPUD9r2LHQPLcAZIJ0Kt7f4uuAsiACZIkpwGiHF0WPaxWEW1L_dK2vFvyrLRzb2HgeCQZcxIx8FI0DFSOwHMYyDYM2SpEV1dxTGZfxknhPjE16QTLC1cwfxfxAk64bQ0YayyiIkKmDIHtVjcxXbxlp8WWjRet6J5F1aj9-WoCg6FpAG-qcTT4hgldizq6ZypxB5PyI-boyWq_0GD4CiN3B-T7WZrdaxV4FiG9INsldnG3TAp1kF6EO6p0v7C2EKtb2xBwTxm-X-Al74yjbcQqa5zImNmkakPMCVdemiM_gp4MNYVp3umpFKTClIB8PY84fFd7JVd1PojwCPDqhd6J33LMVgxLsbEbg98oOBNVlCkMaF0pex9nuUlGZe0P_p7eRCFa2RQM-rdgWaBz61pHlpN6KBYAxFDcPvp_t63QRut8EG_o1c7JhsxTJdJA0VJ2YalLhE_yPkHfY1wYbdgSlX3CxoBSf8OOdZUsn146BlhfdYswIVyZkhvyvtPe5Tz0fp06icNArVPdHCRQKc_Ypdl_SlfA-N3hIEYC6oAsOoTd21V6q9sHd9sTM1mo2ALmP_MliPUOXT20lsfEZ9_S1Qo47n-kdrogIcPJQvSQHM17Xgywiv65GXd52s2XIC0dWyr2sDECRViEydQNSB_OZ0uhHVf72Uborhv84VivQcA6EcQcnRZvn2G8u2Y2XKd1iipPZwr2Yozao9wqsP5IzS5IRX19eQvMGz-uDfFaFjNeaePWsh6CNgK5Iw7qI9GVNguzgPABeeC9illcWq0QfqrHzrUWnLw4M6gTtwMLmrz61XlSakXd38JgqiB6unzJRUpEMQ3j6tmJPzBTNByWVZ0MMly8fpYvvn8uiGvyn7VPopTwCN7s55o9JbxRdVR4XWNC9bF1ylqZD1rWgpAxUu8OjiPzmiFE_o4HJSuOmD76bqd75XxLbulEmYT7nhJJsfqOXO8A9XnGaBknFGnjRnvaKzXLyaio8AkNwGjbEcbV0Lq8wteVz3Ysx-jtgL-Hw14FYMSCWSlV6Q4bS1TTA3FJKJYOURRtNBbCA0IoEQnlRoKSgaZt_n9T9CG1HMR49v2-lrkB7Jm4Y7ltFO859wW1ajloOioxeAjPlJw5Jy13mPQofgDUEh5QPkUlFIQcUMLLWU57YuDT-d81e8aNxxpEXdG0j0vXES7seTOteqe2ulbYTMQMCbvlXW57mE0sI0NBV2jG3Qw3X_UEubGhfBUYhogwEwxkn-AOl7c348CFwBL712HO9rBOgTvG7ZeIRoh_XEEDdzlOPoZ7RR9kiSz",
+            "id": "rs_06c2a1cfdd9a6839016b22a8e926b887d2aebd1d4d1faf3334",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      },
+      "finish_reason": "stop",
+      "native_finish_reason": "completed",
+      "logprobs": null
+    }
+  ],
+  "service_tier": "default",
+  "usage": {
+    "prompt_tokens": 40303,
+    "completion_tokens": 762,
+    "total_tokens": 41065,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 195,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "provider": "OpenAI"
+}
