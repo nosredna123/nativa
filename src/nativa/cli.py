@@ -20,7 +20,7 @@ from nativa.judges import JudgeValidationError, build_verdict, classify_evidence
 from nativa.metrics import canonical_hash
 from nativa.openrouter import OpenRouterError
 from nativa.rules import load_rule_set
-from nativa.specs import load_evidence_extractor
+from nativa.specs import load_evidence_extractor, load_subject_policy
 from nativa.validation import ValidationError, load_input
 
 ESTIMATED_COST_PER_REPOSITORY_USD = 0.16
@@ -171,6 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
     evidence.add_argument("--out", type=Path, default=Path("verdicts"))
     evidence.add_argument("--workdir", type=Path, default=Path(".nativa-cache/repos"))
     evidence.add_argument("--evidence-extractor", help="builtin evidence extractor or TOML/JSON file")
+    evidence.add_argument("--subject-policy", help="builtin subject-policy or TOML/JSON file")
 
     benchmark = subparsers.add_parser("benchmark", help="benchmark verdicts against labels")
     benchmark.add_argument("verdicts", type=Path)
@@ -238,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
                         snapshot,
                         subject_path=repository.get("path"),
                         extractor=extractor,
+                        subject_policy=load_subject_policy(config.subject_policy),
                     )
                     result = classify_evidence(
                         pack, config, output_dir, mode=mode, resume=args.resume,
@@ -265,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
             document = load_input(args.input)
             for repository in document["repositories"]:
                 snapshot = acquire(repository, args.workdir)
-                pack = build_evidence_pack(snapshot, subject_path=repository.get("path"), extractor=load_evidence_extractor(args.evidence_extractor))
+                pack = build_evidence_pack(snapshot, subject_path=repository.get("path"), extractor=load_evidence_extractor(args.evidence_extractor), subject_policy=load_subject_policy(args.subject_policy))
                 output = args.out / repository["id"] / "evidence.json"
                 output.parent.mkdir(parents=True, exist_ok=True)
                 output.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

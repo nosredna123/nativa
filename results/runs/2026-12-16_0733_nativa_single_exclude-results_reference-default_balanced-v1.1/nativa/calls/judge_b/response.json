@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "nativa",
+  "commit_sha": "a76a3eeb71f94314b381b9abc238a918ad1fd556",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E018",
+        "E012",
+        "E040"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "OpenRouter request bodies and judge models are runtime code; judges are invoked in the classify path."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E037",
+        "E040",
+        "E018"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Classification verdict depends on LLM judges answering the rubric; deterministic scoring consumes their answers."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E026",
+        "E041"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Judge disagreement triggers adjudication, but this is deterministic comparison code, not LLM-chosen control flow; at most weak."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E037"
+      ],
+      "confidence": 0.7,
+      "rationale": "Fixed pipeline; no LLM planning or decomposition shown."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E037",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Judges reason over a cited evidence pack built from the repository snapshot."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E037"
+      ],
+      "confidence": 0.75,
+      "rationale": "No tool or API calls are selected by the LLM; judges return structured JSON only."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E003",
+        "E016",
+        "E020",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Evidence extraction, inventory, validation, scoring and rules are deterministic and remain without the LLM."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E037",
+        "E020",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "LLM judgment is a stage within a deterministic pipeline of preprocessing and scoring, though it is central to the output."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E037"
+      ],
+      "confidence": 0.65,
+      "rationale": "Fixed judge-then-adjudicate sequence; no loop driven by model output."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E012",
+        "E037"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Two judges and an adjudicator roles exist, but statically assigned."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Adjudication is triggered conditionally on disputes by deterministic rules; limited dynamic routing."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Only JSON-schema response_format; no tool schemas exposed to the LLM."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E037"
+      ],
+      "confidence": 0.65,
+      "rationale": "No LLM tool execution."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No tool permission mechanisms; provider routing constraints are not tool controls."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No embeddings or vector index; evidence pack is built by heuristic signal selection."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003",
+        "E025"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Selected repo excerpts are fed to judges, but not via retrieval index."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E033",
+        "E037",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.75,
+      "rationale": "Commit-pinned permalinks, content hashes, and citation validation implement provenance."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Single-shot prompts; no session context management."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "No persistent memory feeding the LLM; resume only stores artifacts."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No memory policies."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E018",
+        "E026",
+        "E027"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Strict JSON schema outputs, validation of answers, runtime-evidence requirement, and secret redaction."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Cost caps and provider pinning are boundaries, but no human approval for actions."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E037",
+        "E034",
+        "E012"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Auditability and reproducibility via pinned provenance and manifests are central design concerns."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E005",
+        "E034"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.55,
+      "rationale": "Costs and usage recorded per run, with run manifest; step tracing limited."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E017",
+        "E034",
+        "E037"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Policy hashes and provenance, pinned commits, and resume support reconstruction."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E022",
+        "E029"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Benchmarking, repeated-run stability analysis, and judge agreement metrics exist."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Calibration is manual by developers, not runtime adaptation."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E026",
+        "E028"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Conditional adjudication and provider routing exist; fallbacks are disabled by default."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No self-repair or reflection changing later execution."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Text-only inputs."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "Outputs are JSON and markdown."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E037"
+      ],
+      "confidence": 0.7,
+      "rationale": "Fixed pipeline, not autonomous planning."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No retrieval index; evidence selection is deterministic."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No tool-mediated execution."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E026",
+        "E037"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Validation and provenance are prominent but the dominant emphasis is classification."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.65,
+      "rationale": "No memory emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E037",
+        "E034"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Staged batch pipeline with resume, but not durable state-machine with replay or plan repair."
+    }
+  ]
+}

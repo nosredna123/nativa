@@ -58,6 +58,19 @@
       "status": "completed",
       "paper_candidate": false,
       "target_commit": "327343b0ce4b6f53f279a2f00cfe9e4e815f06d6"
+    },
+    {
+      "run_id": "2026-12-16_0733_nativa_single_exclude-results_reference-default_balanced-v1.1",
+      "path": "results/runs/2026-12-16_0733_nativa_single_exclude-results_reference-default_balanced-v1.1",
+      "corpus": "nativa-self",
+      "scope": "single",
+      "config": "nativa-reference-v1 balanced v1.1 family-rank (current default), subject exclude-results-v1",
+      "type": "batch",
+      "cost_usd": 0.152095664,
+      "status": "completed",
+      "paper_candidate": false,
+      "target_commit": "a76a3eeb71f94314b381b9abc238a918ad1fd556",
+      "source_run": "2026-12-16_0712_nativa_single_reference-default_balanced-v1.1"
     }
   ]
 }

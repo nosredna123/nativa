@@ -186,6 +186,28 @@ nativa compare-rules verdicts/ --rules strict,balanced,lenient
 nativa rescore verdicts/ --rules strict --out verdicts-strict/
 ```
 
+### Blacklisting directories from evidence
+
+A subject policy can blacklist repository-relative directories (or files)
+that must not be considered as evidence. Prefixes are applied during
+inventory, before evidence selection, so the evidence budget refills with
+eligible files instead of shrinking after a post-filter. This matters when a
+repository contains committed experiment artifacts, generated reports, or
+other material that would otherwise crowd out runtime source code.
+
+```bash
+nativa classify repos.json \
+  --subject-policy examples/specs/subject-policy-exclude-results.toml \
+  --out verdicts-excluding-results/
+```
+
+The example above excludes everything under `results/`. Copy it, rename the
+policy, bump its version, and edit `exclude_prefixes` for other blacklists.
+`include_prefixes` is the opposite whitelist: when non-empty, only matching
+paths are inventoried. The evidence pack records the subject policy name,
+version, source, hash, prefixes, and how many files the subject policy
+excluded, so the blacklist is part of verdict provenance.
+
 Custom aggregation policy:
 
 ```bash

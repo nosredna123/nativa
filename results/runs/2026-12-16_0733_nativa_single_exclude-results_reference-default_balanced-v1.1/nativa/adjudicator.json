@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "nativa",
+  "commit_sha": "a76a3eeb71f94314b381b9abc238a918ad1fd556",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-07",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 3
+    },
+    {
+      "question_id": "GATE-08",
+      "reason": "gate_conflict",
+      "judge_a_strength": 0,
+      "judge_b_strength": 2
+    },
+    {
+      "question_id": "ORCH-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "KNOW-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "FAM-RAG",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-07",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E014",
+        "E037",
+        "E039"
+      ],
+      "confidence": 0.94,
+      "rationale": "Deterministic extraction, validation, and scoring remain useful, but they do not preserve the core repository-classification workflow without judgment answers. The documented workflow requires LLM judges, and the classification test supplies model responses rather than demonstrating an LLM-free classification path."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E014",
+        "E037",
+        "E039"
+      ],
+      "confidence": 0.95,
+      "rationale": "LLM judgment supplies the substantive rubric assessments on which deterministic scoring depends. Being surrounded by deterministic stages does not make it optional or supporting; no equivalent deterministic judgment fallback is shown."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E012",
+        "E014",
+        "E026",
+        "E036",
+        "E039"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Assessment is explicitly divided between independent judges and a dispute adjudicator, with runtime configuration, comparison code, and role-specific execution tests corroborating that division. Static assignment does not negate role decomposition. The excerpts support concrete orchestration, but not sufficiently extensive execution detail for maximum strength."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E025",
+        "E006"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.87,
+      "rationale": "External repository snapshots are converted into selected, structured evidence excerpts with signal annotations and commit provenance. This constitutes a bounded knowledge-ingestion and selection pipeline; embeddings and vector indexes are not required by the question. The supplied runtime excerpts do not expose enough of the selection implementation to justify strength 3."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E019",
+        "E025",
+        "E037",
+        "E039"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.88,
+      "rationale": "The constructed repository evidence pack is an input to judge-message construction and classification, and the documented workflow explicitly grounds live judgments in cited evidence. This is runtime grounding rather than offline preparation. Lack of a vector index does not weaken that distinction, although the complete prompt assembly is not included."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E003",
+        "E019",
+        "E025",
+        "E037"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.76,
+      "rationale": "Selecting external repository evidence and grounding model judgments in those excerpts are central to the stated classification architecture. Deterministic retrieval does not disqualify retrieval grounding. Strength 2 reflects this bounded evidence-pack approach; the pack does not establish a richer indexed or iterative retrieval architecture sufficient for strength 3."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E015",
+        "E036",
+        "E040"
+      ],
+      "counterevidence_ids": [
+        "E014",
+        "E037"
+      ],
+      "confidence": 0.86,
+      "rationale": "Batch submission and resume support provide limited evidence of durable execution concerns. However, CLI options and a resume-poll test do not establish checkpoints, replay, repair, or durable state-machine execution as the dominant architectural emphasis. The described core is evidence extraction, model judgment, and deterministic scoring."
+    }
+  ]
+}

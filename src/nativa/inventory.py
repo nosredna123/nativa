@@ -36,6 +36,23 @@ class Inventory:
     files: tuple[Path, ...]
     excluded_categories: tuple[str, ...]
     components: tuple[dict, ...]
+    subject_excluded_files: int = 0
+
+
+def _normalize_prefix(prefix: str) -> str:
+    normalized = prefix.strip().replace("\\", "/")
+    while normalized.startswith("./"):
+        normalized = normalized[2:]
+    return normalized.strip("/")
+
+
+def _matches_prefix(relative: Path, prefixes: tuple[str, ...]) -> bool:
+    path = relative.as_posix()
+    for raw_prefix in prefixes:
+        prefix = _normalize_prefix(raw_prefix)
+        if prefix and (path == prefix or path.startswith(prefix + "/")):
+            return True
+    return False
 
 
 def _component_kind(path: Path) -> str:
@@ -55,13 +72,35 @@ def _component_kind(path: Path) -> str:
     return "other"
 
 
-def inventory(root: Path, max_file_bytes: int = 1_000_000) -> Inventory:
+def inventory(
+    root: Path,
+    max_file_bytes: int = 1_000_000,
+    *,
+    include_prefixes: tuple[str, ...] = (),
+    exclude_prefixes: tuple[str, ...] = (),
+) -> Inventory:
+    """Inventory eligible files, applying subject prefixes before selection.
+
+    Prefixes are repository-relative paths. ``exclude_prefixes`` is a
+    blacklist: matching files never enter the candidate pool, so evidence
+    budget is spent on eligible files instead of shrinking after selection.
+    ``include_prefixes``, when non-empty, is the corresponding whitelist.
+    """
     selected: list[Path] = []
     excluded: set[str] = set()
+    subject_excluded_files = 0
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.is_symlink():
             continue
         relative = path.relative_to(root)
+        if _matches_prefix(relative, exclude_prefixes):
+            excluded.add("subject_excluded_prefix")
+            subject_excluded_files += 1
+            continue
+        if include_prefixes and not _matches_prefix(relative, include_prefixes):
+            excluded.add("subject_not_included_prefix")
+            subject_excluded_files += 1
+            continue
         parts = {part.lower() for part in relative.parts}
         if parts & EXCLUDED_DIRS:
             excluded.add("generated_or_vendor")
@@ -105,4 +144,4 @@ def inventory(root: Path, max_file_bytes: int = 1_000_000) -> Inventory:
                 "frameworks": sorted(name for hint, name in FRAMEWORK_HINTS.items() if hint in text),
             }
         )
-    return Inventory(tuple(selected), tuple(sorted(excluded)), tuple(components))
+    return Inventory(tuple(selected), tuple(sorted(excluded)), tuple(components), subject_excluded_files)
