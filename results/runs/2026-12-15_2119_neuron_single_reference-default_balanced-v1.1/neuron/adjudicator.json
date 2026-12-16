@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "neuron",
+  "commit_sha": "e8cfb4ef9e0ae2647fa854f0127eda5bf1b7c389",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-04",
+      "reason": "gate_conflict",
+      "judge_a_strength": 3,
+      "judge_b_strength": 1
+    },
+    {
+      "question_id": "KNOW-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "KNOW-03",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-01",
+      "reason": "strength_gap",
+      "judge_a_strength": 3,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "ADAPT-02",
+      "reason": "strength_gap",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "reason": "low_confidence",
+      "judge_a_strength": 0,
+      "judge_b_strength": 1
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-04",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.95,
+      "rationale": "Runtime code implements LLM disambiguation, test-first synthesis, implementation generation, independent semantic review, and bounded regeneration after verification failures. This satisfies iterative problem solving; autonomous planning or delegation is not additionally required."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Active rules and historical ledger entries, including invariants and rationales, are incorporated into actual synthesis and semantic-audit calls. This establishes runtime use of stored domain knowledge, though the excerpts do not establish query-selective retrieval, vector search, or a general RAG pipeline."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.91,
+      "rationale": "Runtime prompts preserve rule identifiers, epochs, statuses, rationales, and invariants, and the semantic auditor evaluates candidates against ledger history. These implement bounded grounding and rule-version provenance. Document citations, freshness checks, and retrieval-index controls are not established."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.94,
+      "rationale": "Clarification answers enter subsequent reasoning context, and rejected test-generation attempts feed verification failures back into bounded regeneration. Candidate synthesis also includes verification-driven self-healing. In-run adaptation qualifies; cross-run learning or weight updates are not required or established."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "counterevidence_ids": [
+        "E044"
+      ],
+      "confidence": 0.92,
+      "rationale": "Model-reported ambiguity changes the workflow outcome, while verification failures trigger repair paths with revised prompt context. This supports contextual strategy and prompt branching. Explicitly disabled provider/model fallback limits the mechanism but does not negate the other routing paths."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E006",
+        "E007",
+        "E015"
+      ],
+      "counterevidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "confidence": 0.87,
+      "rationale": "Persistent rule context is implemented, but its existence does not establish dominance. The supplied implementation emphasizes specification generation, verification, repair, and governed code evolution; memory supports those mechanisms rather than being demonstrated as the dominant architectural emphasis."
+    }
+  ]
+}

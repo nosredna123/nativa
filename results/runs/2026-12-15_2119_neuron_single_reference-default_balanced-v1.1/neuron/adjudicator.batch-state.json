@@ -1,0 +1,5 @@
+{
+  "batch_id": "batch-1797380779-vmFGvCYLvrERPGAXQ7ID",
+  "custom_id": "neuron-adjudicator",
+  "model": "openai/gpt-6.1-sol:batch"
+}

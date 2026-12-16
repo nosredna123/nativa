@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "repositories": [
+    {
+      "id": "neuron",
+      "url": "https://github.com/nosredna123/neuron",
+      "ref": "e8cfb4ef9e0ae2647fa854f0127eda5bf1b7c389"
+    }
+  ]
+}

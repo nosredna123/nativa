@@ -1,0 +1,546 @@
+{
+  "answers": [
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [
+        "E014"
+      ],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E007",
+        "E013"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Runtime modules invoke the proxy for Stage 1 disambiguation, implementation synthesis, and semantic audit; the LaTeX revision agent is only a development prompt.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E015",
+        "E024"
+      ],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "Cold-regime core outputs—executable specifications, tests, candidate implementations, and audit verdicts—depend on LLM inference, although stabilized hot-path execution is deterministic.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "AMBIGUOUS versus CLEAR responses control clarification, audit passed/conflicts control acceptance, and generated artifacts plus verification outcomes drive repair iterations.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E006",
+        "E007"
+      ],
+      "question_id": "GATE-04",
+      "rationale": "The cold engine uses specialized synthesis/audit reasoning, Proponent-versus-Critic checks, staged artifact generation, and iterative self-healing and mutant repair.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "Runtime prompts incorporate bounded DNA fields, active and historical rule ledgers, prior clarifications, execution contracts, rejected attempts, and candidate verification context.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E003",
+        "E007",
+        "E044"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-06",
+      "rationale": "The LLM returns structured specifications and code artifacts; deterministic kernel stages verify and execute them. No evidence shows LLM selection, parameterization, or sequencing of tools or services.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E005",
+        "E007"
+      ],
+      "evidence_ids": [
+        "E015",
+        "E024",
+        "E039",
+        "E042"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "A substantial deterministic hot path remains, including validated domain evaluation, transitions, quarantine/freezing, and kernel-owned persistence; removing the LLM would chiefly remove future cold-regime evolution.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-08",
+      "rationale": "The LLM is not merely an optional accessory: cold-regime specification, test and implementation synthesis, and independent semantic auditing cannot perform their core evolution workflow without it.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "question_id": "ORCH-01",
+      "rationale": "The multi-stage loop conditions clarification, implementation, acceptance, and subsequent repair on prior model outputs and deterministic verification observations.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E007",
+        "E045"
+      ],
+      "question_id": "ORCH-02",
+      "rationale": "Work is divided between synthesizer and semantic_auditor roles, with deterministic verification and an explicit Proponent-versus-Critic check, but not a broad autonomous multi-agent organization.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E044"
+      ],
+      "evidence_ids": [
+        "E006",
+        "E007",
+        "E021"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "Rejected attempts are fed back for self-healing, candidates undergo mutant repair, and semantic conflicts can block completion; provider/model fallback is separately prohibited.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E003",
+        "E042",
+        "E044"
+      ],
+      "evidence_ids": [],
+      "question_id": "TOOL-01",
+      "rationale": "Structured JSON responses, an LLM transport protocol, and a domain execution contract are not schemas exposing callable tools to the model; no function-calling or MCP interface is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E007",
+        "E024",
+        "E039"
+      ],
+      "evidence_ids": [],
+      "question_id": "TOOL-02",
+      "rationale": "External sandbox execution and persistence are deterministic kernel mechanisms, not broad LLM-mediated external action or data access through tools.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006",
+        "E007",
+        "E044"
+      ],
+      "question_id": "TOOL-03",
+      "rationale": "The runtime implements allowed-import checks, test-safety and specification validation, sandboxing, bounded transport timeouts/retries, and deterministic failure handling.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E005",
+        "E012",
+        "E013"
+      ],
+      "evidence_ids": [],
+      "question_id": "KNOW-01",
+      "rationale": "No ingestion, embedding, vector-search, or structured retrieval indexing pipeline is shown. SQLite memory and directly supplied ledger context do not establish such a pipeline; conceptual thesis references are not implementation.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E012"
+      ],
+      "evidence_ids": [
+        "E004",
+        "E005"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "Active rule-ledger entries, ledger history, and bounded DNA knowledge are supplied directly to runtime synthesis and audit prompts, even though no vector RAG pipeline is present.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E010",
+        "E015"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Epoch-scoped rule ledgers, rationales, immutable effective DNA, traces, and replay journals provide grounding, provenance, and version controls; no citation freshness system is claimed.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E006"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "Prior clarification question/answer pairs, ledger history, and rejected previous attempts are explicitly carried into later prompts beyond a single isolated call.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E010",
+        "E011",
+        "E013",
+        "E015"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "NeuronMemory persists telemetry and architectural state in SQLite, while journals and traces support later replay and inspection across runs.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E015",
+        "E016"
+      ],
+      "question_id": "MEM-03",
+      "rationale": "Epoch/versioned ledgers, immutable snapshots, retention mandates, status transitions, and rationale history implement explicit memory versioning and retention policies.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E005",
+        "E006",
+        "E044"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "Immutable role pins, token ceilings, JSON shape checks, clarification ceilings, sandbox validation, semantic audits, and no-fallback routing directly constrain LLM behavior and outputs.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E009",
+        "E015",
+        "E016"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "A governance FSM controls clarification and approval, the simulator issues HMAC-signed committee votes, and rule approval and consequential persistence remain kernel/governance owned.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E004",
+        "E015",
+        "E021",
+        "E033",
+        "E043"
+      ],
+      "question_id": "GOV-03",
+      "rationale": "Independent semantic audits, rationale ledgers, retention and immutable snapshots, regulated-domain conflict handling, and cost/usage evaluation are central architectural concerns.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E010",
+        "E011",
+        "E043"
+      ],
+      "question_id": "OBS-01",
+      "rationale": "Every model call records role/stage/epoch telemetry, tokens, cost, energy, latency, and attempts; traces retain provider payloads and replay identifiers.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E010",
+        "E016",
+        "E021"
+      ],
+      "question_id": "OBS-02",
+      "rationale": "JournalingTransport supports replay with original telemetry, while per-epoch proposal traces, rationales, verification logs, and run summaries preserve decision provenance.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E007",
+        "E009",
+        "E021",
+        "E043"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "Verification gates, mutation and holdout evaluation, controlled batteries, semantic-audit failures, and telemetry aggregation provide implemented quality gates and monitoring.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E021"
+      ],
+      "question_id": "ADAPT-01",
+      "rationale": "Clarification answers, rejected attempts, verification outcomes, mutation results, and semantic-audit conflicts change subsequent generated artifacts and execution decisions.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E044"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "The workflow branches on model status and failure observations and changes repair prompts with rejected-attempt context; it deliberately does not dynamically fall back across models or providers.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E006",
+        "E007",
+        "E015",
+        "E021"
+      ],
+      "question_id": "ADAPT-03",
+      "rationale": "Self-healing and mutant repair revise later attempts, while approved synthesized rules crystallize into deterministic code that changes later hot-path execution.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.72,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E005",
+        "E024"
+      ],
+      "question_id": "MULTI-01",
+      "rationale": "The runtime processes structured JSON mappings and persisted applicant records, but no image, audio, video, or richer sensor modality is evidenced.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.68,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E039"
+      ],
+      "question_id": "MULTI-02",
+      "rationale": "Core behavior produces structured specifications, test/code artifacts, and transition records; no rich-media output generation is evidenced.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E002",
+        "E005",
+        "E039"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-03",
+      "rationale": "Reasoning is over text and conventional structured domain data only; there is no cross-modal reasoning architecture.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [
+        "E005",
+        "E006",
+        "E007",
+        "E015"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "Multi-step synthesis and repair exist, but autonomous planning and delegation are not dominant: execution follows fixed stages under a deterministic human governance FSM.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E004",
+        "E005",
+        "E012"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-RAG",
+      "rationale": "Ledger and DNA context ground prompts, but there is no implemented retrieval/indexing pipeline and retrieval-grounded knowledge access is not the dominant emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E003",
+        "E007",
+        "E044"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-TOOL",
+      "rationale": "Sandboxing and transport are supporting deterministic mechanisms; LLM-mediated tool execution is neither evidenced nor architecturally dominant.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.99,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004",
+        "E009",
+        "E015",
+        "E021"
+      ],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Human approval, immutable policy, semantic audits, rule ledgers, retention, snapshots, FinOps limits, and regulated-domain risk controls pervade and dominate the design.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [
+        "E010",
+        "E015"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Persistent SQLite state, ledgers, and snapshots are important supporting dimensions, but persistent context/memory is not the dominant emphasis relative to governed workflow execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006",
+        "E007",
+        "E009",
+        "E010",
+        "E015"
+      ],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "Epoch-based staged execution, a governance state machine, bounded retries and repair, checkpoints/snapshots, journaling, replay, and deterministic hot/cold transitions are dominant architectural mechanisms.",
+      "status": "present",
+      "strength": 3
+    }
+  ],
+  "commit_sha": "e8cfb4ef9e0ae2647fa854f0127eda5bf1b7c389",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "neuron",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}
