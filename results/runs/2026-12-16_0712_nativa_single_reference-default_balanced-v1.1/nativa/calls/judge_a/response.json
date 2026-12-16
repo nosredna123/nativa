@@ -1,0 +1,397 @@
+{
+  "answers": [
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "A run-specific calls/adjudicator/prompt.md records a model_id and a NATIVA adjudicator prompt containing prior judge outputs, demonstrating an LLM stage in the execution pipeline. The invocation implementation itself was not selected.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.76,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "The rubric-decision process includes two sets of judge answers and an adjudicator instructed to resolve their disputes, making model inference integral to the evaluation result rather than merely a development aid.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.74,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "The adjudicator receives only disputed questions, with disputes derived from judge conflicts, strength gaps, and confidence. Prior model judgments therefore influence escalation and the next reasoning step, although dispatcher code is not shown.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.58,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "GATE-04",
+      "rationale": "The conditional adjudicator performs a second reasoning pass over disputed prior judgments, a limited form of iterative problem solving. No LLM-based planning, replanning, or autonomous task decomposition is demonstrated.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "The adjudicator is explicitly required to reason from a supplied evidence pack containing repository excerpts, prior judgments, and dispute context, integrating contextual evidence directly into execution.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "GATE-06",
+      "rationale": "No selected NATIVA evidence shows the LLM selecting, parameterizing, or sequencing tools. Tool-related text nested inside evaluated repositories cannot be attributed to NATIVA, but coverage is insufficient to conclude absence.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.72,
+      "counterevidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-07",
+      "rationale": "Deterministic signal extraction and evidence artifacts could remain, but the core rubric-judgment workflow would lose its judge and adjudicator decisions. The remaining deterministic retrieval would not preserve that core workflow intact.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.7,
+      "counterevidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-08",
+      "rationale": "The deterministic signal layer supports evidence retrieval, while model judges and adjudication produce the evaluation decisions. The selected artifact does not present the LLM as merely an optional accessory.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.78,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "ORCH-01",
+      "rationale": "The pipeline progresses from judge_a/judge_b answers and computed disputes to an adjudicator whose input and scope depend on those prior outputs. No further iterative loop is shown.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "ORCH-02",
+      "rationale": "Work is divided between two judge roles and a specialized adjudicator, with only disputed questions delegated to the latter.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "Gate conflicts, strength gaps, and low-confidence disputes trigger a distinct adjudication path, demonstrating runtime routing and repair of prior evaluations.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-01",
+      "rationale": "No typed tool schema, function-calling interface, MCP endpoint, or structured LLM tool interface is shown for NATIVA. JSON rubric inputs alone do not establish tool exposure.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-02",
+      "rationale": "The selected evidence does not establish core dependence on external actions through tools. Jira and other integrations appear only inside evidence about other repositories.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "TOOL-03",
+      "rationale": "No NATIVA tool-permission, sandbox, timeout, retry, validation, or recovery implementation is present in the selected excerpts.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.64,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002"
+      ],
+      "question_id": "KNOW-01",
+      "rationale": "signals.py implements bilingual architectural signal extraction explicitly intended to guide evidence retrieval, providing a structured retrieval aid. A complete ingestion or indexing pipeline is not shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "Retrieved repository excerpts and associated context are supplied directly to the adjudicator, which is instructed to resolve disputes only from that evidence pack.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Evidence records carry IDs, paths, line ranges, commit permalinks, content hashes, tiers, and polarity, while adjudication requires evidence-grounded answers. These are concrete provenance and grounding controls.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MEM-01",
+      "rationale": "Prior judge answers in an adjudicator prompt are workflow inputs, not explicit conversational or session-context management beyond a single prompt.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MEM-02",
+      "rationale": "Run artifacts are persisted, but no evidence shows their reuse as memory across sessions, users, tasks, or later runs.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MEM-03",
+      "rationale": "No summarization, forgetting, memory versioning, privacy, relevance-decay, or memory-retrieval policy is shown.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.76,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "The adjudicator prompt imposes evidence-only reasoning, untrusted-repository handling, and strength rules, while signals.py rejects dependency or naming signals as sufficient evidence. These are prompt/policy guardrails; enforcement code is not shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "GOV-02",
+      "rationale": "No human approval boundary, access-control implementation, or permission boundary for consequential NATIVA actions is shown. Authentication text inside evaluated repositories is irrelevant.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.78,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "question_id": "GOV-03",
+      "rationale": "Evidence citations, rationales, confidence, counterevidence, provenance hashes, and dispute adjudication make auditability and explainability integral architectural concerns, though the full architecture is not selected.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "OBS-01",
+      "rationale": "The adjudicator prompt is stored under a timestamped run and calls/adjudicator step and records its model_id, providing run/step-level prompt and model-call provenance.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.64,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E003"
+      ],
+      "question_id": "OBS-02",
+      "rationale": "Saved prompts, prior decisions, disputes, and hashed evidence permit partial reconstruction of adjudication inputs and decision provenance. No checkpoint-based replay mechanism or complete execution record is demonstrated.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E004"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "Rubric evaluation is the system's central activity, with disagreement detection, confidence-related disputes, evidence-tier rules, and adjudication acting as quality controls.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.72,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "ADAPT-01",
+      "rationale": "Dispute signals affect adjudication within one evaluation, but no adaptation from feedback or outcomes that changes subsequent system behavior is demonstrated.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.74,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "The system selects a specialized adjudication strategy and prompt scope based on conflicts, strength gaps, and low confidence rather than following one fixed evaluation path.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.7,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "ADAPT-03",
+      "rationale": "Adjudication can repair disputed judgments, but the artifact does not show self-repair, reflection, plan revision, or learning that changes later execution beyond resolving the current dispute.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MULTI-01",
+      "rationale": "No non-text input processing is shown for NATIVA itself. Audio, Whisper, and related signals occur inside evidence about evaluated repositories and must not be attributed to NATIVA.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MULTI-02",
+      "rationale": "The selected artifacts show textual prompts and structured evaluation data, not generation or coordination of non-text outputs as core NATIVA behavior.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.92,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "MULTI-03",
+      "rationale": "No cross-modal reasoning path is demonstrated for NATIVA; multimodal references are nested subject-repository data.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.76,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "Conditional adjudication and specialized judge roles are visible, but the selected slice does not establish dominant autonomous planning, delegation, and multi-step execution.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.7,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-RAG",
+      "rationale": "Evidence retrieval and evidence-grounded adjudication are substantial traits, but six selected files do not establish retrieval-grounded knowledge access as the dominant architecture.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-TOOL",
+      "rationale": "No NATIVA tool-mediated execution architecture is shown, and tool evidence belonging to nested evaluated repositories cannot support family dominance.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.66,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Auditability and evaluation-quality controls are important, but the limited selection is insufficient to conclude that governance or oversight is the dominant family rather than a supporting architectural concern.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Persisted run artifacts do not demonstrate reusable persistent memory, and no memory-centric architecture is shown.",
+      "status": "unknown",
+      "strength": null
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "The adjudication artifact shows staged execution, but no durable state machine, checkpoints, retries, replay, or plan-repair architecture sufficient for workflow-family dominance is demonstrated.",
+      "status": "unknown",
+      "strength": null
+    }
+  ],
+  "commit_sha": "327343b0ce4b6f53f279a2f00cfe9e4e815f06d6",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "nativa",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}
