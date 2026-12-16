@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "nativa",
+  "commit_sha": "327343b0ce4b6f53f279a2f00cfe9e4e815f06d6",
+  "rubric_version": "1.0",
+  "model_id": "openai/gpt-6.1-sol:batch",
+  "disputes": [
+    {
+      "question_id": "GATE-01",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": 0,
+      "expanded_evidence_ids": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "question_id": "GATE-02",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": null,
+      "expanded_evidence_ids": [
+        "E001",
+        "E002",
+        "E004"
+      ]
+    },
+    {
+      "question_id": "GATE-03",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": null,
+      "expanded_evidence_ids": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "question_id": "GATE-04",
+      "reason": "gate_conflict",
+      "judge_a_strength": 1,
+      "judge_b_strength": null,
+      "expanded_evidence_ids": [
+        "E001",
+        "E003",
+        "E006"
+      ]
+    },
+    {
+      "question_id": "GATE-05",
+      "reason": "gate_conflict",
+      "judge_a_strength": 2,
+      "judge_b_strength": null,
+      "expanded_evidence_ids": [
+        "E001",
+        "E002",
+        "E005",
+        "E006"
+      ]
+    }
+  ],
+  "final_answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "confidence": 0.92,
+      "rationale": "E001 is a stored prompt, not executable invocation code or a completed-call trace, despite its runtime_code label. E002 implements regex signal detection, not LLM inference. Neither establishes invocation in NATIVA's runtime path, but this limited selection also cannot establish absence."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002",
+        "E004"
+      ],
+      "confidence": 0.9,
+      "rationale": "The stored adjudication prompt suggests an intended model-assisted evaluation stage, but the pack does not show its execution or how NATIVA produces its main result. Signal-detection code and analysis of other repositories do not establish core dependence on inference."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002"
+      ],
+      "confidence": 0.93,
+      "rationale": "E001 contains disputes and prior judgments, but no NATIVA dispatcher or execution trace shows model outputs causing escalation or selecting subsequent steps. Inferring dynamic control flow from the prompt's input structure exceeds the evidence."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E003",
+        "E006"
+      ],
+      "confidence": 0.92,
+      "rationale": "A saved request to reconsider disputed judgments does not establish an executed iterative problem-solving process. The planning and replanning implementations quoted in E003 and E006 belong to other repositories, not NATIVA."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "unknown",
+      "strength": null,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E001",
+        "E002",
+        "E005",
+        "E006"
+      ],
+      "confidence": 0.91,
+      "rationale": "E001 demonstrates a context-rich prompt artifact, but not its invocation or deep contextual integration during NATIVA execution. E002 only detects textual signals; the retrieval and memory code embedded in the results artifacts belongs to analyzed repositories."
+    }
+  ]
+}
