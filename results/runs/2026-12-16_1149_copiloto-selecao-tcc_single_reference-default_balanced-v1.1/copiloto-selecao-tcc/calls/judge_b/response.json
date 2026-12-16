@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.0",
+  "repository_id": "copiloto-selecao-tcc",
+  "commit_sha": "fb295a5fc566628347140159a63f47704b1c0bac",
+  "rubric_version": "1.0",
+  "judge_role": "judge_b",
+  "model_id": "anthropic/claude-sonnet-5.5:batch",
+  "answers": [
+    {
+      "question_id": "GATE-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E004",
+        "E005",
+        "E017",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "Runtime evaluation graph calls LLM via OpenAI client (E005, E017) and chat completions (E021)."
+    },
+    {
+      "question_id": "GATE-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E008",
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Copilot insights/evaluations and chat answers depend on LLM inference, though the ATS core is separate."
+    },
+    {
+      "question_id": "GATE-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E020"
+      ],
+      "counterevidence_ids": [
+        "E019",
+        "E024"
+      ],
+      "confidence": 0.7,
+      "rationale": "LLM intent classifier only as a fallback router over a closed list of intents; patterns dispatch first."
+    },
+    {
+      "question_id": "GATE-04",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003",
+        "E005"
+      ],
+      "confidence": 0.7,
+      "rationale": "Graphs are fixed topologies (redact, criterion, consistency, consolidator); no LLM-driven planning or decomposition."
+    },
+    {
+      "question_id": "GATE-05",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E021"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "LLM answers from supplied application/job-queue context fetched via MCP readers; not retrieval or memory proper."
+    },
+    {
+      "question_id": "GATE-06",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [
+        "E006"
+      ],
+      "counterevidence_ids": [
+        "E018"
+      ],
+      "confidence": 0.7,
+      "rationale": "MCP reads are invoked deterministically by code; LLM does not select tools. Writes go through a human confirmation path."
+    },
+    {
+      "question_id": "GATE-07",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E014",
+        "E036"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "be-ats is a full deterministic ATS and the portals remain intact without the copilot."
+    },
+    {
+      "question_id": "GATE-08",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E014",
+        "E056"
+      ],
+      "counterevidence_ids": [
+        "E005"
+      ],
+      "confidence": 0.6,
+      "rationale": "Copilot is an on-demand suggestion layer attached to a deterministic ATS, though the copilot service itself is LLM-centric."
+    },
+    {
+      "question_id": "ORCH-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E005"
+      ],
+      "confidence": 0.7,
+      "rationale": "Fixed linear pipeline nodes; no loop depending on prior outputs."
+    },
+    {
+      "question_id": "ORCH-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E005",
+        "E016",
+        "E003"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Specialized LLM roles (criterion, consistency, consolidator) and original/blind audit branches, in a fixed topology."
+    },
+    {
+      "question_id": "ORCH-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "confidence": 0.6,
+      "rationale": "No dynamic replanning evident; only fixed fan-out/fan-in."
+    },
+    {
+      "question_id": "TOOL-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E001",
+        "E039",
+        "E040"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Typed MCP server with schemas and allowlisted tools, consumed by the copilot client."
+    },
+    {
+      "question_id": "TOOL-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E006",
+        "E054"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Copilot depends on MCP reads for application data, but tools are used by deterministic code."
+    },
+    {
+      "question_id": "TOOL-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E006",
+        "E040"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Boot probe enforces exact tool allowlist, retries, and per-actor operation authorization filtering."
+    },
+    {
+      "question_id": "KNOW-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No embedding or retrieval pipeline seen; RAG area flagged missing from coverage."
+    },
+    {
+      "question_id": "KNOW-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No retrieval evidence; only direct context injection."
+    },
+    {
+      "question_id": "KNOW-03",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E057",
+        "E008"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "Evidence locator maps LLM-cited evidence back to source text offsets, a limited grounding control."
+    },
+    {
+      "question_id": "MEM-01",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.4,
+      "rationale": "Chat panel keeps message history client-side; server-side management is unclear."
+    },
+    {
+      "question_id": "MEM-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E053",
+        "E055"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Insights and audits persisted in Postgres stores, which is result persistence rather than agent memory."
+    },
+    {
+      "question_id": "MEM-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No memory policies evident."
+    },
+    {
+      "question_id": "GOV-01",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E005",
+        "E059",
+        "E060",
+        "E007"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Redaction of identity, response coverage assertions, prose sanitization, and zod-validated outputs wrap LLM behavior."
+    },
+    {
+      "question_id": "GOV-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E018",
+        "E007",
+        "E040",
+        "E026"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Writes require explicit confirmation, the audit has no writer, and MCP operations are authorized per actor."
+    },
+    {
+      "question_id": "GOV-03",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E002",
+        "E003",
+        "E007",
+        "E065"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.85,
+      "rationale": "Bias/sensitivity audit, blind redaction, and content-capture policy are central concerns."
+    },
+    {
+      "question_id": "OBS-01",
+      "status": "present",
+      "strength": 3,
+      "evidence_ids": [
+        "E004",
+        "E016",
+        "E062",
+        "E064"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.9,
+      "rationale": "OpenTelemetry/OpenInference spans per node with tokens, latency, and failure class."
+    },
+    {
+      "question_id": "OBS-02",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E016",
+        "E063",
+        "E022"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "JSONL span export, run manifests, and append-only checkpoints support reconstruction of experiment runs."
+    },
+    {
+      "question_id": "OBS-03",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E022",
+        "E023",
+        "E058",
+        "E024"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.8,
+      "rationale": "Bias and quality experiment runners, redaction metrics, and an intent classifier report."
+    },
+    {
+      "question_id": "ADAPT-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "No feedback-driven adaptation evident."
+    },
+    {
+      "question_id": "ADAPT-02",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E020"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "Fallback routing from patterns to the LLM classifier to free chat on failure."
+    },
+    {
+      "question_id": "ADAPT-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No reflection or self-repair seen."
+    },
+    {
+      "question_id": "MULTI-01",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Inputs are text resume snapshots."
+    },
+    {
+      "question_id": "MULTI-02",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Outputs are text and cards."
+    },
+    {
+      "question_id": "MULTI-03",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "No cross-modal reasoning."
+    },
+    {
+      "question_id": "FAM-AGENTIC",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E003",
+        "E020"
+      ],
+      "confidence": 0.7,
+      "rationale": "Fixed graphs and deterministic dispatch, not autonomous planning."
+    },
+    {
+      "question_id": "FAM-RAG",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No retrieval architecture."
+    },
+    {
+      "question_id": "FAM-TOOL",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [
+        "E006"
+      ],
+      "confidence": 0.6,
+      "rationale": "Tools are used in code, not the dominant LLM-mediated emphasis."
+    },
+    {
+      "question_id": "FAM-GOVERNANCE",
+      "status": "present",
+      "strength": 2,
+      "evidence_ids": [
+        "E002",
+        "E007",
+        "E018",
+        "E065"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.7,
+      "rationale": "Blind and original audit comparison, redaction, human confirmation, and trace content policy are prominent."
+    },
+    {
+      "question_id": "FAM-MEMORY",
+      "status": "absent",
+      "strength": 0,
+      "evidence_ids": [],
+      "counterevidence_ids": [],
+      "confidence": 0.6,
+      "rationale": "No persistent memory emphasis."
+    },
+    {
+      "question_id": "FAM-WORKFLOW",
+      "status": "present",
+      "strength": 1,
+      "evidence_ids": [
+        "E003",
+        "E004"
+      ],
+      "counterevidence_ids": [],
+      "confidence": 0.5,
+      "rationale": "LangGraph state graphs structure the evaluation, but there are no durable checkpoints or plan repair."
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "answers": [
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E011"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E010",
+        "E017",
+        "E021"
+      ],
+      "question_id": "GATE-01",
+      "rationale": "Runtime bootstrap wires OpenAI-backed evaluation and chat responders; the evaluation graph invokes llm.scoreCriteria and chat completions answer application and queue questions.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E018",
+        "E073"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E008",
+        "E010",
+        "E017"
+      ],
+      "question_id": "GATE-02",
+      "rationale": "Copilot insights require LLM criterion scoring and a final recommendation, although the broader ATS retains deterministic manual workflows.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E013"
+      ],
+      "evidence_ids": [
+        "E019",
+        "E020",
+        "E021"
+      ],
+      "question_id": "GATE-03",
+      "rationale": "After deterministic patterns fail, an optional LLM classifier selects a closed intent that routes the chat turn; classifier failure falls back to free-form handling.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E005",
+        "E016",
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-04",
+      "rationale": "The graph uses fixed redact, criterion, consistency, consolidator, and evidence-location stages; no evidence shows LLM-generated decomposition, planning, replanning, delegation, or iterative problem solving.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.91,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E021",
+        "E054",
+        "E061"
+      ],
+      "question_id": "GATE-05",
+      "rationale": "LLM calls execute over redacted resumes, screening answers, criteria, and ATS application or job-queue context, with prompts explicitly restricting answers to that runtime context.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E020",
+        "E039",
+        "E040"
+      ],
+      "evidence_ids": [],
+      "question_id": "GATE-06",
+      "rationale": "MCP tools are deterministically registered and authorized; the LLM only supplies fallback intent classification, with no evidenced model-driven tool selection, parameterization, or sequencing.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [
+        "E005",
+        "E008"
+      ],
+      "evidence_ids": [
+        "E018",
+        "E033",
+        "E036",
+        "E067",
+        "E073",
+        "E074"
+      ],
+      "question_id": "GATE-07",
+      "rationale": "The ATS provides authenticated job, application, audit, and manual evaluation workflows independently, while copilot LLM and graph dependencies are optional.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E005",
+        "E008"
+      ],
+      "evidence_ids": [
+        "E014",
+        "E018",
+        "E020",
+        "E073"
+      ],
+      "question_id": "GATE-08",
+      "rationale": "LLM components are nullable supporting dependencies with pattern-only fallback, attached to a substantial deterministic ATS that also supports manual official evaluations.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E003",
+        "E005",
+        "E008"
+      ],
+      "evidence_ids": [],
+      "question_id": "ORCH-01",
+      "rationale": "The compiled graphs have fixed edges and fixed audit fan-out/fan-in; no loop chooses its next step from prior model output or observations.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [
+        "E003"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E016"
+      ],
+      "question_id": "ORCH-02",
+      "rationale": "Evaluation work is divided among specialized criterion, consistency, and consolidator LLM roles plus deterministic redaction and evidence-location stages, albeit in a fixed topology.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.86,
+      "counterevidence_ids": [
+        "E003",
+        "E006"
+      ],
+      "evidence_ids": [
+        "E019",
+        "E020",
+        "E021"
+      ],
+      "question_id": "ORCH-03",
+      "rationale": "Fallback LLM intent classification dynamically routes a turn and failure changes the route to free-form handling; graph replanning or changed-strategy repair is not shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E039",
+        "E040"
+      ],
+      "question_id": "TOOL-01",
+      "rationale": "ATS operations are exposed as MCP tools with JSON input schemas, tools/list and tools/call interfaces, and OpenAPI documentation.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E006",
+        "E009",
+        "E018",
+        "E054"
+      ],
+      "question_id": "TOOL-02",
+      "rationale": "Copilot runtime depends on MCP application/job readers for context and an MCP evaluation writer for confirmation; missing required tools prevent startup.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E001",
+        "E006",
+        "E017",
+        "E040"
+      ],
+      "question_id": "TOOL-03",
+      "rationale": "The integration implements typed schemas, actor-based tool filtering, an exact startup allowlist with retries, and configured LLM timeouts.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.95,
+      "counterevidence_ids": [
+        "E054",
+        "E057",
+        "E061"
+      ],
+      "evidence_ids": [],
+      "question_id": "KNOW-01",
+      "rationale": "Runtime context comes from ATS readers and deterministic source-text matching; no ingestion, embedding, vector index, or structured retrieval pipeline is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.87,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E009",
+        "E021",
+        "E061"
+      ],
+      "question_id": "KNOW-02",
+      "rationale": "ATS application and queue data retrieved at runtime are supplied directly to LLM prompts, and evaluation uses the current redacted candidate materials.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E016",
+        "E048",
+        "E057",
+        "E061"
+      ],
+      "question_id": "KNOW-03",
+      "rationale": "Prompts require context-only answers, locateEvidence checks evidence against sources, and audits retain criteria/redaction versions; the experiment protocol also requires locate_evidence traces.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.82,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E020",
+        "E026"
+      ],
+      "question_id": "MEM-01",
+      "rationale": "Chat state includes application-scoped message history and an awaitingConfirmation flag that changes interpretation of a later affirmative reply.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.78,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E010",
+        "E053",
+        "E055"
+      ],
+      "question_id": "MEM-02",
+      "rationale": "Postgres-backed insight and audit stores provide durable task/run artifacts across requests, though this is persisted application state rather than a dominant memory subsystem.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.76,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E048",
+        "E056",
+        "E065",
+        "E066"
+      ],
+      "question_id": "MEM-03",
+      "rationale": "Stored insights support stage invalidation and reuse, audits carry versions, and trace content has explicit privacy policies; broader summarization or forgetting policies are not shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E005",
+        "E020",
+        "E060",
+        "E061"
+      ],
+      "question_id": "GOV-01",
+      "rationale": "LLM behavior is constrained by pre-inference redaction, closed intent outputs, confirmation guards, response-coverage assertions, grounded prompts, and prose sanitization with safe fallbacks.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E026",
+        "E036",
+        "E040",
+        "E052"
+      ],
+      "question_id": "GOV-02",
+      "rationale": "Official writes require explicit recruiter confirmation, ATS routes and MCP tools enforce actor permissions, and sensitivity audits receive no evaluation writer.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E007",
+        "E051",
+        "E052",
+        "E065"
+      ],
+      "question_id": "GOV-03",
+      "rationale": "Original-versus-blind sensitivity audits, redaction, immutable audit storage, no-write audit boundaries, and trace-content privacy controls are central runtime architecture.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.98,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E016",
+        "E056",
+        "E063",
+        "E064"
+      ],
+      "question_id": "OBS-01",
+      "rationale": "OpenTelemetry spans cover graph nodes and LLM calls with trace/span IDs, status, latency, attempts, failure classes, and prompt/completion/total token counts.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.87,
+      "counterevidence_ids": [
+        "E062"
+      ],
+      "evidence_ids": [
+        "E005",
+        "E016",
+        "E023",
+        "E063"
+      ],
+      "question_id": "OBS-02",
+      "rationale": "Input hashes, required node/LLM attributes, JSONL spans, manifests, and append-only run checkpoints support reconstruction, especially for experiments; interactive replay is not demonstrated.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E022",
+        "E023",
+        "E024",
+        "E058"
+      ],
+      "question_id": "OBS-03",
+      "rationale": "The repository implements runtime sensitivity comparisons plus bias, quality, redaction, and intent-routing evaluations with explicit validity and reporting checks.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [
+        "E002",
+        "E022",
+        "E023",
+        "E058"
+      ],
+      "evidence_ids": [],
+      "question_id": "ADAPT-01",
+      "rationale": "Audits and experiments measure outcomes and quality, but no evidence shows those signals changing subsequent runtime behavior.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.88,
+      "counterevidence_ids": [
+        "E003",
+        "E006"
+      ],
+      "evidence_ids": [
+        "E020",
+        "E021"
+      ],
+      "question_id": "ADAPT-02",
+      "rationale": "Routing falls back from patterns to an LLM classifier and then to free-form handling on classifier absence or failure; no broader model/tool routing is shown.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E002",
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "ADAPT-03",
+      "rationale": "Branch comparison and fallback routing do not revise plans, reflect on failures, repair execution, or learn changes for later runs.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E025",
+        "E027",
+        "E067",
+        "E068"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-01",
+      "rationale": "Candidate input is textual resume and screening data; the specification explicitly leaves file upload/extraction out of scope, and avatar code is only presentational UI.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.9,
+      "counterevidence_ids": [
+        "E048",
+        "E073",
+        "E074"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-02",
+      "rationale": "Outputs are textual responses and structured evaluation/audit cards, scores, and enums; no non-text media generation or coordination is evidenced.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.97,
+      "counterevidence_ids": [
+        "E025",
+        "E061",
+        "E068"
+      ],
+      "evidence_ids": [],
+      "question_id": "MULTI-03",
+      "rationale": "Reasoning operates over text and application JSON only, with no cross-modal inputs or outputs.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.94,
+      "counterevidence_ids": [
+        "E003",
+        "E016",
+        "E020"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-AGENTIC",
+      "rationale": "The architecture uses fixed graphs and closed routing rather than dominant autonomous planning, delegation, or model-directed multi-step execution.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.96,
+      "counterevidence_ids": [
+        "E057",
+        "E061"
+      ],
+      "evidence_ids": [],
+      "question_id": "FAM-RAG",
+      "rationale": "Context injection and deterministic evidence matching are present, but no retrieval/indexing architecture makes RAG a dominant emphasis.",
+      "status": "absent",
+      "strength": 0
+    },
+    {
+      "confidence": 0.84,
+      "counterevidence_ids": [
+        "E005",
+        "E008"
+      ],
+      "evidence_ids": [
+        "E006",
+        "E039",
+        "E040",
+        "E054"
+      ],
+      "question_id": "FAM-TOOL",
+      "rationale": "MCP-mediated ATS access is integral to the copilot, but tool execution supports the evaluation workflow rather than dominating the whole repository.",
+      "status": "present",
+      "strength": 2
+    },
+    {
+      "confidence": 0.93,
+      "counterevidence_ids": [],
+      "evidence_ids": [
+        "E002",
+        "E005",
+        "E026",
+        "E052",
+        "E065"
+      ],
+      "question_id": "FAM-GOVERNANCE",
+      "rationale": "Blind evaluation, sensitivity auditing, redaction, human-confirmed writes, permission boundaries, and privacy-controlled tracing are dominant architectural concerns.",
+      "status": "present",
+      "strength": 3
+    },
+    {
+      "confidence": 0.74,
+      "counterevidence_ids": [
+        "E005",
+        "E008"
+      ],
+      "evidence_ids": [
+        "E010",
+        "E020",
+        "E053",
+        "E055"
+      ],
+      "question_id": "FAM-MEMORY",
+      "rationale": "Confirmation state and durable insight/audit records exist, but they are supporting persistence rather than a dominant memory architecture.",
+      "status": "present",
+      "strength": 1
+    },
+    {
+      "confidence": 0.8,
+      "counterevidence_ids": [
+        "E003",
+        "E062"
+      ],
+      "evidence_ids": [
+        "E008",
+        "E023",
+        "E056"
+      ],
+      "question_id": "FAM-WORKFLOW",
+      "rationale": "StateGraph execution, persisted insight states, retries, and experiment checkpoints exist, but durable replay, checkpointed production recovery, and plan repair are not dominant.",
+      "status": "present",
+      "strength": 1
+    }
+  ],
+  "commit_sha": "fb295a5fc566628347140159a63f47704b1c0bac",
+  "judge_role": "judge_a",
+  "model_id": "moonshotai/kimi-k3.1-pro:batch",
+  "repository_id": "copiloto-selecao-tcc",
+  "rubric_version": "1.0",
+  "schema_version": "1.0"
+}
