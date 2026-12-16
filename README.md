@@ -45,6 +45,8 @@ Estimated average cost for the initial 14-repository corpus is about **USD 0.16 
 - [Architecture](docs/architecture.md)
 - [Rubric v1](docs/rubric-v1.md)
 - [Reference configuration and extension points](docs/reference-configuration.md)
+- [Research roadmap](docs/research-roadmap.md)
+- [Technical roadmap: refactors](docs/technical-roadmap-refactors.md)
 - [GESAD Extensão 3 exploratory analysis](docs/gesad-extensao3-exploratory-analysis.md)
 - [Example configuration](examples/classifier.example.toml)
 - [Example repository list](examples/repos.example.json)

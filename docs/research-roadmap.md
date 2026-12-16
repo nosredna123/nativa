@@ -4,6 +4,12 @@
 > (best effort/results ratio), and keep the current state understandable at a glance.
 > A roadmap, not a commitment to run everything.
 
+> Engineering counterpart: [Technical roadmap: refactors](technical-roadmap-refactors.md)
+> — dependency-ordered refactor sequence (pluggable layers, unified experiment
+> configuration, ingestion v2, data/repository organization, judge layer,
+> verdict reporting). This document keeps the research questions; that one
+> keeps the implementation sequence.
+
 ## Where we are
 
 ### Origin: the problem and the gap
