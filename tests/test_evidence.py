@@ -74,3 +74,65 @@ def test_boundary_excerpt_and_overlap_suppression(tmp_path: Path) -> None:
     assert any("create_agent(model=" in item["excerpt"] for item in pack["evidence"])
     ranges = [(item["path"], item["start_line"], item["end_line"]) for item in pack["evidence"]]
     assert len(ranges) == len(set(ranges))
+
+
+def test_inventory_subject_blacklist_and_whitelist(tmp_path: Path) -> None:
+    (tmp_path / "results" / "runs").mkdir(parents=True)
+    (tmp_path / "results" / "runs" / "old.py").write_text("agent.invoke()")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "app.py").write_text("agent.invoke()")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "guide.md").write_text("agent memory")
+
+    blacklisted = inventory(tmp_path, exclude_prefixes=("results/",))
+    assert [path.as_posix() for path in blacklisted.files] == [
+        "docs/guide.md",
+        "src/app.py",
+    ]
+    assert blacklisted.subject_excluded_files == 1
+    assert "subject_excluded_prefix" in blacklisted.excluded_categories
+
+    whitelisted = inventory(tmp_path, include_prefixes=("src",))
+    assert [path.as_posix() for path in whitelisted.files] == ["src/app.py"]
+    assert whitelisted.subject_excluded_files == 2
+
+
+def test_subject_blacklist_refills_evidence_budget(tmp_path: Path) -> None:
+    from nativa.specs import EvidenceExtractor, SubjectPolicy
+
+    # Blacklisted artifacts would dominate selection if merely post-filtered.
+    (tmp_path / "results").mkdir()
+    for index in range(8):
+        (tmp_path / "results" / f"artifact_{index}.py").write_text(
+            "agent = create_agent(tools=[search_tool])\n"
+            "result = agent.invoke({'messages': history})\n" * 8
+        )
+    (tmp_path / "src").mkdir()
+    for index in range(8):
+        (tmp_path / "src" / f"module_{index}.py").write_text(
+            f"# module {index}\n"
+            "agent = create_agent(tools=[search_tool])\n"
+            "result = agent.invoke({'messages': history})\n"
+        )
+
+    snapshot = Snapshot("demo", "https://github.com/owner/demo", "b" * 40, tmp_path)
+    extractor = EvidenceExtractor(target_tokens=300, max_tokens=400)
+    pack = build_evidence_pack(
+        snapshot,
+        extractor=extractor,
+        subject_policy=SubjectPolicy(
+            name="exclude-results-v1",
+            source="test",
+            exclude_prefixes=("results/",),
+        ),
+    )
+
+    assert pack["evidence"]
+    assert all(not item["path"].startswith("results/") for item in pack["evidence"])
+    assert {item["path"].split("/")[0] for item in pack["evidence"]} == {"src"}
+    # Refill: eligible source fills the budget instead of a shrunken pack.
+    assert pack["coverage"]["estimated_tokens"] >= 300
+    assert pack["coverage"]["subject_excluded_files"] == 8
+    assert pack["subject_policy"]["exclude_prefixes"] == ["results/"]
+    schema = json.loads((ROOT / "schemas" / "evidence.schema.json").read_text())
+    assert list(Draft202012Validator(schema).iter_errors(pack)) == []

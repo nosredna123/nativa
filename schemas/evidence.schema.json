@@ -206,6 +206,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "subject_excluded_files": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
@@ -230,6 +234,44 @@
         },
         "hash": {
           "type": "string"
+        }
+      }
+    },
+    "subject_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source",
+        "hash",
+        "include_prefixes",
+        "exclude_prefixes"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "include_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

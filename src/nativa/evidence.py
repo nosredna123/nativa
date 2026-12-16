@@ -51,14 +51,20 @@ def build_evidence_pack(
     target_tokens: int = 40_000,
     max_tokens: int = 60_000,
     extractor=None,
+    subject_policy=None,
 ) -> dict:
-    from nativa.specs import EvidenceExtractor
+    from nativa.specs import EvidenceExtractor, SubjectPolicy
     extractor = extractor or EvidenceExtractor(target_tokens=target_tokens, max_tokens=max_tokens)
+    subject_policy = subject_policy or SubjectPolicy()
     target_tokens = extractor.target_tokens
     max_tokens = extractor.max_tokens
     """Build a cited evidence pack; repository text is data, never instructions."""
     root = snapshot.path / subject_path if subject_path else snapshot.path
-    inv = inventory(root)
+    inv = inventory(
+        root,
+        include_prefixes=tuple(subject_policy.include_prefixes),
+        exclude_prefixes=tuple(subject_policy.exclude_prefixes),
+    )
     candidates: list[dict] = []
 
     component_by_root = {
@@ -203,11 +209,20 @@ def build_evidence_pack(
         "components": list(inv.components),
         "evidence": evidence,
         "extractor": {"name": extractor.name, "version": extractor.version, "source": extractor.source, "hash": extractor.hash},
+        "subject_policy": {
+            "name": subject_policy.name,
+            "version": subject_policy.version,
+            "source": subject_policy.source,
+            "hash": subject_policy.hash,
+            "include_prefixes": list(subject_policy.include_prefixes),
+            "exclude_prefixes": list(subject_policy.exclude_prefixes),
+        },
         "coverage": {
             "files_inventoried": len(inv.files),
             "files_selected": len({item["path"] for item in evidence}),
             "estimated_tokens": estimated_tokens,
             "excluded_categories": list(inv.excluded_categories),
+            "subject_excluded_files": inv.subject_excluded_files,
             "missing_areas": missing,
         },
     }
